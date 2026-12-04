@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Momenta — AI Momentum, Installed</title>
 <meta name="description" content="Momenta turns your proprietary data into working AI. Insights, efficiency, and security for law firms, engineering shops, and service companies — built on your terms, on your systems.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -110,6 +114,18 @@
   .retainer .r-right{text-align:right}
   .retainer .r-price{font-family:var(--disp);font-size:1.7rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .retainer .r-term{font-size:.82rem;color:var(--mut);margin-top:4px;max-width:340px}
+  .contact-form{max-width:620px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:14px}
+  .contact-form .cf-row{display:flex;gap:14px}
+  .contact-form input,.contact-form select,.contact-form textarea{
+    width:100%;padding:14px 16px;background:rgba(14,22,38,.7);border:1px solid var(--line);
+    border-radius:10px;color:var(--txt);font-family:var(--body);font-size:.95rem;transition:border-color .2s}
+  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:rgba(34,211,238,.5)}
+  .contact-form textarea{min-height:120px;resize:vertical}
+  .contact-form .cf-row input{flex:1}
+  .contact-form select{appearance:none;cursor:pointer}
+  .contact-form button{align-self:flex-start;margin-top:6px}
+  .contact-form .cf-note{font-size:.82rem;color:var(--mut);margin-top:4px}
+  .contact-form .cf-note a{color:var(--cyan);text-decoration:none}
 
   /* ---- local / security ---- */
   .split{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
@@ -284,7 +300,28 @@
   <div class="sec-label">Get started</div>
   <h2>Adopt AI — or watch the gap widen.</h2>
   <p>The firms that move first compound the advantage. Start with a one-week Clarity Review and see exactly where AI pays for itself in your business.</p>
-  <a href="mailto:hello@momenta.ai" class="btn btn-primary">Book an AI Clarity Review</a>
+  <form class="contact-form" action="https://formsubmit.co/info@momentuminstalled.com" method="POST">
+    <input type="hidden" name="_subject" value="Momenta — new AI consulting inquiry">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="cf-row">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Work email" required>
+    </div>
+    <input type="text" name="company" placeholder="Firm / company">
+    <select name="interest" required>
+      <option value="" disabled selected>What are you exploring?</option>
+      <option>AI Clarity Review (Tier 01)</option>
+      <option>Strategy &amp; Roadmap (Tier 02)</option>
+      <option>Pilot Build (Tier 03)</option>
+      <option>Full Local AI Buildout (Tier 04)</option>
+      <option>AI Partner Retainer (Tier 05)</option>
+    </select>
+    <textarea name="message" placeholder="Tell us about your firm and where AI could pay for itself..."></textarea>
+    <button type="submit" class="btn btn-primary">Send inquiry</button>
+    <div class="cf-note">Prefer email? Write to <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
+  </form>
 </section>
 
 <footer>
