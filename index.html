@@ -100,6 +100,16 @@
   .tier ul{list-style:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
   .tier li{font-size:.88rem;color:var(--mut);padding:4px 0 4px 22px;position:relative}
   .tier li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:2px;background:var(--cyan);border-radius:2px}
+  .retainer{margin-top:20px;background:linear-gradient(100deg,rgba(34,211,238,.09),rgba(99,102,241,.06));
+    border:1px solid rgba(34,211,238,.28);border-radius:18px;padding:26px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap}
+  .retainer .r-main{flex:1;min-width:260px}
+  .retainer .step{font-family:var(--disp);font-size:.78rem;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-bottom:8px}
+  .retainer h3{font-family:var(--disp);font-size:1.35rem;font-weight:600;margin-bottom:6px}
+  .retainer p{color:var(--mut);font-size:.93rem;max-width:580px}
+  .retainer .r-right{text-align:right}
+  .retainer .r-price{font-family:var(--disp);font-size:1.7rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .retainer .r-term{font-size:.82rem;color:var(--mut);margin-top:4px;max-width:340px}
 
   /* ---- local / security ---- */
   .split{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
@@ -223,13 +233,16 @@
       <p>A complete AI capability deployed on-premises and wired into your company systems — with governance, security, and the training to run it without us.</p>
       <ul><li>On-prem / local deployment</li><li>Full system integration</li><li>Governance + handover</li></ul>
     </div>
-    <div class="tier">
-      <div class="step">Tier 05</div>
-      <h3>AI Partner</h3>
-      <div class="price">$4–12k/mo</div>
-      <div class="term">ongoing retainer</div>
-      <p>Continuous optimization, maintenance, and new capabilities as the models evolve. We stay embedded so your edge compounds.</p>
-      <ul><li>Priority iteration</li><li>New capability rollout</li><li>Model-update migration</li></ul>
+  </div>
+  <div class="retainer">
+    <div class="r-main">
+      <div class="step">Tier 05 · Ongoing</div>
+      <h3>AI Partner Retainer</h3>
+      <p>Continuous optimization, maintenance, and new capabilities as the models evolve. We stay embedded so your edge compounds quarter over quarter.</p>
+    </div>
+    <div class="r-right">
+      <div class="r-price">$4–12k/mo</div>
+      <div class="r-term">Priority iteration · New capability rollout · Model-update migration</div>
     </div>
   </div>
 </section>
