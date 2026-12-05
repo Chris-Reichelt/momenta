@@ -426,7 +426,7 @@
     const data=Object.fromEntries(new FormData(f).entries());
     msg.textContent='Sending…'; msg.style.color='var(--mut)';
     try{
-      const r=await fetch('https://oclc-surrounded-calculator-salvador.trycloudflare.com/api/intake',
+      const r=await fetch('https://ncc1701e.tail7298b2.ts.net/api/intake',
         {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const j=await r.json();
       if(!r.ok||!j.ok) throw new Error(j.detail||'failed');
