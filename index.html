@@ -378,29 +378,65 @@
   <div class="sec-label">Get started</div>
   <h2>Adopt AI — or watch the gap widen.</h2>
   <p>The firms that move first compound the advantage. Start with a $299 Clarity Session — or a free discovery call — and see exactly where AI pays for itself in your business.</p>
-  <form class="contact-form" action="https://formsubmit.co/info@momentuminstalled.com" method="POST">
-    <input type="hidden" name="_subject" value="Momenta — new AI consulting inquiry">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form class="contact-form" id="intakeForm" onsubmit="return submitIntake(event)">
     <div class="cf-row">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="email" name="email" placeholder="Work email" required>
+      <input type="text" name="contact_name" placeholder="Your name" required>
+      <input type="email" name="contact_email" placeholder="Work email" required>
     </div>
-    <input type="text" name="company" placeholder="Firm / company">
-    <select name="interest" required>
-      <option value="" disabled selected>What are you exploring?</option>
-      <option>AI Clarity Session ($299)</option>
-      <option>AI Opportunity Assessment (Tier 01)</option>
-      <option>Strategy &amp; Roadmap (Tier 02)</option>
-      <option>Pilot Build (Tier 03)</option>
-      <option>Full AI Buildout (Tier 04)</option>
-      <option>AI Partner Retainer (Tier 05)</option>
+    <div class="cf-row">
+      <input type="text" name="company" placeholder="Firm / company" required>
+      <input type="text" name="phone" placeholder="Phone (optional)">
+    </div>
+    <select name="industry" required>
+      <option value="" disabled selected>Industry</option>
+      <option>Legal / compliance</option>
+      <option>Engineering / manufacturing</option>
+      <option>Medical / clinics</option>
+      <option>Finance / accounting</option>
+      <option>Real estate</option>
+      <option>Logistics / supply chain</option>
+      <option>E-commerce / retail</option>
+      <option>Marketing / agency</option>
+      <option>Construction</option>
+      <option>Field trades (HVAC/plumbing/electrical)</option>
+      <option>Insurance</option>
+      <option>HR / staffing</option>
+      <option>Hospitality / food</option>
+      <option>Automotive</option>
+      <option>Other / professional services</option>
     </select>
-    <textarea name="message" placeholder="Tell us about your firm and where AI could pay for itself..."></textarea>
-    <button type="submit" class="btn btn-primary">Send inquiry</button>
-    <div class="cf-note">Prefer email? Write to <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
+    <select name="budget_band" required>
+      <option value="" disabled selected>Budget range</option>
+      <option value="clarity">AI Clarity Session ($299)</option>
+      <option value="under5">Under $5k</option>
+      <option value="5to15">$5k &ndash; $15k</option>
+      <option value="15to30">$15k &ndash; $30k</option>
+      <option value="30to120">$30k &ndash; $120k+</option>
+      <option value="retainer">Ongoing retainer</option>
+      <option value="other">Not sure yet</option>
+    </select>
+    <textarea name="use_case" placeholder="What should the AI agent do for your firm? (e.g. auto-review contracts, draft regulatory filings, quote from CAD...)" required></textarea>
+    <button type="submit" class="btn btn-primary">Send intake</button>
+    <div class="cf-note" id="intakeMsg">Goes straight into our pipeline &mdash; we'll reply within one business day. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
   </form>
+  <script>
+  async function submitIntake(e){
+    e.preventDefault();
+    const f=e.target, msg=document.getElementById('intakeMsg');
+    const data=Object.fromEntries(new FormData(f).entries());
+    msg.textContent='Sending…'; msg.style.color='var(--mut)';
+    try{
+      const r=await fetch('https://oclc-surrounded-calculator-salvador.trycloudflare.com/api/intake',
+        {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json();
+      if(!r.ok||!j.ok) throw new Error(j.detail||'failed');
+      msg.textContent='\u2713 '+j.message; msg.style.color='var(--cyan)'; f.reset();
+    }catch(ex){
+      msg.textContent='Something went wrong — please email info@momentuminstalled.com directly.'; msg.style.color='#fca5a5';
+    }
+    return false;
+  }
+  </script>
 </section>
 
 <footer>
