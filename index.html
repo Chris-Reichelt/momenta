@@ -114,6 +114,20 @@
   .retainer .r-right{text-align:right}
   .retainer .r-price{font-family:var(--disp);font-size:1.7rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .retainer .r-term{font-size:.82rem;color:var(--mut);margin-top:4px;max-width:340px}
+  .retainer.starter{margin:0 0 22px}
+  /* ---- work / case studies ---- */
+  .workgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .workcard{border:1px solid var(--line);border-radius:18px;background:rgba(14,22,38,.5);overflow:hidden;display:flex;flex-direction:column}
+  .workcard .wimg{aspect-ratio:16/9;overflow:hidden;position:relative}
+  .workcard .wimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .workcard .wimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,0) 60%,rgba(11,18,32,.5))}
+  .workcard .wbody{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .workcard .wtag{font-family:var(--disp);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+  .workcard h3{font-family:var(--disp);font-size:1.25rem;font-weight:600}
+  .workcard p{color:var(--mut);font-size:.92rem;flex:1}
+  .workcard .wres{font-size:.88rem;color:var(--txt);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .workcard .wres b{color:var(--cyan)}
+  @media(max-width:820px){.workgrid{grid-template-columns:1fr}}
   .contact-form{max-width:620px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:14px}
   .contact-form .cf-row{display:flex;gap:14px}
   .contact-form input,.contact-form select,.contact-form textarea{
@@ -173,6 +187,7 @@
       <a href="#services">Services</a>
       <a href="#local">Security</a>
       <a href="#serve">Who we serve</a>
+      <a href="#work">Work</a>
       <a href="#contact" class="btn btn-primary">Book a review</a>
     </div>
   </div>
@@ -184,7 +199,7 @@
   <p class="lead">Momenta turns your proprietary data into working AI — insights, efficiency, and automation built on your terms, wired into your systems, and kept on your premises.</p>
   <p class="urgency">Small and medium firms must adopt AI — utilization, integration, insight, and security — or face obsolescence. We make that adoption fast, safe, and real.</p>
   <div class="hero-cta">
-    <a href="#contact" class="btn btn-primary">Book an AI Clarity Review</a>
+    <a href="#contact" class="btn btn-primary">Book a Clarity Session</a>
     <a href="#services" class="btn btn-ghost">See the tiers</a>
   </div>
 </header>
@@ -214,38 +229,49 @@
 
 <section id="services" class="wrap reveal">
   <div class="sec-label">Tiered services</div>
-  <h2>Start with a review.<br>Scale to a full buildout.</h2>
-  <p class="sec-sub">Five tiers, one ladder. Every engagement is scoped to your firm, your data, and your bottom line — no bloated retainers you didn't ask for.</p>
+  <h2>Start small.<br>Scale to a full buildout.</h2>
+  <p class="sec-sub">One ladder — from a $299 session to a full on-prem buildout. Every engagement is scoped to your firm, your data, and your bottom line. No bloated retainers you didn't ask for.</p>
+  <div class="retainer starter">
+    <div class="r-main">
+      <div class="step">Start small · No commitment</div>
+      <h3>AI Clarity Session — $299 · 90 minutes</h3>
+      <p>Not ready for a project? A focused 90-minute working session: we identify 2–3 concrete, ROI-ranked AI opportunities for your firm and map a quick-win path you can action yourself. Prefer to talk first? The 30-minute discovery call is free.</p>
+    </div>
+    <div class="r-right">
+      <div class="r-price">$299</div>
+      <div class="r-term">90-min session · or a free 30-min discovery call</div>
+    </div>
+  </div>
   <div class="tiers">
     <div class="tier">
       <div class="step">Tier 01</div>
-      <h3>AI Clarity Review</h3>
-      <div class="price">$3–6k</div>
-      <div class="term">1–2 weeks · fixed fee</div>
+      <h3>AI Opportunity Assessment</h3>
+      <div class="price">$1,500–3,500</div>
+      <div class="term">~1 week · fixed fee</div>
       <p>A deep audit of your operations and proprietary-data assets. We map where AI creates the most leverage and the quick wins you can ship first.</p>
       <ul><li>Operations & data audit</li><li>Prioritized opportunity map</li><li>Written assessment + roadmap teaser</li></ul>
     </div>
     <div class="tier">
       <div class="step">Tier 02</div>
       <h3>AI Strategy & Roadmap</h3>
-      <div class="price">$8–15k</div>
-      <div class="term">2–3 weeks</div>
+      <div class="price">$5–10k</div>
+      <div class="term">2 weeks</div>
       <p>A phased implementation plan with ROI modeling, security and governance architecture, and a concrete integration blueprint for your systems.</p>
       <ul><li>ROI model per initiative</li><li>Data-governance design</li><li>Phased rollout plan</li></ul>
     </div>
     <div class="tier featured">
       <div class="step">Tier 03</div>
       <h3>Pilot Build</h3>
-      <div class="price">$25–50k</div>
-      <div class="term">4–8 weeks</div>
+      <div class="price">$15–30k</div>
+      <div class="term">4–6 weeks</div>
       <p>We design and deploy one or two working AI systems into live operations — document intelligence, intake automation, or knowledge search over your corpus.</p>
       <ul><li>1–2 production systems</li><li>Integrated into real workflows</li><li>Team training included</li></ul>
     </div>
     <div class="tier">
       <div class="step">Tier 04</div>
       <h3>Full Local AI Buildout</h3>
-      <div class="price">$75–200k+</div>
-      <div class="term">3–6 months · flagship</div>
+      <div class="price">$45–120k+</div>
+      <div class="term">3–5 months · flagship</div>
       <p>A complete AI capability deployed on-premises and wired into your company systems — with governance, security, and the training to run it without us.</p>
       <ul><li>On-prem / local deployment</li><li>Full system integration</li><li>Governance + handover</li></ul>
     </div>
@@ -257,7 +283,7 @@
       <p>Continuous optimization, maintenance, and new capabilities as the models evolve. We stay embedded so your edge compounds quarter over quarter.</p>
     </div>
     <div class="r-right">
-      <div class="r-price">$4–12k/mo</div>
+      <div class="r-price">$2.5–8k/mo</div>
       <div class="r-term">Priority iteration · New capability rollout · Model-update migration</div>
     </div>
   </div>
@@ -296,10 +322,36 @@
   </div>
 </section>
 
+<section id="work" class="wrap reveal">
+  <div class="sec-label">Recent work</div>
+  <h2>Proof, not promises.</h2>
+  <p class="sec-sub">A sample of what we ship for firms sitting on proprietary data — real workflows, real outcomes, confidential material that never leaves the building.</p>
+  <div class="workgrid">
+    <div class="workcard">
+      <div class="wimg"><img src="case-compliance.jpg" alt="AI-assisted regulatory and compliance workspace" loading="lazy"></div>
+      <div class="wbody">
+        <div class="wtag">Legal &amp; Compliance</div>
+        <h3>Regulatory automation in Aegis</h3>
+        <p>Set up AI-assisted regulatory and compliance workflows inside the Aegis platform for a professional-services firm — automated document intake, regulatory tracking, and filing preparation, running entirely on infrastructure the client controls.</p>
+        <div class="wres"><b>Outcome:</b> faster, audit-ready compliance work — with confidential data that never leaves the client's own infrastructure.</div>
+      </div>
+    </div>
+    <div class="workcard">
+      <div class="wimg"><img src="case-engineering.jpg" alt="Engineering firm CAD and 3D-printing workflow" loading="lazy"></div>
+      <div class="wbody">
+        <div class="wtag">Engineering Firm</div>
+        <h3>CAD + additive manufacturing, in-house</h3>
+        <p>Took an engineering shop from outsourced drafts to parametric CAD in-house and stood up a 3D-printing cell for rapid prototyping — with AI-assisted design iteration, quoting, and print-parameter optimization built into the workflow.</p>
+        <div class="wres"><b>Outcome:</b> faster prototype iteration, less dependence on outside vendors, and a reusable digital part library the team owns.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="cta-final wrap reveal">
   <div class="sec-label">Get started</div>
   <h2>Adopt AI — or watch the gap widen.</h2>
-  <p>The firms that move first compound the advantage. Start with a one-week Clarity Review and see exactly where AI pays for itself in your business.</p>
+  <p>The firms that move first compound the advantage. Start with a $299 Clarity Session — or a free discovery call — and see exactly where AI pays for itself in your business.</p>
   <form class="contact-form" action="https://formsubmit.co/info@momentuminstalled.com" method="POST">
     <input type="hidden" name="_subject" value="Momenta — new AI consulting inquiry">
     <input type="hidden" name="_captcha" value="false">
@@ -312,7 +364,8 @@
     <input type="text" name="company" placeholder="Firm / company">
     <select name="interest" required>
       <option value="" disabled selected>What are you exploring?</option>
-      <option>AI Clarity Review (Tier 01)</option>
+      <option>AI Clarity Session ($299)</option>
+      <option>AI Opportunity Assessment (Tier 01)</option>
       <option>Strategy &amp; Roadmap (Tier 02)</option>
       <option>Pilot Build (Tier 03)</option>
       <option>Full Local AI Buildout (Tier 04)</option>
