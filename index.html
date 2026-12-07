@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Momenta — AI Momentum, Installed</title>
-<meta name="description" content="Momenta turns your proprietary data into working AI. Insights, efficiency, and security for law firms, engineering shops, and service companies — built on your terms, on your systems.">
+<title>Momenta | Agentic AI for Business</title>
+<meta name="description" content="Momenta puts AI to work in the tools local small and midsize businesses already use, so their teams can respond faster and get more done.">
+<link rel="canonical" href="https://momentuminstalled.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Momenta">
+<meta property="og:url" content="https://momentuminstalled.com/">
+<meta property="og:title" content="Momenta | Agentic AI for Business">
+<meta property="og:description" content="Get more done with the team you already have.">
+<meta property="og:image" content="https://momentuminstalled.com/social-preview.png">
+<meta property="og:image:alt" content="Momenta — Agentic AI for business. Get more done with the team you already have.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -26,7 +35,7 @@
   html{scroll-behavior:smooth;scroll-padding-top:90px}
   body{
     font-family:var(--body);background:var(--ink);color:var(--txt);
-    line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+    line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;
   }
   /* ---- kinetic background ---- */
   .bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
@@ -42,13 +51,15 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---- nav ---- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);
-    background:rgba(7,11,18,.72);border-bottom:1px solid var(--line)}
-  .navin{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(7,11,18,.91);border-bottom:1px solid var(--line)}
+  .navin{max-width:1180px;margin:0 auto;padding:14px 28px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand links cta";align-items:center;gap:24px;reading-flow:grid-rows}
+  .navin .brand{grid-area:brand;justify-self:start}
+  .nav-cta{grid-area:cta;justify-self:end;white-space:nowrap}
   .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:700;font-size:1.32rem;letter-spacing:-.02em;color:var(--txt);text-decoration:none}
   .brand svg{width:30px;height:30px}
-  .navlinks{display:flex;gap:30px;align-items:center}
-  .navlinks a{color:var(--mut);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s}
+  .navlinks{grid-area:links;display:flex;justify-content:center;gap:clamp(16px,2.35vw,32px);align-items:center}
+  .navlinks a{display:flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:.92rem;font-weight:600;white-space:nowrap;transition:color .2s}
   .navlinks a:hover{color:var(--txt)}
   .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;font-size:.92rem;
     text-decoration:none;transition:transform .15s,box-shadow .2s;font-family:var(--body)}
@@ -56,7 +67,6 @@
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(34,211,238,.4)}
   .btn-ghost{border:1px solid var(--line);color:var(--txt)}
   .btn-ghost:hover{border-color:rgba(148,163,184,.4);transform:translateY(-2px)}
-  @media(max-width:820px){.navlinks a:not(.btn){display:none}}
 
   /* ---- hero ---- */
   .hero{padding:170px 0 90px;position:relative}
@@ -67,7 +77,6 @@
   h1{font-family:var(--disp);font-size:clamp(2.9rem,7vw,5.2rem);font-weight:700;line-height:1.02;letter-spacing:-.03em;margin-bottom:24px}
   h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p.lead{font-size:clamp(1.05rem,2.2vw,1.28rem);color:var(--mut);max-width:640px;margin-bottom:16px}
-  .urgency{font-size:.98rem;color:var(--gold);font-weight:500;margin-bottom:34px;max-width:620px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
 
   /* ---- sections ---- */
@@ -77,44 +86,17 @@
   h2{font-family:var(--disp);font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
   .sec-sub{color:var(--mut);max-width:620px;font-size:1.05rem;margin-bottom:48px}
 
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .pillar{background:linear-gradient(180deg,rgba(14,22,38,.7),rgba(11,18,32,.5));border:1px solid var(--line);
-    border-radius:16px;padding:30px;transition:transform .2s,border-color .2s}
-  .pillar:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.35)}
-  .pillar .ico{width:44px;height:44px;border-radius:11px;background:rgba(34,211,238,.12);display:flex;
-    align-items:center;justify-content:center;margin-bottom:18px;color:var(--cyan)}
-  .pillar h3{font-family:var(--disp);font-size:1.22rem;margin-bottom:10px;font-weight:600}
-  .pillar p{color:var(--mut);font-size:.95rem}
-  @media(max-width:820px){.pillars{grid-template-columns:1fr}}
-
   /* ---- services / pricing ---- */
   .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
   .tier{background:linear-gradient(180deg,rgba(14,22,38,.75),rgba(11,18,32,.55));border:1px solid var(--line);
     border-radius:18px;padding:30px 26px;position:relative;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
   .tier:hover{transform:translateY(-5px)}
   .tier.featured{border-color:rgba(34,211,238,.5);box-shadow:0 0 40px rgba(34,211,238,.12)}
-  .tier.featured::before{content:"Most adopted";position:absolute;top:-11px;left:26px;background:var(--grad);
-    color:#04070d;font-size:.68rem;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
-  .tier .step{font-family:var(--disp);font-size:.78rem;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-bottom:12px}
   .tier h3{font-family:var(--disp);font-size:1.3rem;font-weight:600;margin-bottom:8px}
   .tier .price{font-family:var(--disp);font-size:1.5rem;font-weight:700;background:var(--grad);
     -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
   .tier .term{font-size:.82rem;color:var(--mut);margin-bottom:16px}
   .tier p{color:var(--mut);font-size:.92rem;flex:1}
-  .tier ul{list-style:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-  .tier li{font-size:.88rem;color:var(--mut);padding:4px 0 4px 22px;position:relative}
-  .tier li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:2px;background:var(--cyan);border-radius:2px}
-  .retainer{margin-top:20px;background:linear-gradient(100deg,rgba(34,211,238,.09),rgba(99,102,241,.06));
-    border:1px solid rgba(34,211,238,.28);border-radius:18px;padding:26px 32px;
-    display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap}
-  .retainer .r-main{flex:1;min-width:260px}
-  .retainer .step{font-family:var(--disp);font-size:.78rem;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-bottom:8px}
-  .retainer h3{font-family:var(--disp);font-size:1.35rem;font-weight:600;margin-bottom:6px}
-  .retainer p{color:var(--mut);font-size:.93rem;max-width:580px}
-  .retainer .r-right{text-align:right}
-  .retainer .r-price{font-family:var(--disp);font-size:1.7rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .retainer .r-term{font-size:.82rem;color:var(--mut);margin-top:4px;max-width:340px}
-  .retainer.starter{margin:0 0 22px}
   /* ---- work / case studies ---- */
   .workgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .workcard{border:1px solid var(--line);border-radius:18px;background:rgba(14,22,38,.5);overflow:hidden;display:flex;flex-direction:column}
@@ -141,36 +123,13 @@
   .contact-form .cf-note{font-size:.82rem;color:var(--mut);margin-top:4px}
   .contact-form .cf-note a{color:var(--cyan);text-decoration:none}
 
-  /* ---- local / security ---- */
-  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
-  .shield{background:linear-gradient(160deg,rgba(14,22,38,.9),rgba(11,18,32,.6));border:1px solid var(--line);
-    border-radius:20px;padding:38px}
-  .shield h3{font-family:var(--disp);font-size:1.4rem;margin-bottom:14px;font-weight:600}
-  .shield p{color:var(--mut);font-size:.96rem;margin-bottom:14px}
-  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(34,211,238,.3);
-    border-radius:999px;font-size:.82rem;color:var(--cyan);margin:6px 6px 0 0}
-  @media(max-width:820px){.split{grid-template-columns:1fr}}
-
   /* ---- serve ---- */
   .audiences{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .aud{border:1px solid var(--line);border-radius:16px;padding:26px;background:rgba(14,22,38,.4)}
-  .aud h4{font-family:var(--disp);font-size:1.1rem;margin-bottom:8px;font-weight:600}
   .aud p{color:var(--mut);font-size:.9rem}
   @media(max-width:820px){.audiences{grid-template-columns:1fr}}
 
-  /* ---- agent use-case marquee ---- */
-  .marquee{overflow:hidden;position:relative;
-    -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-    mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .marquee+.marquee{margin-top:14px}
-  .marquee-track{display:flex;gap:14px;width:max-content;animation:marq 70s linear infinite}
-  .marquee.rev .marquee-track{animation-direction:reverse}
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .uc{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:13px 20px;
-    border:1px solid var(--line);border-radius:14px;background:rgba(14,22,38,.55);white-space:nowrap}
-  .uc b{font-family:var(--disp);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:600}
-  .uc span{font-size:.92rem;color:var(--txt)}
+
 
   /* ---- cta ---- */
   .cta-final{text-align:center;padding:100px 0}
@@ -182,262 +141,321 @@
     align-items:center;flex-wrap:wrap;gap:20px;color:var(--mut);font-size:.88rem}
   .footin .brand{font-size:1.1rem}
 
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-  .reveal.in{opacity:1;transform:none}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+  .hero{padding:58px 28px 0}
+  .hero h1{max-width:1050px;font-size:clamp(2.6rem,6.6vw,5rem)}
+  .hero h1 .grad{display:block;max-width:24ch;margin-top:12px;font-size:.68em;line-height:1.1;text-wrap:balance}
+  .hero p.lead{max-width:690px;margin-bottom:26px}
+  .eyebrow{color:var(--cyan);margin-bottom:20px}
+  #serve{padding-top:60px}
+  .workcard .wbody p{flex:none}
+  .workcard .wbody .wres{margin-top:auto}
+  .workcard .wimg{aspect-ratio:2.6/1}
+  .aud h3{font-family:var(--disp);font-size:1.15rem;margin-bottom:8px}
+  .aud ul{padding-left:1.2em;color:var(--mut);margin-top:12px}
+  .aud li+li{margin-top:6px}
+  .pricing-more{margin-top:24px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--ink2)}
+  summary{cursor:pointer;font-weight:600}
+  .pricing-more[open] summary{margin-bottom:22px}
+  .tier .btn{align-self:flex-start;margin-top:18px}
+  .tiers{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:740px;margin:0 auto}
+  .control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subheading{font:600 clamp(1.16rem,2.4vw,1.4rem)/1.3 var(--disp);margin:30px 0 14px}
+  .hosting-options .aud h4,.service-row h4{font:600 1.1rem/1.3 var(--disp);margin:0 0 6px}
+  .service-list{list-style:none;border:1px solid var(--line);border-radius:16px;background:rgba(14,22,38,.4)}
+  .service-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;padding:16px 22px}
+  .service-row+.service-row{border-top:1px solid var(--line)}
+  .service-row p,.service-cost span{color:var(--mut);font-size:.92rem}
+  .service-cost{text-align:right}
+  .service-cost strong,.service-cost span{display:block}
+  .service-cost strong{color:var(--cyan);font:600 1.08rem/1.4 var(--disp)}
+  @media(max-width:580px){.service-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 16px}.service-cost{text-align:left}}
+  .clarity-option:not([open]){background:transparent}
+  .clarity-option[open] summary{margin-bottom:14px}
+  .contact-grid>*{min-width:0}
+  .contact-card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--ink2);text-align:left}
+  .contact-card h3{font-family:var(--disp);font-size:1.35rem;margin-bottom:8px}
+  .cta-final .contact-card p,.cta-final .cf-note{margin:0 0 14px;max-width:none}
+  .contact-form label{display:block;color:var(--txt);font-size:.9rem;margin-bottom:4px}
+  .contact-form .cf-row>*{flex:1;min-width:0}
+  .contact-form select{appearance:auto;color-scheme:dark}
+  .contact-form :disabled{opacity:.6;cursor:wait}
+  .contact-form input,.contact-form textarea,.contact-form select{font-size:1rem}
+  .footin a:not(.brand){color:var(--cyan)}
+  @media(max-width:820px){
+    .control-grid{grid-template-columns:1fr}section{padding:58px 0}
+  }
+  @media(max-width:900px){
+    html{scroll-padding-top:122px}
+    .navin{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand cta" "links links";padding:9px 18px 0;gap:7px 12px}
+    .nav-cta{padding:9px 13px;font-size:.82rem;min-height:40px}
+    .navlinks{width:100%;justify-content:space-between;gap:0;border-top:1px solid var(--line)}
+    .navlinks a{font-size:clamp(.75rem,2.85vw,.9rem)}
+    .hero{padding-top:42px}
+  }
+  @media(max-width:460px){.wrap,.hero{padding-left:18px;padding-right:18px}.contact-form .cf-row{flex-direction:column}.navin .brand{font-size:1.1rem;gap:5px}.navin .brand svg{width:24px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#lines{display:none}}
+
+  .cf-status{margin-top:8px;font-size:.9rem;min-height:1.2em;color:var(--mut)}
+  .cf-status a{color:var(--cyan);text-decoration:none}
+  .cf-status.err{color:#fca5a5}
+  .cf-status.ok{color:var(--cyan)}
+  .contact-card{padding-block:clamp(18px,3vw,32px)}
+  .contact-card .sec-label{font-size:.74rem;margin-bottom:6px}
+  .contact-card .opt{color:var(--mut);font-size:.84em}
+  @media(max-width:530px){.hero h1{font-size:clamp(2rem,9.2vw,2.65rem);max-width:420px}.hero h1 .grad{font-size:.79em}}
+  .cf-status{margin-top:8px;font-size:.9rem;min-height:1.2em;color:var(--mut)}
+  .cf-status a{color:var(--cyan);text-decoration:none}
+  .cf-status.err{color:#fca5a5}
+  .cf-status.ok{color:var(--cyan)}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<canvas id="lines"></canvas>
+<canvas id="lines" aria-hidden="true"></canvas>
 
-<nav>
+<nav aria-label="Main navigation">
   <div class="navin">
     <a href="#" class="brand">
       <svg viewBox="0 0 32 32" fill="none"><path d="M4 24 L12 8 L16 16 L20 8 L28 24" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs></svg>
       Momenta
     </a>
     <div class="navlinks">
-      <a href="#value">Why</a>
-      <a href="#services">Services</a>
-      <a href="#local">Security</a>
-      <a href="#serve">Who we serve</a>
-      <a href="#work">Work</a>
-      <a href="#contact" class="btn btn-primary">Book a review</a>
+      <a href="#serve">Use cases</a>
+      <a href="#about">How it works</a>
+      <a href="#work" aria-label="Work: client projects">Work</a>
+      <a href="#local" aria-label="Data and control">Data</a>
+      <a href="#services">Pricing</a>
     </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Free discovery</a>
   </div>
 </nav>
 
+<main>
 <header class="hero wrap">
-  <div class="eyebrow"><span class="dot"></span> AI consulting for firms that can't fall behind</div>
-  <h1>Momentum,<br><span class="grad">installed.</span></h1>
-  <p class="lead">Momenta turns your proprietary data into working AI — insights, efficiency, and automation built on your terms, wired into your systems, and kept under your control.</p>
-  <p class="urgency">Small and medium firms must adopt AI — utilization, integration, insight, and security — or face obsolescence. We make that adoption fast, safe, and real.</p>
+  <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Momentum, installed.</div>
+  <h1>Agentic AI for business <span class="grad">Get more done with the team you already have.</span></h1>
+  <p class="lead">Momenta builds AI into the tools you already use to take routine work off your team’s plate, from customer follow-up to day-to-day operations. Your team gets time back and stays in control of the decisions that matter.</p>
   <div class="hero-cta">
-    <a href="#contact" class="btn btn-primary">Book a Clarity Session</a>
-    <a href="#services" class="btn btn-ghost">See the tiers</a>
+    <a href="#contact" class="btn btn-primary">Request a free discovery call</a>
+    <a href="#serve" class="btn btn-ghost">See what AI can take off your plate</a>
   </div>
 </header>
 
-<section id="value" class="wrap reveal">
-  <div class="sec-label">The advantage you already have</div>
-  <h2>Your data is the moat.<br>AI is how you use it.</h2>
-  <p class="sec-sub">You sit on years of proprietary knowledge, documents, and workflow history. Most of it is dormant. Momenta wakes it up — and points it at the metrics that matter.</p>
-  <div class="pillars">
-    <div class="pillar">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-      <h3>Insight</h3>
-      <p>Surface patterns, answers, and opportunities hidden in the material your firm already produces. Decisions in seconds, not hours.</p>
-    </div>
-    <div class="pillar">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
-      <h3>Efficiency</h3>
-      <p>Automate the repetitive, high-cost work — intake, research, drafting, document review — so your people bill and build, not shuffle.</p>
-      </div>
-    <div class="pillar">
-      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-      <h3>Security</h3>
-      <p>Every system runs on infrastructure you control — dedicated on-prem hardware, a rented GPU server, or the cloud AI subscription you already use. Private deployments keep confidential data from ever leaving your network.</p>
-    </div>
-  </div>
-</section>
-
-<section id="services" class="wrap reveal">
-  <div class="sec-label">Tiered services</div>
-  <h2>Start small.<br>Scale to a full buildout.</h2>
-  <p class="sec-sub">One ladder — from a $299 session to a full AI buildout, deployed wherever it works for your firm. Every engagement is scoped to your data and your bottom line. No bloated retainers you didn't ask for.</p>
-  <div class="retainer starter">
-    <div class="r-main">
-      <div class="step">Start small · No commitment</div>
-      <h3>AI Clarity Session — $299 · 90 minutes</h3>
-      <p>Not ready for a project? A focused 90-minute working session: we identify 2–3 concrete, ROI-ranked AI opportunities for your firm and map a quick-win path you can action yourself. Prefer to talk first? The 30-minute discovery call is free.</p>
-    </div>
-    <div class="r-right">
-      <div class="r-price">$299</div>
-      <div class="r-term">90-min session · or a free 30-min discovery call</div>
-    </div>
-  </div>
-  <div class="tiers">
-    <div class="tier">
-      <div class="step">Tier 01</div>
-      <h3>AI Opportunity Assessment</h3>
-      <div class="price">$1,500–3,500</div>
-      <div class="term">~1 week · fixed fee</div>
-      <p>A deep audit of your operations and proprietary-data assets. We map where AI creates the most leverage and the quick wins you can ship first.</p>
-      <ul><li>Operations & data audit</li><li>Prioritized opportunity map</li><li>Written assessment + roadmap teaser</li></ul>
-    </div>
-    <div class="tier">
-      <div class="step">Tier 02</div>
-      <h3>AI Strategy & Roadmap</h3>
-      <div class="price">$5–10k</div>
-      <div class="term">2 weeks</div>
-      <p>A phased implementation plan with ROI modeling, security and governance architecture, and a concrete integration blueprint for your systems.</p>
-      <ul><li>ROI model per initiative</li><li>Data-governance design</li><li>Phased rollout plan</li></ul>
-    </div>
-    <div class="tier featured">
-      <div class="step">Tier 03</div>
-      <h3>Pilot Build</h3>
-      <div class="price">$15–30k</div>
-      <div class="term">4–6 weeks</div>
-      <p>We design and deploy one or two working AI systems into live operations — document intelligence, intake automation, or knowledge search over your corpus.</p>
-      <ul><li>1–2 production systems</li><li>Integrated into real workflows</li><li>Team training included</li></ul>
-    </div>
-    <div class="tier">
-      <div class="step">Tier 04</div>
-      <h3>Full AI Buildout</h3>
-      <div class="price">$45–120k+</div>
-      <div class="term">3–5 months · flagship</div>
-      <p>A complete AI capability wired into your company systems — deployed on dedicated on-prem hardware, a rented GPU server, or your existing cloud subscription — with governance, security, and the training to run it without us.</p>
-      <ul><li>On-prem, VPS, or your cloud</li><li>Full system integration</li><li>Governance + handover</li></ul>
-    </div>
-  </div>
-  <div class="retainer">
-    <div class="r-main">
-      <div class="step">Tier 05 · Ongoing</div>
-      <h3>AI Partner Retainer</h3>
-      <p>Continuous optimization, maintenance, and new capabilities as the models evolve. We stay embedded so your edge compounds quarter over quarter.</p>
-    </div>
-    <div class="r-right">
-      <div class="r-price">$2.5–8k/mo</div>
-      <div class="r-term">Priority iteration · New capability rollout · Model-update migration</div>
-    </div>
-  </div>
-</section>
-
-<section id="local" class="wrap reveal">
-  <div class="split">
-    <div>
-      <div class="sec-label">Built on your terms</div>
-      <h2>Your AI. Deployed your way.</h2>
-      <p class="sec-sub" style="margin-bottom:24px">Law firms, engineering shops, and service practices hold confidential, regulated, and proprietary material. We deploy AI wherever it works for your firm — dedicated on-prem hardware, a rented GPU server, a compact local workstation, or the cloud AI subscription you already use.</p>
-      <p style="color:var(--mut)">On private deployments, your data stays inside your network under your governance policies. Prefer the cloud AI you already pay for? We'll integrate with that too — no rip-and-replace. Full stop.</p>
-      <div style="margin-top:22px">
-        <span class="badge">On-prem · VPS · your cloud</span>
-        <span class="badge">Your governance, your rules</span>
-        <span class="badge">Confidential-data safe</span>
-        <span class="badge">Fixed cost, no per-seat creep</span>
-      </div>
-    </div>
-    <div class="shield">
-      <h3>Why it matters</h3>
-      <p><strong style="color:var(--txt)">Privilege & privacy.</strong> Client confidences and IP stay inside your walls — no vendor terms, no data egress.</p>
-      <p><strong style="color:var(--txt)">Compliance.</strong> Meet confidentiality and regulatory obligations without surrendering control of your corpus.</p>
-      <p><strong style="color:var(--txt)">Durability.</strong> Your AI capability is an asset you own, not a subscription you rent.</p>
-    </div>
-  </div>
-</section>
-
-<section id="serve" class="wrap reveal">
-  <div class="sec-label">Who we serve</div>
-  <h2>Firms sitting on gold.<br>We hand them the shovel.</h2>
+<section id="serve" class="wrap">
+  <div class="sec-label">Use cases</div>
+  <h2>Not a chatbot. A teammate.</h2>
+  <p class="sec-sub">Instead of stopping at an answer, a Momenta agent can take the next step in the tools you already use: route a request, draft a response, or flag what’s missing. Your team decides what needs approval.</p>
   <div class="audiences">
-    <div class="aud"><h4>Law firms</h4><p>Research, drafting, document review, and client-intake automation over your precedent and correspondence — with privilege intact.</p></div>
-    <div class="aud"><h4>Engineering shops</h4><p>Knowledge search, proposal generation, and design-history recall across projects, specs, and reports you've already produced.</p></div>
-    <div class="aud"><h4>Service companies</h4><p>Estimating, scheduling, quoting, and customer intelligence pulled from your operating history — turned into margin and speed.</p></div>
+    <article class="aud"><h3>Customer work</h3><p>Sort new inquiries, draft replies or estimates, and flag follow-ups that still need attention.</p></article>
+    <article class="aud"><h3>Day-to-day operations</h3><p>Route requests to the right person, pass job details between teams, and flag missing information before work stalls.</p></article>
+    <article class="aud"><h3>Team knowledge</h3><p>Help staff find the right checklist, policy, or past job without stopping to ask the owner.</p></article>
   </div>
 </section>
 
-<section id="usecases" class="wrap reveal">
-  <div class="sec-label">Agent use cases</div>
-  <h2>What can an AI agent<br>do for your business?</h2>
-  <p class="sec-sub">A scrolling slice of what we ship across industries — each grounded in your proprietary data, running on infrastructure you control. Hover to pause.</p>
-  <div class="marquee">
-    <div class="marquee-track"><div class="uc"><b>Legal</b><span>Contract review & redlining agent</span></div><div class="uc"><b>Legal</b><span>Regulatory filing prep: FAA / FCC / ITAR</span></div><div class="uc"><b>Legal</b><span>Precedent & brief research agent</span></div><div class="uc"><b>Engineering</b><span>CAD variant generation + DFM checks</span></div><div class="uc"><b>Engineering</b><span>Spec-to-quote estimating agent</span></div><div class="uc"><b>Manufacturing</b><span>Vision-based defect inspection</span></div><div class="uc"><b>Medical</b><span>Patient intake + coding (HIPAA, on-prem)</span></div><div class="uc"><b>Medical</b><span>Prior-authorization paperwork drafting</span></div><div class="uc"><b>Accounting</b><span>Invoice & receipt extraction + reconciliation</span></div><div class="uc"><b>Finance</b><span>Scenario modeling + board-ready summaries</span></div><div class="uc"><b>Real estate</b><span>Comp analysis + investment memos</span></div><div class="uc"><b>Logistics</b><span>Route optimization + delay prediction</span></div><div class="uc"><b>Legal</b><span>Contract review & redlining agent</span></div><div class="uc"><b>Legal</b><span>Regulatory filing prep: FAA / FCC / ITAR</span></div><div class="uc"><b>Legal</b><span>Precedent & brief research agent</span></div><div class="uc"><b>Engineering</b><span>CAD variant generation + DFM checks</span></div><div class="uc"><b>Engineering</b><span>Spec-to-quote estimating agent</span></div><div class="uc"><b>Manufacturing</b><span>Vision-based defect inspection</span></div><div class="uc"><b>Medical</b><span>Patient intake + coding (HIPAA, on-prem)</span></div><div class="uc"><b>Medical</b><span>Prior-authorization paperwork drafting</span></div><div class="uc"><b>Accounting</b><span>Invoice & receipt extraction + reconciliation</span></div><div class="uc"><b>Finance</b><span>Scenario modeling + board-ready summaries</span></div><div class="uc"><b>Real estate</b><span>Comp analysis + investment memos</span></div><div class="uc"><b>Logistics</b><span>Route optimization + delay prediction</span></div></div>
-  </div>
-  <div class="marquee rev">
-    <div class="marquee-track"><div class="uc"><b>Logistics</b><span>Customs & freight documentation</span></div><div class="uc"><b>E-commerce</b><span>SEO product descriptions + tagging</span></div><div class="uc"><b>E-commerce</b><span>Support drafting + returns triage</span></div><div class="uc"><b>Marketing</b><span>Ad copy generation + A/B variants</span></div><div class="uc"><b>Marketing</b><span>Competitor & trend intelligence</span></div><div class="uc"><b>Construction</b><span>Blueprint takeoff + bid estimating</span></div><div class="uc"><b>Construction</b><span>Site-photo compliance & hazard logging</span></div><div class="uc"><b>Field trades</b><span>Voice-note-to-estimate + scheduling</span></div><div class="uc"><b>Field trades</b><span>Service-manual-guided diagnostics</span></div><div class="uc"><b>Insurance</b><span>Claims triage + adjuster summaries</span></div><div class="uc"><b>HR / staffing</b><span>Resume parsing + role matching</span></div><div class="uc"><b>Hospitality</b><span>Inventory forecasting + review replies</span></div><div class="uc"><b>Logistics</b><span>Customs & freight documentation</span></div><div class="uc"><b>E-commerce</b><span>SEO product descriptions + tagging</span></div><div class="uc"><b>E-commerce</b><span>Support drafting + returns triage</span></div><div class="uc"><b>Marketing</b><span>Ad copy generation + A/B variants</span></div><div class="uc"><b>Marketing</b><span>Competitor & trend intelligence</span></div><div class="uc"><b>Construction</b><span>Blueprint takeoff + bid estimating</span></div><div class="uc"><b>Construction</b><span>Site-photo compliance & hazard logging</span></div><div class="uc"><b>Field trades</b><span>Voice-note-to-estimate + scheduling</span></div><div class="uc"><b>Field trades</b><span>Service-manual-guided diagnostics</span></div><div class="uc"><b>Insurance</b><span>Claims triage + adjuster summaries</span></div><div class="uc"><b>HR / staffing</b><span>Resume parsing + role matching</span></div><div class="uc"><b>Hospitality</b><span>Inventory forecasting + review replies</span></div></div>
+<section id="about" class="wrap">
+  <div class="sec-label">How it works</div>
+  <h2>You run the business. We handle the AI setup.</h2>
+  <p class="sec-sub">You don’t need an AI plan to get started. Show us one job that keeps eating up time, and we’ll figure out what AI can take on and what should stay with your people.</p>
+  <div class="audiences">
+    <article class="aud"><h3>1. Show us how the job gets done</h3><p>Walk us through what triggers it, which tools you use, and where it tends to get stuck.</p></article>
+    <article class="aud"><h3>2. We build and test it with you</h3><p>We connect it to your tools and test it against real examples with your team. You decide what requires a person’s approval.</p></article>
+    <article class="aud"><h3>3. We show your team how to run it</h3><p>We walk through how to use it, review its work, and handle exceptions. Ongoing support is available if you need it.</p></article>
   </div>
 </section>
 
-<section id="work" class="wrap reveal">
-  <div class="sec-label">Recent work</div>
-  <h2>Proof, not promises.</h2>
-  <p class="sec-sub">A sample of what we ship for firms sitting on proprietary data — real workflows, real outcomes, confidential material that never leaves the building.</p>
+<section id="work" class="wrap">
+  <div class="sec-label">Client work</div>
+  <h2>What Momenta has built</h2>
+  <p class="sec-sub">Two real projects, from organizing incoming paperwork to bringing prototype work in-house.</p>
   <div class="workgrid">
     <div class="workcard">
-      <div class="wimg"><img src="case-compliance.jpg" alt="AI-assisted regulatory and compliance workspace" loading="lazy"></div>
+      <div class="wimg"><img src="case-compliance.jpg" alt="" loading="lazy"></div>
       <div class="wbody">
         <div class="wtag">Legal &amp; Compliance</div>
-        <h3>Regulatory automation for Aegis</h3>
-        <p>Built AI-assisted regulatory and compliance workflows for Aegis Space Law — automated document intake, regulatory tracking, and filing preparation across ITAR, FAA launch licensing, and FCC spectrum matters, running entirely on infrastructure the client controls.</p>
-        <div class="wres"><b>Outcome:</b> faster, audit-ready compliance work — with confidential data that never leaves the client's own infrastructure.</div>
+        <h3>An expert AI teammate for Aegis Space Law</h3>
+        <p><strong>The job:</strong> Help the firm manage regulatory compliance, research documents, and move matters from intake to filing prep.</p>
+        <p><strong>What we built:</strong> An expert AI teammate that supports regulatory compliance and document research, carries out steps in the firm’s workflows, and uses custom tools built for the practice.</p>
+        <div class="wres"><b>What changed:</b> The teammate and its custom tools helped the firm get more work done across the practice, on infrastructure the firm controls.</div>
       </div>
     </div>
     <div class="workcard">
-      <div class="wimg"><img src="case-engineering.jpg" alt="Engineering firm CAD and 3D-printing workflow" loading="lazy"></div>
+      <div class="wimg"><img src="case-engineering.jpg" alt="" loading="lazy"></div>
       <div class="wbody">
         <div class="wtag">Engineering Firm</div>
-        <h3>CAD + additive manufacturing, in-house</h3>
-        <p>Took an engineering shop from outsourced drafts to parametric CAD in-house and stood up a 3D-printing cell for rapid prototyping — with AI-assisted design iteration, quoting, and print-parameter optimization built into the workflow.</p>
-        <div class="wres"><b>Outcome:</b> faster prototype iteration, less dependence on outside vendors, and a reusable digital part library the team owns.</div>
+        <h3>From outsourced drawings to in-house prototypes</h3>
+        <p><strong>The job:</strong> An engineering shop relied on outside help for design drawings.</p>
+        <p><strong>What we built:</strong> An in-house design and 3D-printing workflow with AI assistance for design revisions and quoting.</p>
+        <div class="wres"><b>What changed:</b> The team can revise models, print prototypes, and reuse designs from its own digital part library.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="cta-final wrap reveal">
+<section id="local" class="wrap">
+  <div class="sec-label">Data &amp; control</div>
+  <h2>Know where your data goes and what the AI can do.</h2>
+  <div class="audiences control-grid">
+    <article class="aud"><h3>Where does my data go?</h3><p>Before we build, we show you where your information will be processed and stored, and who can access it.</p></article>
+    <article class="aud"><h3>What can the AI do without my approval?</h3><p>You decide which steps can run on their own and which need a person to sign off, such as sending a message or changing a record.</p></article>
+  </div>
+  <div class="hosting-options">
+    <h3 class="subheading">Compare hosting options</h3>
+    <div class="audiences">
+      <article class="aud"><h4>On your premises</h4><p>Runs on hardware inside your network. We identify any outside connections it needs.</p></article>
+      <article class="aud"><h4>Dedicated hosted server</h4><p>Runs on rented hardware. We show where it’s hosted and who can administer it.</p></article>
+      <article class="aud"><h4>Your existing cloud</h4><p>Runs in cloud services you already use. We review where data goes and how it’s kept.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="wrap">
+  <div class="sec-label">Engagement options</div>
+  <h2>Services &amp; pricing</h2>
+  <p class="sec-sub">Start with a free call, request a working session, or compare build and support costs.</p>
+  <div class="tiers">
+    <article class="tier featured">
+      <h3>Free discovery call</h3>
+      <div class="price">Free</div><div class="term">30 minutes</div>
+      <p>Bring one job you’d like to make easier. We’ll talk through whether AI is a fit.</p>
+      <a href="#contact" class="btn btn-primary">Request a free discovery call</a>
+    </article>
+    <article class="tier">
+      <h3>AI Clarity Session</h3>
+      <div class="price">$299</div><div class="term">90 minutes</div>
+      <p>Leave with two or three AI opportunities ranked by likely payoff and a practical first step.</p>
+      <a href="#clarity" class="btn btn-ghost">Request a Clarity Session</a>
+    </article>
+  </div>
+  <h3 class="subheading">Planning, implementation &amp; support</h3>
+  <ul class="service-list">
+    <li class="service-row"><div><h4>AI Opportunity Assessment</h4><p>Review how you work and identify where AI could save time first.</p></div><div class="service-cost"><strong>$1,500–$3,500</strong><span>About 1 week · fixed fee</span></div></li>
+    <li class="service-row"><div><h4>AI Strategy &amp; Roadmap</h4><p>Plan what to build, what it may cost, and how it fits your tools.</p></div><div class="service-cost"><strong>$5,000–$10,000</strong><span>2 weeks</span></div></li>
+    <li class="service-row"><div><h4>Pilot Build</h4><p>Build and launch one or two AI workflows with team training.</p></div><div class="service-cost"><strong>$15,000–$30,000</strong><span>4–6 weeks</span></div></li>
+    <li class="service-row"><div><h4>Full AI Buildout</h4><p>Roll out AI across multiple workflows with data controls and a team handoff.</p></div><div class="service-cost"><strong>$45,000–$120,000+</strong><span>3–5 months</span></div></li>
+    <li class="service-row"><div><h4>AI Partner Retainer</h4><p>Maintain and improve your AI workflows as your tools and needs change.</p></div><div class="service-cost"><strong>$2,500–$8,000/month</strong><span>Ongoing support</span></div></li>
+  </ul>
+</section>
+
+<section class="cta-final wrap" aria-labelledby="get-started-title">
   <div class="sec-label">Get started</div>
-  <h2>Adopt AI — or watch the gap widen.</h2>
-  <p>The firms that move first compound the advantage. Start with a $299 Clarity Session — or a free discovery call — and see exactly where AI pays for itself in your business.</p>
-  <form class="contact-form" id="intakeForm" onsubmit="return submitIntake(event)">
+  <h2 id="get-started-title">Let’s talk about one job you’d like to make easier.</h2>
+  <div class="contact-grid">
+<section aria-labelledby="discovery-title" id="contact" class="contact-card">
+  <div class="sec-label">Get started &mdash; free</div>
+  <h3 id="discovery-title">Free 30-minute discovery call</h3>
+  <p>No technical prep needed. We’ll email you to find a time, then use the call to see if AI is a fit for the work you have in mind.</p>
+  <form class="contact-form" id="discoveryForm" method="post">
     <div class="cf-row">
-      <input type="text" name="contact_name" placeholder="Your name" required>
-      <input type="email" name="contact_email" placeholder="Work email" required>
+      <div>
+        <label for="disc-name">Full name</label>
+        <input id="disc-name" type="text" pattern=".*\S.*" name="contact_name" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="disc-email">Work email</label>
+        <input id="disc-email" type="email" name="contact_email" autocomplete="email" required>
+      </div>
     </div>
     <div class="cf-row">
-      <input type="text" name="company" placeholder="Firm / company" required>
-      <input type="text" name="phone" placeholder="Phone (optional)">
+      <div>
+        <label for="disc-company">Business name</label>
+        <input id="disc-company" type="text" pattern=".*\S.*" name="company" autocomplete="organization" required>
+      </div>
     </div>
-    <select name="industry" required>
-      <option value="" disabled selected>Industry</option>
-      <option>Legal / compliance</option>
-      <option>Engineering / manufacturing</option>
-      <option>Medical / clinics</option>
-      <option>Finance / accounting</option>
-      <option>Real estate</option>
-      <option>Logistics / supply chain</option>
-      <option>E-commerce / retail</option>
-      <option>Marketing / agency</option>
-      <option>Construction</option>
-      <option>Field trades (HVAC/plumbing/electrical)</option>
-      <option>Insurance</option>
-      <option>HR / staffing</option>
-      <option>Hospitality / food</option>
-      <option>Automotive</option>
-      <option>Other / professional services</option>
-    </select>
-    <select name="budget_band" required>
-      <option value="" disabled selected>Budget range</option>
-      <option value="clarity">AI Clarity Session ($299)</option>
-      <option value="under5">Under $5k</option>
-      <option value="5to15">$5k &ndash; $15k</option>
-      <option value="15to30">$15k &ndash; $30k</option>
-      <option value="30to120">$30k &ndash; $120k+</option>
-      <option value="retainer">Ongoing retainer</option>
-      <option value="other">Not sure yet</option>
-    </select>
-    <textarea name="use_case" placeholder="What should the AI agent do for your firm? (e.g. auto-review contracts, draft regulatory filings, quote from CAD...)" required></textarea>
-    <button type="submit" class="btn btn-primary">Send intake</button>
-    <div class="cf-note" id="intakeMsg">Goes straight into our pipeline &mdash; we'll reply within one business day. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
+    <div>
+      <label for="disc-usecase">What’s one task that keeps taking up your time? <span class="opt">(optional)</span></label>
+      <textarea id="disc-usecase" name="use_case" placeholder="One line is plenty. For example: routing requests, following up with customers, or finding the right checklist."></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Request a free discovery call</button>
+    <div class="cf-status" id="discStatus" role="status" aria-live="polite"></div>
+    <div class="cf-note">Please don&rsquo;t include confidential or sensitive details &mdash; we&rsquo;ll gather specifics on the call. <a href="privacy.html">How we handle website inquiries</a>. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
   </form>
-  <script>
-  async function submitIntake(e){
+</section>
+
+<details id="clarity" class="contact-card clarity-option">
+  <summary>Prefer a working session? Request the $299 AI Clarity Session</summary>
+  <p>A 90-minute working session. Leave with two or three opportunities ranked by likely payoff and a first step you can take. We&rsquo;ll follow up by email; no payment or scheduling happens here.</p>
+  <form class="contact-form" id="clarityForm" method="post">
+    <input type="hidden" name="budget_band" value="clarity">
+    <div class="cf-row">
+      <div>
+        <label for="clar-name">Full name</label>
+        <input id="clar-name" type="text" pattern=".*\S.*" name="contact_name" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="clar-email">Work email</label>
+        <input id="clar-email" type="email" name="contact_email" autocomplete="email" required>
+      </div>
+    </div>
+    <div class="cf-row">
+      <div>
+        <label for="clar-company">Business name</label>
+        <input id="clar-company" type="text" pattern=".*\S.*" name="company" autocomplete="organization" required>
+      </div>
+      <div>
+        <label for="clar-focus">Main focus for the session <span class="opt">(optional)</span></label>
+        <select id="clar-focus" name="use_case">
+          <option value="">Select&hellip;</option>
+          <option>Identify the highest-leverage automation</option>
+          <option>Scope a pilot or first build</option>
+          <option>Review an existing AI workflow</option>
+          <option>Data privacy &amp; deployment decisions</option>
+          <option>Something else</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Request Clarity Session</button>
+    <div class="cf-status" id="clarStatus" role="status" aria-live="polite"></div>
+    <div class="cf-note">Please don&rsquo;t include confidential or sensitive details &mdash; we&rsquo;ll gather specifics in the session. <a href="privacy.html">How we handle website inquiries</a>. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
+  </form>
+</details>
+
+</div>
+</section>
+
+<script>
+(function(){
+  // Live endpoint preserved verbatim from the previous #contact form.
+  // It is NOT called from this worktree — verification is syntax/no-network only.
+  var ENDPOINT='https://api.momentuminstalled.com/api/intake';
+  var busy={discovery:false,clarity:false};
+  async function submitMomentaIntake(e,kind){
     e.preventDefault();
-    const f=e.target, msg=document.getElementById('intakeMsg');
-    const data=Object.fromEntries(new FormData(f).entries());
-    msg.textContent='Sending…'; msg.style.color='var(--mut)';
+    if(busy[kind])return false;                 // duplicate-submission guard
+    busy[kind]=true;
+    var f=e.target, btn=f.querySelector('button[type=submit]');
+    var status=document.getElementById(kind==='discovery'?'discStatus':'clarStatus');
+    var label=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending\u2026';
+    status.className='cf-status';
+    status.textContent='Sending\u2026';
+    var data=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));
+    Object.keys(data).forEach(function(k){ if(data[k]==='') delete data[k]; });
+    // Keep paid intent visible in the CRM even if it treats the budget code as unclassified.
+    if(kind==='clarity') data.use_case='AI Clarity Session ($299) requested'+(data.use_case?' — '+data.use_case:'');
     try{
-      const r=await fetch('https://api.momentuminstalled.com/api/intake',
-        {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-      const j=await r.json();
+      var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      var j=await r.json();
       if(!r.ok||!j.ok) throw new Error(j.detail||'failed');
-      msg.textContent='\u2713 '+j.message; msg.style.color='var(--cyan)'; f.reset();
+      status.classList.add('ok');
+      status.textContent=j.message||'Request received.';   // real status from the API
+      f.reset();
     }catch(ex){
-      msg.textContent='Something went wrong — please email info@momentuminstalled.com directly.'; msg.style.color='#fca5a5';
+      status.classList.add('err');              // real failure fallback
+      status.innerHTML='Something went wrong \u2014 please email <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a> directly.';
+    }finally{
+      btn.disabled=false; btn.textContent=label; busy[kind]=false;
     }
     return false;
   }
-  </script>
-</section>
+  document.getElementById('discoveryForm').addEventListener('submit',e=>submitMomentaIntake(e,'discovery'));
+  document.getElementById('clarityForm').addEventListener('submit',e=>submitMomentaIntake(e,'clarity'));
+})();
+</script>
+
+
+</main>
 
 <footer>
   <div class="footin">
@@ -445,27 +463,39 @@
       <svg viewBox="0 0 32 32" fill="none" width="24" height="24"><path d="M4 24 L12 8 L16 16 L20 8 L28 24" stroke="url(#g2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs></svg>
       Momenta
     </a>
-    <div>AI consulting · Insight · Efficiency · Security</div>
+    <a href="privacy.html">Website inquiry privacy</a>
     <div>© 2026 Momenta. Momentum, installed.</div>
   </div>
 </footer>
 
 <script>
 // kinetic momentum lines
+const clarity=document.getElementById('clarity');
+function openClarityFromHash(){if(location.hash==='#clarity')clarity.open=true;}
+for(const link of document.querySelectorAll('a[href="#clarity"]')){
+  link.addEventListener('click',()=>{
+    clarity.open=true;
+    requestAnimationFrame(()=>clarity.querySelector('summary').focus({preventScroll:true}));
+  });
+}
+addEventListener('hashchange',openClarityFromHash);
+openClarityFromHash();
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const c=document.getElementById('lines'),x=c.getContext('2d');
 let w,h,pts=[];
 function rs(){w=c.width=innerWidth;h=c.height=innerHeight;pts=[];
   for(let i=0;i<34;i++)pts.push({x:Math.random()*w,y:Math.random()*h,v:.4+Math.random()*1.4,l:30+Math.random()*90});}
-rs();addEventListener('resize',rs);
-(function loop(){x.clearRect(0,0,w,h);
+let frame;
+function loop(){x.clearRect(0,0,w,h);
   for(const p of pts){p.x+=p.v*2.2;p.y+=p.v*.5;if(p.x-p.l>w){p.x=-p.l;p.y=Math.random()*h;}
     const g=x.createLinearGradient(p.x-p.l,p.y,p.x,p.y);
     g.addColorStop(0,'rgba(34,211,238,0)');g.addColorStop(1,'rgba(99,102,241,.5)');
     x.strokeStyle=g;x.lineWidth=1.1;x.beginPath();x.moveTo(p.x-p.l,p.y);x.lineTo(p.x,p.y);x.stroke();}
-  requestAnimationFrame(loop);})();
-// scroll reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  frame=requestAnimationFrame(loop);
+}
+function updateMotion(){cancelAnimationFrame(frame);if(x&&!motion.matches){rs();frame=requestAnimationFrame(loop);}}
+addEventListener('resize',()=>{if(!motion.matches)rs();});
+motion.addEventListener('change',updateMotion);updateMotion();
 </script>
 </body>
 </html>
