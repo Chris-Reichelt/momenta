@@ -209,6 +209,11 @@
   .cf-status a{color:var(--cyan);text-decoration:none}
   .cf-status.err{color:#fca5a5}
   .cf-status.ok{color:var(--cyan)}
+/* Use block padding on section wrappers without resetting their side gutters. */
+main > section.wrap { padding-block: clamp(46px, 6vw, 76px) 0; }
+main > section#serve.wrap { padding-block-start: clamp(44px, 5vw, 64px); }
+main > section#services.wrap { padding-block: clamp(46px, 6vw, 76px) 0; }
+main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 </style>
 </head>
 <body>
@@ -246,11 +251,11 @@
 <section id="serve" class="wrap">
   <div class="sec-label">Use cases</div>
   <h2>Not a chatbot. A teammate.</h2>
-  <p class="sec-sub">Instead of stopping at an answer, a Momenta agent can take the next step in the tools you already use: route a request, draft a response, or flag what’s missing. Your team decides what needs approval.</p>
+  <p class="sec-sub">Give your AI teammate a job, not just a question. It can pull together information, make a plan, and carry out the steps you authorize. If it needs a tool or workflow your team doesn’t have, it can build one for you to use.</p>
   <div class="audiences">
-    <article class="aud"><h3>Customer work</h3><p>Sort new inquiries, draft replies or estimates, and flag follow-ups that still need attention.</p></article>
-    <article class="aud"><h3>Day-to-day operations</h3><p>Route requests to the right person, pass job details between teams, and flag missing information before work stalls.</p></article>
-    <article class="aud"><h3>Team knowledge</h3><p>Help staff find the right checklist, policy, or past job without stopping to ask the owner.</p></article>
+    <article class="aud"><h3>Customer work</h3><p>Review incoming requests, pull together the details for an estimate, and follow up on open conversations.</p></article>
+    <article class="aud"><h3>Day-to-day operations</h3><p>Check job status, update records, and flag missing information before it holds up the next person.</p></article>
+    <article class="aud"><h3>Team knowledge</h3><p>Find answers in company documents, compare past jobs, or build a searchable guide your staff can use.</p></article>
   </div>
 </section>
 
