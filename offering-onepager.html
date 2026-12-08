@@ -7,22 +7,22 @@
   @page { size: letter; margin: 0; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { background:#e8eaee; }
-  body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#101218; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#070B12; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .page { position:relative; width:8.5in; height:1054px; margin:0 auto; background:#ffffff; overflow:hidden; }
   @media screen { .page { margin:24px auto; box-shadow:0 8px 40px rgba(10,15,30,.18); } }
 
-  .hdr { position:absolute; left:48px; right:48px; top:34px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid #101218; padding-bottom:10px; }
+  .hdr { position:absolute; left:48px; right:48px; top:34px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid #070B12; padding-bottom:10px; }
   .brand { display:flex; align-items:center; gap:12px; }
   .brand .mark { width:30px; height:30px; }
   .brand h1 { font-size:25px; font-weight:800; letter-spacing:-.5px; }
   .brand .tag { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#5a6170; margin-top:2px; }
   .hdr .who { text-align:right; font-size:10.5px; color:#3a4150; line-height:1.45; }
-  .hdr .who b { color:#101218; }
+  .hdr .who b { color:#070B12; }
   .lede { position:absolute; left:48px; right:48px; top:112px; font-size:12.5px; line-height:1.5; color:#2a3140; }
-  .lede b { color:#101218; }
+  .lede b { color:#070B12; }
 
   .band { position:absolute; left:48px; right:48px; top:178px; font-size:10.5px; line-height:1.5; color:#2a3140; background:#fbfcfe; border:1px solid #dfe3e9; border-radius:8px; padding:8px 12px; }
-  .band b { color:#101218; letter-spacing:.08em; }
+  .band b { color:#070B12; letter-spacing:.08em; }
 
   .cols { position:absolute; left:48px; right:48px; top:236px; bottom:100px; display:flex; gap:14px; }
   .rail { width:2.28in; flex:none; display:flex; flex-direction:column; gap:10px; }
@@ -34,27 +34,27 @@
   .incl { display:flex; flex-direction:column; gap:6px; }
   .incl .row { display:flex; gap:8px; align-items:flex-start; font-size:10.5px; line-height:1.42; color:#2a3140; }
   .incl .row svg { flex:none; margin-top:1px; }
-  .incl .row b { color:#101218; }
-  .incl .n { flex:none; width:15px; height:15px; border-radius:50%; background:#2f6bff; color:#fff; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .incl .row b { color:#070B12; }
+  .incl .n { flex:none; width:15px; height:15px; border-radius:50%; background:#6366F1; color:#fff; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px; }
 
   .card { border:1px solid #dfe3e9; border-radius:10px; padding:11px 12px 10px; background:#ffffff; display:flex; flex-direction:column; position:relative; overflow:hidden; }
-  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--acc,#2f6bff); }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,#22D3EE 0%,#6366F1 55%,#A78BFA 100%); }
   .card .top { display:flex; align-items:center; gap:7px; margin-bottom:4px; min-width:0; }
   .card .top svg { flex:none; }
-  .card .tier { flex:1; min-width:0; font-size:9px; font-weight:800; letter-spacing:.1em; color:var(--acc,#2f6bff); text-transform:uppercase; }
+  .card .tier { flex:1; min-width:0; font-size:9px; font-weight:800; letter-spacing:.1em; color:#6366F1; text-transform:uppercase; }
   .card h4 { font-size:13px; font-weight:800; letter-spacing:-.2px; margin-bottom:5px; }
-  .card .price { margin-left:auto; text-align:right; font-size:12px; font-weight:800; color:#101218; min-width:0; }
+  .card .price { margin-left:auto; text-align:right; font-size:12px; font-weight:800; color:#070B12; min-width:0; }
   .card .price small { display:block; font-size:9px; font-weight:600; color:#5a6170; letter-spacing:.04em; }
   .card p.desc { font-size:10.5px; line-height:1.42; color:#3a4150; margin-bottom:6px; }
   .card ul { list-style:none; margin-top:auto; }
   .card li { font-size:10px; line-height:1.42; color:#2a3140; padding-left:12px; position:relative; margin-bottom:3px; }
-  .card li::before { content:""; position:absolute; left:0; top:5px; width:5px; height:5px; border-radius:2px; background:var(--acc,#2f6bff); }
-  .card li b { color:#101218; }
+  .card li::before { content:""; position:absolute; left:0; top:5px; width:5px; height:5px; border-radius:2px; background:#22D3EE; }
+  .card li b { color:#070B12; }
 
-  .cta { position:absolute; left:48px; right:48px; top:962px; background:#101218; color:#fff; border-radius:10px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .cta { position:absolute; left:48px; right:48px; top:962px; background:#070B12; color:#fff; border-radius:10px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .cta .t { font-size:14px; font-weight:800; letter-spacing:-.2px; }
   .cta .s { font-size:10.5px; color:#c6cbd6; margin-top:2px; }
-  .cta .btn { background:#2f6bff; color:#fff; font-size:11.5px; font-weight:700; padding:9px 16px; border-radius:8px; white-space:nowrap; }
+  .cta .btn { background:#6366F1; color:#fff; font-size:11.5px; font-weight:700; padding:9px 16px; border-radius:8px; white-space:nowrap; }
   .cta .meta { font-size:10px; color:#c6cbd6; text-align:right; line-height:1.5; }
 </style>
 </head>
@@ -85,9 +85,9 @@
       <div class="panel">
         <h3>What your teammate handles</h3>
         <div class="incl">
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 3.5h10v6.5H6L3.5 12V10H2z" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round"/></svg><span><b>Customer work</b> &mdash; review requests, gather estimate details, follow up on open conversations.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 2.5h8v9H3z" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="#2f6bff" stroke-width="1.1" stroke-linecap="round"/></svg><span><b>Day-to-day operations</b> &mdash; check job status, update records, flag missing information.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 4.5a4.5 3 0 0 1 9 0 4.5 3 0 0 1-9 0zM2.5 4.5v5a4.5 3 0 0 0 9 0v-5" fill="none" stroke="#2f6bff" stroke-width="1.2"/></svg><span><b>Team knowledge</b> &mdash; find answers in company documents, compare past jobs, build searchable guides.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 3.5h10v6.5H6L3.5 12V10H2z" fill="none" stroke="#22D3EE" stroke-width="1.3" stroke-linejoin="round"/></svg><span><b>Customer work</b> &mdash; review requests, gather estimate details, follow up on open conversations.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 2.5h8v9H3z" fill="none" stroke="#22D3EE" stroke-width="1.3"/><path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="#22D3EE" stroke-width="1.1" stroke-linecap="round"/></svg><span><b>Day-to-day operations</b> &mdash; check job status, update records, flag missing information.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 4.5a4.5 3 0 0 1 9 0 4.5 3 0 0 1-9 0zM2.5 4.5v5a4.5 3 0 0 0 9 0v-5" fill="none" stroke="#22D3EE" stroke-width="1.2"/></svg><span><b>Team knowledge</b> &mdash; find answers in company documents, compare past jobs, build searchable guides.</span></div>
         </div>
       </div>
       <div class="panel">
@@ -102,17 +102,17 @@
       <div class="panel">
         <h3>Your data, your rules</h3>
         <div class="incl">
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You choose which steps run on their own and which need a person&rsquo;s approval.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="6.5" rx="1.6" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#2f6bff" stroke-width="1.3"/></svg><span>We review where data is processed and stored, who has access, and outside connections.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.4" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M7 4v3.4l2.4 1.6" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linecap="round"/></svg><span>Custom integrations are quoted separately. No extra work without your approval.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You choose which steps run on their own and which need a person&rsquo;s approval.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="6.5" rx="1.6" fill="none" stroke="#22D3EE" stroke-width="1.3"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#22D3EE" stroke-width="1.3"/></svg><span>We review where data is processed and stored, who has access, and outside connections.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.4" fill="none" stroke="#22D3EE" stroke-width="1.3"/><path d="M7 4v3.4l2.4 1.6" fill="none" stroke="#22D3EE" stroke-width="1.3" stroke-linecap="round"/></svg><span>Custom integrations are quoted separately. No extra work without your approval.</span></div>
         </div>
       </div>
     </div>
 
     <div class="main">
-      <div class="card" style="--acc:#2f6bff">
+      <div class="card">
         <div class="top">
-          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="4.4" rx="1.4" fill="none" stroke="#2f6bff" stroke-width="1.4"/><rect x="2" y="8.6" width="12" height="4.4" rx="1.4" fill="none" stroke="#2f6bff" stroke-width="1.4"/><circle cx="4.6" cy="5.2" r=".8" fill="#2f6bff"/><circle cx="4.6" cy="10.8" r=".8" fill="#2f6bff"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="4.4" rx="1.4" fill="none" stroke="#22D3EE" stroke-width="1.4"/><rect x="2" y="8.6" width="12" height="4.4" rx="1.4" fill="none" stroke="#22D3EE" stroke-width="1.4"/><circle cx="4.6" cy="5.2" r=".8" fill="#22D3EE"/><circle cx="4.6" cy="10.8" r=".8" fill="#22D3EE"/></svg>
           <div class="tier">Lowest upfront cost</div>
           <div class="price">$2,490<small>fixed one-time installation</small></div>
         </div>
@@ -125,9 +125,9 @@
         </ul>
       </div>
 
-      <div class="card" style="--acc:#5b8bff">
+      <div class="card">
         <div class="top">
-          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="8" height="8" rx="1.6" fill="none" stroke="#5b8bff" stroke-width="1.4"/><circle cx="6" cy="8" r="2" fill="none" stroke="#5b8bff" stroke-width="1.2"/><path d="M10 8h4" stroke="#5b8bff" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="8" height="8" rx="1.6" fill="none" stroke="#22D3EE" stroke-width="1.4"/><circle cx="6" cy="8" r="2" fill="none" stroke="#22D3EE" stroke-width="1.2"/><path d="M10 8h4" stroke="#22D3EE" stroke-width="1.3" stroke-linecap="round"/></svg>
           <div class="tier">On-site &middot; hybrid</div>
           <div class="price">$3,950<small>fixed one-time installation</small></div>
         </div>
@@ -140,9 +140,9 @@
         </ul>
       </div>
 
-      <div class="card" style="--acc:#101218">
+      <div class="card">
         <div class="top">
-          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2.4" y="3.4" width="11.2" height="9.2" rx="2" fill="none" stroke="#101218" stroke-width="1.4"/><circle cx="8" cy="8" r="2.4" fill="none" stroke="#101218" stroke-width="1.3"/><path d="M2.4 8h-1.4M15 8h-1.4M8 3.4v-1.8M8 14.4v-1.8" stroke="#101218" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2.4" y="3.4" width="11.2" height="9.2" rx="2" fill="none" stroke="#22D3EE" stroke-width="1.4"/><circle cx="8" cy="8" r="2.4" fill="none" stroke="#22D3EE" stroke-width="1.3"/><path d="M2.4 8h-1.4M15 8h-1.4M8 3.4v-1.8M8 14.4v-1.8" stroke="#22D3EE" stroke-width="1.2" stroke-linecap="round"/></svg>
           <div class="tier">Premium &middot; fully local</div>
           <div class="price">Fixed written quote<small>hardware + installation</small></div>
         </div>
@@ -155,9 +155,9 @@
         </ul>
       </div>
 
-      <div class="card" style="--acc:#5a6170">
+      <div class="card">
         <div class="top">
-          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 13.6C8 13.6 2.8 10.6 2.8 7a2.9 2.9 0 0 1 5.2-1.8A2.9 2.9 0 0 1 13.2 7c0 3.6-5.2 6.6-5.2 6.6z" fill="none" stroke="#5a6170" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 13.6C8 13.6 2.8 10.6 2.8 7a2.9 2.9 0 0 1 5.2-1.8A2.9 2.9 0 0 1 13.2 7c0 3.6-5.2 6.6-5.2 6.6z" fill="none" stroke="#22D3EE" stroke-width="1.4" stroke-linejoin="round"/></svg>
           <div class="tier">Optional &middot; after installation</div>
           <div class="price">$350/mo<small>one supported installation</small></div>
         </div>
