@@ -39,15 +39,16 @@
   }
   /* ---- ambient color wash, independent of the animated points ---- */
   body{
-    background-image:linear-gradient(to bottom,
-      rgba(49,86,124,.19) 0%, rgba(59,55,112,.12) 34%, transparent 92%);
-    background-size:100% 850px;
+    background-image:linear-gradient(to bottom right,
+      rgba(27,145,150,.16) 0%, rgba(36,91,127,.10) 28%,
+      rgba(69,58,126,.10) 57%, rgba(116,71,177,.19) 100%);
+    background-size:100% 100%;
     background-repeat:no-repeat;
   }
   /* ---- animated data surface ---- */
   #data-field{position:absolute;inset:0 0 auto auto;width:100%;height:clamp(460px,56vw,730px);z-index:-1;pointer-events:none;
     mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 19%,black 43%,black 94%,transparent),linear-gradient(180deg,black 55%,transparent 98%);mask-composite:intersect}
-  @media(max-width:700px){#data-field{width:100%;height:500px;opacity:.52;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.68) 20%,black 61%),linear-gradient(180deg,black 39%,transparent 92%)}}
+  @media(max-width:700px){#data-field{width:100%;height:500px;opacity:.62;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.68) 20%,black 61%),linear-gradient(180deg,black 39%,transparent 92%)}}
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---- nav ---- */
@@ -486,8 +487,8 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       const {x,y,u,v,focus,color} = point;
       const lift = Math.sin(u*9.8+v*5.7-t*.83)*.62 + Math.sin(u*14-v*8+t*.43)*.38;
       const value = .5 + .5*Math.sin(u*12-v*9-t*.93);
-      const r = .62 + v*.49 + value*.29;
-      ctx.fillStyle = `rgba(${color},${(.12 + value*.21)*focus})`;
+      const r = .77 + v*.52 + value*.31;
+      ctx.fillStyle = `rgba(${color},${(.18 + value*.29)*focus})`;
       point.surfaceY = y-lift*h*.105;
       ctx.beginPath(); ctx.arc(x,point.surfaceY,r,0,Math.PI*2); ctx.fill();
     }
@@ -531,7 +532,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       const glow = Math.max(0,1-Math.abs(k-head)/4.1)**1.6;
       if (!glow) continue;
       const point = points[index];
-      ctx.fillStyle=`rgba(142,204,235,${glow*.59})`;
+      ctx.fillStyle=`rgba(142,204,235,${glow*.66})`;
       ctx.beginPath();ctx.arc(point.x,point.surfaceY,1.1+glow*1.05,0,Math.PI*2);ctx.fill();
     }
   }
