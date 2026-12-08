@@ -456,14 +456,14 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 </footer>
 
 <script>
-// One continuous upward signal at a time on a stationary neural mesh.
+// Continuous upward routes avoid the links lit on the previous pass.
 (() => {
   const canvas = document.getElementById('neural-field');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const layoutSeed = Math.floor(Math.random() * 4294967296);
-  let w, h, columnWidth, nodes, edges, outgoing, roots, next, lastRoot, frame = 0, start = 0, last = -Infinity;
+  let w, h, columnWidth, nodes, edges, outgoing, roots, next, history, frame = 0, start = 0, last = -Infinity;
   function layout() {
     w = innerWidth; h = innerHeight;
     const scale = Math.min(devicePixelRatio || 1, 2);
@@ -487,8 +487,8 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       for (const [i, n] of layer.entries()) {
         if (i && rand() < .46) edges.push([layer[i-1], n]);
         if (prior.length) edges.push([prior[i], n]);
-        const neighbors = prior.filter(p => p.col !== i).sort((a,b)=>Math.abs(a.x-n.x)-Math.abs(b.x-n.x)).slice(0,3);
-        if (neighbors.length && rand() < .72) edges.push([neighbors.splice(Math.floor(rand()*neighbors.length),1)[0], n]);
+        const neighbors = [prior[i-1], prior[i+1]].filter(Boolean);
+        if (neighbors.length) edges.push([neighbors.splice(Math.floor(rand()*neighbors.length),1)[0], n]);
         if (neighbors.length && rand() < .16) edges.push([neighbors[Math.floor(rand()*neighbors.length)], n]);
       }
       nodes.push(...layer); prior = layer;
@@ -506,32 +506,56 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     });
     const bottom = nodes.at(-1).row;
     roots = nodes.filter(n => n.row === bottom);
-    next = .18; lastRoot = null;
+    next = .18; history = [];
+  }
+  function chooseRoute() {
+    const recent = new Map();
+    for (const [age, pass] of history.entries()) {
+      for (const edge of pass) recent.set(edge, (recent.get(edge) || 0) + (age === 0 ? 0 : 6 / age));
+    }
+    const blocked = new Set(history[0]);
+    const jitter = new Map(edges.map(edge => [edge,Math.random()]));
+    let best;
+    for (const root of roots) {
+      if (root === history[0]?.[0].a) continue;
+      const memo = new Map();
+      function climb(node) {
+        if (node.row === 0) return {cost:0, path:[]};
+        if (memo.has(node)) return memo.get(node);
+        let choice;
+        for (const edge of outgoing.get(node) || []) {
+          if (blocked.has(edge) || Math.abs(edge.b.col-root.col) > 1) continue;
+          const rest = climb(edge.b);
+          if (!rest) continue;
+          const cost = rest.cost + (recent.get(edge) || 0) + jitter.get(edge)
+            + .35*Math.abs(edge.b.x-node.x)/columnWidth;
+          if (!choice || cost < choice.cost) choice = {cost, path:[edge,...rest.path]};
+        }
+        memo.set(node,choice);
+        return choice;
+      }
+      // Each route is confined to at most three columns; an unused vertical lane always exists.
+      const route = climb(root);
+      if (!route) continue;
+      const lastUse = history.findIndex(pass => pass[0].a === root);
+      const score = route.cost + Math.random()*2 + (lastUse < 0 ? 0 : 8/lastUse);
+      if (!best || score < best.score) best = {score, path:route.path};
+    }
+    return best.path;
   }
   function schedule(now) {
     if (now < next || !roots.length) return;
-    const starters = roots.length > 1 ? roots.filter(n => n !== lastRoot) : roots;
-    const root = starters[Math.floor(Math.random()*starters.length)];
-    let node = root, time = now;
-    lastRoot = root;
-    // Use one cadence and one connected route per pass. Randomness chooses the route, not branches.
+    const route = chooseRoute();
+    history = [route,...history].slice(0,8);
     const hop = .18 + Math.random()*.05;
     const duration = hop*2.25;
     const strength = .35 + Math.random()*.07;
-    while (outgoing.has(node)) {
-      const choices = outgoing.get(node).filter(e => Math.abs(e.b.col-root.col) <= 1);
-      const weights = choices.map(e => 1/(1+3*Math.abs(e.b.x-node.x)/columnWidth));
-      let pick = Math.random()*weights.reduce((sum,weight)=>sum+weight,0);
-      let index = 0;
-      while (index < weights.length-1 && pick >= weights[index]) pick -= weights[index++];
-      const edge = choices[index];
-      edge.start = time;
+    for (const [index, edge] of route.entries()) {
+      edge.start = now + index*hop;
       edge.duration = duration;
       edge.strength = strength;
-      node = edge.b;
-      time += hop;
     }
-    next = time - hop + duration + .04 + Math.random()*.10;
+    next = now + (route.length-1)*hop + duration + .04 + Math.random()*.10;
   }
   function paint(seconds, animate) {
     if (animate) schedule(seconds);
