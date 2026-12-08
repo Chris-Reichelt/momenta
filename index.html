@@ -37,17 +37,17 @@
     font-family:var(--body);background:var(--ink);color:var(--txt);
     line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;
   }
-  /* ---- kinetic background ---- */
-  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
-  .bg::before{content:"";position:absolute;top:-30%;left:-20%;width:70%;height:80%;
-    background:radial-gradient(closest-side,rgba(34,211,238,.16),transparent 70%);filter:blur(20px);
-    animation:drift1 22s ease-in-out infinite alternate}
-  .bg::after{content:"";position:absolute;bottom:-30%;right:-20%;width:70%;height:80%;
-    background:radial-gradient(closest-side,rgba(99,102,241,.16),transparent 70%);filter:blur(20px);
-    animation:drift2 26s ease-in-out infinite alternate}
-  @keyframes drift1{to{transform:translate(12%,10%)}}
-  @keyframes drift2{to{transform:translate(-12%,-8%)}}
-  #neural-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  /* ---- ambient color wash, independent of the animated points ---- */
+  body{
+    background-image:linear-gradient(to bottom,
+      rgba(49,86,124,.19) 0%, rgba(59,55,112,.12) 34%, transparent 92%);
+    background-size:100% 850px;
+    background-repeat:no-repeat;
+  }
+  /* ---- animated data surface ---- */
+  #data-field{position:absolute;inset:0 0 auto auto;width:100%;height:clamp(460px,56vw,730px);z-index:-1;pointer-events:none;
+    mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 19%,black 43%,black 94%,transparent),linear-gradient(180deg,black 55%,transparent 98%);mask-composite:intersect}
+  @media(max-width:700px){#data-field{width:100%;height:500px;opacity:.52;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.68) 20%,black 61%),linear-gradient(180deg,black 39%,transparent 92%)}}
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---- nav ---- */
@@ -72,8 +72,7 @@
   .hero{padding:170px 0 90px;position:relative}
   .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid var(--line);
     border-radius:999px;font-size:.8rem;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:28px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.4}}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
   h1{font-family:var(--disp);font-size:clamp(2.9rem,7vw,5.2rem);font-weight:700;line-height:1.02;letter-spacing:-.03em;margin-bottom:24px}
   h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p.lead{font-size:clamp(1.05rem,2.2vw,1.28rem);color:var(--mut);max-width:640px;margin-bottom:16px}
@@ -231,8 +230,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<canvas id="neural-field" aria-hidden="true"></canvas>
+<canvas id="data-field" aria-hidden="true"></canvas>
 
 <nav aria-label="Main navigation">
   <div class="navin">
@@ -456,156 +454,102 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 </footer>
 
 <script>
-// Continuous upward routes avoid the links lit on the previous pass.
+// A gently shifting field of sampled values. No live or customer data.
 (() => {
-  const canvas = document.getElementById('neural-field');
+  const canvas = document.querySelector('#data-field');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const layoutSeed = Math.floor(Math.random() * 4294967296);
-  let w, h, columnWidth, nodes, edges, outgoing, roots, next, history, frame = 0, start = 0, last = -Infinity;
+  const palette = ['95,156,203','92,191,217','120,129,223','156,136,223'];
+  let w, h, points, visible = true, frame = 0, last, elapsed = 0;
   function layout() {
-    w = innerWidth; h = innerHeight;
-    const scale = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    let seed = layoutSeed;
-    const rand = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-    const small = w < 680;
-    const rows = Math.max(5, Math.min(10, Math.ceil(h / 112)));
-    const cols = Math.max(4, Math.min(14, Math.ceil(w / 116)));
-    columnWidth = w / cols;
-    nodes = []; edges = [];
-    let prior = [];
-    for (let row = 0; row < rows; row++) {
-      const layer = Array.from({length: cols}, (_, col) => {
-        const x = (col + .5 + (rand()-.5)*.8) * w / cols;
-        return {row, col, x, y:(row + .5 + (rand()-.5)*.8) * h / rows,
-          hue: rand() < .58 ? '71,207,231' : '154,136,255',
-          strength: (small ? .72 : 1) * (.75 + rand()*.25), radius: 1.1 + rand()*1.1};
-      });
-      for (const [i, n] of layer.entries()) {
-        if (i && rand() < .46) edges.push([layer[i-1], n]);
-        if (prior.length) edges.push([prior[i], n]);
-        const neighbors = [prior[i-1], prior[i+1]].filter(Boolean);
-        if (neighbors.length) edges.push([neighbors.splice(Math.floor(rand()*neighbors.length),1)[0], n]);
-        if (neighbors.length && rand() < .16) edges.push([neighbors[Math.floor(rand()*neighbors.length)], n]);
-      }
-      nodes.push(...layer); prior = layer;
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    points = [];
+    for (let j = 0; j < 26; j++) for (let i = 0; i < 49; i++) {
+      const u = i/48, v = j/25, depth = .69 + v*.53;
+      const x = w*(.51+(u-.5)*depth*1.34+(v-.5)*.10);
+      const y = h*(.29+v*.56+(u-.5)*.23);
+      const focus = Math.exp(-((u-.63)**2*5+(v-.53)**2*5));
+      const color = palette[Math.min(3,Math.floor((u*.75+v*.25)*4))];
+      points.push({x,y,u,v,focus,color});
     }
   }
-  function preparePaths() {
-    outgoing = new Map();
-    edges = edges.map(([b,a]) => {
-      const edge = {a,b,start:-Infinity,duration:1,strength:0};
-      if (b.row === a.row - 1 && Math.abs(b.col-a.col) <= 1 && b.y < a.y) {
-        if (!outgoing.has(a)) outgoing.set(a,[]);
-        outgoing.get(a).push(edge);
-      }
-      return edge;
-    });
-    const bottom = nodes.at(-1).row;
-    roots = nodes.filter(n => n.row === bottom);
-    next = .18; history = [];
-  }
-  function chooseRoute() {
-    const recent = new Map();
-    for (const [age, pass] of history.entries()) {
-      for (const edge of pass) recent.set(edge, (recent.get(edge) || 0) + (age === 0 ? 0 : 6 / age));
-    }
-    const blocked = new Set(history[0]);
-    const jitter = new Map(edges.map(edge => [edge,Math.random()]));
-    let best;
-    for (const root of roots) {
-      if (root === history[0]?.[0].a) continue;
-      const memo = new Map();
-      function climb(node) {
-        if (node.row === 0) return {cost:0, path:[]};
-        if (memo.has(node)) return memo.get(node);
-        let choice;
-        for (const edge of outgoing.get(node) || []) {
-          if (blocked.has(edge) || Math.abs(edge.b.col-root.col) > 1) continue;
-          const rest = climb(edge.b);
-          if (!rest) continue;
-          const cost = rest.cost + (recent.get(edge) || 0) + jitter.get(edge)
-            + .35*Math.abs(edge.b.x-node.x)/columnWidth;
-          if (!choice || cost < choice.cost) choice = {cost, path:[edge,...rest.path]};
-        }
-        memo.set(node,choice);
-        return choice;
-      }
-      // Each route is confined to at most three columns; an unused vertical lane always exists.
-      const route = climb(root);
-      if (!route) continue;
-      const lastUse = history.findIndex(pass => pass[0].a === root);
-      const score = route.cost + Math.random()*2 + (lastUse < 0 ? 0 : 8/lastUse);
-      if (!best || score < best.score) best = {score, path:route.path};
-    }
-    return best.path;
-  }
-  function schedule(now) {
-    if (now < next || !roots.length) return;
-    const route = chooseRoute();
-    history = [route,...history].slice(0,8);
-    const hop = .18 + Math.random()*.05;
-    const duration = hop*2.25;
-    const strength = .35 + Math.random()*.07;
-    for (const [index, edge] of route.entries()) {
-      edge.start = now + index*hop;
-      edge.duration = duration;
-      edge.strength = strength;
-    }
-    next = now + (route.length-1)*hop + duration + .04 + Math.random()*.10;
-  }
-  function paint(seconds, animate) {
-    if (animate) schedule(seconds);
+  function draw(t) {
     ctx.clearRect(0,0,w,h);
-    const junctions = new Map();
-    for (const {a,b,start,duration,strength} of edges) {
-      const phase = (seconds-start)/duration;
-      const glow = animate && phase > 0 && phase < 1 ? Math.sin(Math.PI*phase)**2 * strength : 0;
-      if (glow > .006) {
-        // Let the receiving junction peak slightly after the link begins to glow.
-        const bump = (center, width) => Math.max(0,1-Math.abs(phase-center)/width)**2;
-        for (const [node, intensity] of [[a,bump(.35,.38)],[b,bump(.62,.40)]]) {
-          const light = Math.min(1,intensity*strength*2.7);
-          if (light > (junctions.get(node) || 0)) junctions.set(node, light);
-        }
-      }
-      const alpha = (.085 + glow)*Math.min(a.strength,b.strength);
-      if (glow > .025) {
-        ctx.strokeStyle=`rgba(${b.hue},${glow*.22})`;
-        ctx.lineWidth=4; ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-      }
-      ctx.strokeStyle=`rgba(${b.hue},${alpha})`;
-      ctx.lineWidth=1 + glow*1.4; ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    const mist = ctx.createRadialGradient(w*.72,h*.48,0,w*.72,h*.48,w*.47);
+    mist.addColorStop(0,'rgba(75,104,184,.12)'); mist.addColorStop(1,'rgba(75,104,184,0)');
+    ctx.fillStyle=mist; ctx.fillRect(0,0,w,h);
+    for (const point of points) {
+      const {x,y,u,v,focus,color} = point;
+      const lift = Math.sin(u*9.8+v*5.7-t*.83)*.62 + Math.sin(u*14-v*8+t*.43)*.38;
+      const value = .5 + .5*Math.sin(u*12-v*9-t*.93);
+      const r = .62 + v*.49 + value*.29;
+      ctx.fillStyle = `rgba(${color},${(.12 + value*.21)*focus})`;
+      point.surfaceY = y-lift*h*.105;
+      ctx.beginPath(); ctx.arc(x,point.surfaceY,r,0,Math.PI*2); ctx.fill();
     }
-    for (const n of nodes) {
-      const light = junctions.get(n) || 0;
-      if (light > .018) {
-        const radius = 5 + light*6;
-        const halo = ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,radius);
-        halo.addColorStop(0,`rgba(${n.hue},${light*.40})`);
-        halo.addColorStop(1,`rgba(${n.hue},0)`);
-        ctx.fillStyle=halo;ctx.beginPath();ctx.arc(n.x,n.y,radius,0,Math.PI*2);ctx.fill();
+    if (!reduced.matches) drawSignal(t);
+  }
+  let signalPass = -1, signalRoute = [], zoneQueue = [], lastZone = -1;
+  function chooseSignalRoute() {
+    // Shuffle all three regions so none can be skipped for several passes.
+    if (!zoneQueue.length) {
+      zoneQueue = [0,1,2];
+      for (let i=2;i>0;i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [zoneQueue[i],zoneQueue[j]] = [zoneQueue[j],zoneQueue[i]];
       }
-      ctx.fillStyle=light > .018 ? `rgba(206,236,255,${.25+light*.55})` : `rgba(${n.hue},${.25*n.strength})`;
-      ctx.beginPath();ctx.arc(n.x,n.y,n.radius+light*1.65,0,Math.PI*2);ctx.fill();
+      if (zoneQueue[0] === lastZone) zoneQueue.push(zoneQueue.shift());
+    }
+    lastZone = zoneQueue.shift();
+    const ranges = [[7,18],[21,31],[34,44]];
+    const [left,right] = ranges[lastZone];
+    let col = left+2+Math.floor(Math.random()*(right-left-3));
+    let row = 21+Math.floor(Math.random()*3);
+    const route = [row*49+col];
+    for (let i=0;i<24;i++) {
+      const step = Math.random();
+      const next = col+(step < .39 ? -1 : step > .61 ? 1 : 0);
+      const lateral = next >= left && next <= right ? next : col;
+      // Occasional sideways steps lengthen the pass; otherwise climb one row.
+      if (i%4 === 0 && lateral !== col && (route.at(-2) !== row*49+lateral)) col=lateral;
+      else if (row > 3) { row--; col=lateral; }
+      else break;
+      route.push(row*49+col);
+    }
+    return route;
+  }
+  function drawSignal(t) {
+    const cycle = 5.6, offset = t+.7;
+    const pass = Math.floor(offset/cycle);
+    if (pass !== signalPass) { signalRoute=chooseSignalRoute(); signalPass=pass; }
+    const head = offset%cycle * 6.1 - 4.2;
+    for (const [k,index] of signalRoute.entries()) {
+      const glow = Math.max(0,1-Math.abs(k-head)/4.1)**1.6;
+      if (!glow) continue;
+      const point = points[index];
+      ctx.fillStyle=`rgba(142,204,235,${glow*.59})`;
+      ctx.beginPath();ctx.arc(point.x,point.surfaceY,1.1+glow*1.05,0,Math.PI*2);ctx.fill();
     }
   }
-  function tick(ts) {
-    if (!start) start = ts;
-    if (ts-last>=33) { paint((ts-start)/1000,true); last=ts; }
-    frame=requestAnimationFrame(tick);
+  function tick(now) {
+    if (reduced.matches) { sync(); return; }
+    if (last !== undefined) elapsed += Math.min(now-last,80)/1000;
+    last=now; draw(elapsed); frame=requestAnimationFrame(tick);
   }
-  function reset() {
-    cancelAnimationFrame(frame); start=0; last=-Infinity; layout(); preparePaths(); paint(0,false);
-    if (!reduced.matches && !document.hidden) frame=requestAnimationFrame(tick);
+  function sync() {
+    cancelAnimationFrame(frame); frame=0; last=undefined;
+    if (reduced.matches) { draw(0); return; }
+    if (visible && !document.hidden) frame=requestAnimationFrame(tick);
   }
-  addEventListener('resize',reset,{passive:true});
-  reduced.addEventListener('change',reset);
-  document.addEventListener('visibilitychange',reset);
-  reset();
+  new ResizeObserver(() => {layout();draw(reduced.matches?0:elapsed);}).observe(canvas);
+  new IntersectionObserver(([entry]) => {visible=entry.isIntersecting;sync();}).observe(canvas);
+  reduced.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  layout();draw(0);sync();
 })();
 </script>
 </body>
