@@ -228,6 +228,10 @@ main > section.wrap { padding-block: clamp(46px, 6vw, 76px) 0; }
 main > section#serve.wrap { padding-block-start: clamp(44px, 5vw, 64px); }
 main > section#services.wrap { padding-block: clamp(46px, 6vw, 76px) 0; }
 main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
+  #services :is(.offer,.sovereign-strip,.managed-care){position:relative}
+  .offer-action{position:absolute;inset:0;border-radius:inherit;cursor:pointer}
+  #services :is(.offer,.sovereign-strip,.managed-care):has(.offer-action:is(:hover,:focus-visible,[aria-current])){outline:2px solid var(--cyan);outline-offset:3px}
+  #contact{scroll-margin-top:110px}
 </style>
 </head>
 <body>
@@ -337,11 +341,13 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       <p class="offer-kicker">LOWEST UPFRONT COST</p><h3>Hosted AI Teammate</h3>
       <div class="offer-price">$2,490 <span>Fixed one-time installation</span></div>
       <dl><dt>Teammate runs on</dt><dd>A virtual server. No office hardware required.</dd><dt>AI model runs on</dt><dd>A cloud provider that processes approved task inputs.</dd><dt>Separate costs</dt><dd>Server hosting and cloud AI usage.</dd></dl>
+    <a class="offer-action" data-offer="hosted" href="#contact" aria-label="Select Hosted"></a>
     </article>
     <article class="tier offer">
       <p class="offer-kicker">ON-SITE · HYBRID</p><h3>Hybrid AI Teammate</h3>
       <div class="offer-price">$3,950 <span>Fixed one-time installation</span></div>
       <dl><dt>Teammate runs on</dt><dd>A small computer in your office.</dd><dt>AI model runs on</dt><dd>A cloud provider that processes approved task inputs.</dd><dt>Separate costs</dt><dd>Office hardware and cloud AI usage.</dd></dl>
+    <a class="offer-action" data-offer="hybrid" href="#contact" aria-label="Select Hybrid"></a>
     </article>
   </div>
   <article class="sovereign-strip" aria-labelledby="sovereign-title">
@@ -351,13 +357,15 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     </div>
     <div class="sovereign-quote"><strong>Fixed written quote</strong><span>Hardware + installation</span></div>
     <p class="sovereign-benefit"><strong>No cloud AI fees. No exposure to cloud model price hikes.</strong> Power, maintenance, and connected services can still cost extra. External tools may need internet access.</p>
+    <a class="offer-action" data-offer="sovereign" href="#contact" aria-label="Select Sovereign"></a>
   </article>
   <aside class="offer-care managed-care" aria-labelledby="care-title">
-    <div class="care-main"><p class="care-kicker">OPTIONAL &middot; AFTER INSTALLATION</p>
-    <h3 id="care-title">Managed Care</h3><p>Keep your AI teammate running without having to maintain it yourself.</p></div>
-    <strong class="care-price">$350<span>/month</span><small>One standard installation</small></strong>
+    <div class="care-main"><p class="care-kicker">OUTSOURCED AI AGENT SUPPORT</p>
+    <h3 id="care-title">Managed Care</h3><p>Already have an AI agent? We can help keep it running, whether Momenta installed it or someone else did.</p></div>
+    <strong class="care-price">$350<span>/month</span><small>One supported installation</small></strong>
     <div class="care-scope"><p><b>Included:</b> Automated health checks, routine updates to the installed software, business-hours email support, and up to one hour a month for troubleshooting or small adjustments.</p>
-    <p><b>Separate:</b> Hosting, model usage, third-party licenses, hardware repairs or replacements, on-site visits, and new capabilities. Work beyond the included hour is quoted before it begins.</p></div>
+    <p><b>Separate:</b> Hosting, model usage, third-party licenses, hardware repairs or replacements, on-site visits, and new capabilities. We review existing setups before taking them on. Any onboarding, repairs, or work beyond the included hour is quoted separately before it begins.</p></div>
+    <a class="offer-action" data-offer="care" href="#contact" aria-label="Select Managed Care"></a>
   </aside>
   <p class="offer-terms"><strong>Know your costs before you commit.</strong> Standard installations are fixed-price for one teammate, one team, and supported tools, in an agreed environment. We confirm the scope, any hardware cost, and expected monthly running costs in writing before you approve. If you need custom integrations, we quote that work separately. No extra work without your approval.</p>
   <a href="#contact" class="btn btn-primary">Request a free 30-minute discovery call</a>
@@ -365,13 +373,14 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 
 <section class="cta-final wrap" aria-labelledby="get-started-title">
   <div class="sec-label">Get started</div>
-  <h2 id="get-started-title">What would you hand off to an AI teammate?</h2>
+  <h2 id="get-started-title">Send an inquiry</h2>
   <div class="contact-grid">
 <section aria-labelledby="discovery-title" id="contact" class="contact-card">
-  <div class="sec-label">Get started &mdash; free</div>
-  <h3 id="discovery-title">Free 30-minute discovery call</h3>
-  <p>No technical prep needed. We’ll email you to find a time, then use the call to see if AI is a fit for the work you have in mind.</p>
+  <div class="sec-label" id="inquiry-kind">Get started &mdash; free</div>
+  <h3 id="discovery-title" tabindex="-1">Free 30-minute discovery call</h3>
+  <p id="inquiry-next">No technical prep needed. We’ll email you to find a time, then use the call to see if AI is a fit for the work you have in mind.</p>
   <form class="contact-form" id="discoveryForm" method="post">
+    <input type="hidden" name="offering" id="inquiry-offering" value="discovery">
     <div class="cf-row">
       <div>
         <label for="disc-name">Full name</label>
@@ -389,12 +398,13 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       </div>
     </div>
     <div>
-      <label for="disc-usecase">What responsibility would you like your AI teammate to take on? <span class="opt">(optional)</span></label>
+      <label for="disc-usecase" id="inquiry-context-label">What responsibility would you like your AI teammate to take on? <span class="opt">(optional)</span></label>
       <textarea id="disc-usecase" name="use_case" placeholder="One line is plenty. For example: routing requests, following up with customers, or finding the right checklist."></textarea>
     </div>
     <button type="submit" class="btn btn-primary">Request a free discovery call</button>
+    <p class="cf-note" id="choose-again" hidden><a href="#services">Choose a different offering</a> or <a href="#contact" data-discovery>request a free discovery call</a>.</p>
     <div class="cf-status" id="discStatus" role="status" aria-live="polite"></div>
-    <div class="cf-note">Please don&rsquo;t include confidential or sensitive details &mdash; we&rsquo;ll gather specifics on the call. <a href="privacy.html">How we handle website inquiries</a>. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
+    <div class="cf-note">Please don&rsquo;t include confidential or sensitive details &mdash; we&rsquo;ll follow up for specifics. <a href="privacy.html">How we handle website inquiries</a>. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
   </form>
 </section>
 
@@ -404,9 +414,48 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 </section>
 
 <script>
-(function(){
-  // Live endpoint preserved verbatim from the previous #contact form.
-  // It is NOT called from this worktree — verification is syntax/no-network only.
+(() => {
+  const offers = {
+    hosted:['Hosted AI Teammate · $2,490 installation','Hosting and cloud AI usage are separate. We’ll confirm scope and running costs in writing before you approve. No payment is collected here.','Send installation request'],
+    hybrid:['Hybrid AI Teammate · $3,950 installation','Office hardware and cloud AI usage are separate. We’ll confirm scope and costs in writing before you approve. No payment is collected here.','Send installation request'],
+    sovereign:['Sovereign AI Teammate · Fixed written quote','Tell us what you need to run locally. We’ll confirm hardware and installation scope for a written quote. No payment is collected here.','Send quote request'],
+    care:['Managed Care · $350/month','For AI agents installed by Momenta or someone else. We’ll review your setup and confirm what we can support before you approve. No subscription starts here.','Send Managed Care request']
+  };
+  const form=document.getElementById('discoveryForm');
+  const title=document.getElementById('discovery-title');
+  const next=document.getElementById('inquiry-next');
+  const kind=document.getElementById('inquiry-kind');
+  const label=document.getElementById('inquiry-context-label');
+  const context=document.getElementById('disc-usecase');
+  const field=document.getElementById('inquiry-offering');
+  const status=document.getElementById('discStatus');
+  const button=form.querySelector('button[type=submit]');
+  const initial=[title.textContent,next.textContent,button.textContent,kind.textContent,label.innerHTML,context.placeholder];
+  function select(key){
+    const offer=offers[key];
+    field.value=offer?key:'discovery';
+    title.textContent=offer?offer[0]:initial[0];
+    next.textContent=offer?offer[1]:initial[1];
+    button.textContent=offer?offer[2]:initial[2];
+    kind.textContent=offer?'Selected offering':initial[3];
+    label.innerHTML=key==='care'?'What AI agent are you running, and what help do you need? <span class="opt">(optional)</span>':initial[4];
+    context.placeholder=key==='care'?'For example: what the agent runs on and what you’d like us to maintain or troubleshoot.':initial[5];
+    document.getElementById('choose-again').hidden=!offer;
+    status.textContent='';
+    for(const link of document.querySelectorAll('[data-offer]')) {
+      if(link.dataset.offer===key) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+    title.focus({preventScroll:true});
+  }
+  document.querySelectorAll('a[href="#contact"]').forEach(link=>link.addEventListener('click',event=>{
+    if(busy){event.preventDefault();return;}
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash!=='#contact') history.pushState(null,'','#contact');
+    select(link.dataset.offer||'discovery');
+    document.getElementById('contact').scrollIntoView({block:'start'});
+  }));
   var ENDPOINT='https://api.momentuminstalled.com/api/intake';
   var busy=false;
   async function submitMomentaIntake(e){
@@ -416,10 +465,12 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     var f=e.target, btn=f.querySelector('button[type=submit]');
     var status=document.getElementById('discStatus');
     var label=btn.textContent;
+    var selected=field.value;
     btn.disabled=true; btn.textContent='Sending\u2026';
     status.className='cf-status';
     status.textContent='Sending\u2026';
     var data=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));
+    if(data.offering==='discovery') delete data.offering;
     Object.keys(data).forEach(function(k){ if(data[k]==='') delete data[k]; });
     try{
       var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -428,6 +479,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       status.classList.add('ok');
       status.textContent=j.message||'Request received.';   // real status from the API
       f.reset();
+      field.value=selected;
     }catch(ex){
       status.classList.add('err');              // real failure fallback
       status.innerHTML='Something went wrong \u2014 please email <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a> directly.';
@@ -436,7 +488,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     }
     return false;
   }
-  document.getElementById('discoveryForm').addEventListener('submit',submitMomentaIntake);
+  form.addEventListener('submit',submitMomentaIntake);
 })();
 </script>
 
