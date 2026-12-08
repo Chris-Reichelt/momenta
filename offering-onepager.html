@@ -8,7 +8,7 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { background:#e8eaee; }
   body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#101218; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  .page { position:relative; width:8.5in; height:11in; margin:0 auto; background:#ffffff; overflow:hidden; }
+  .page { position:relative; width:8.5in; height:1054px; margin:0 auto; background:#ffffff; overflow:hidden; }
   @media screen { .page { margin:24px auto; box-shadow:0 8px 40px rgba(10,15,30,.18); } }
 
   .hdr { position:absolute; left:48px; right:48px; top:34px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid #101218; padding-bottom:10px; }
@@ -24,7 +24,7 @@
   .band { position:absolute; left:48px; right:48px; top:178px; font-size:10.5px; line-height:1.5; color:#2a3140; background:#fbfcfe; border:1px solid #dfe3e9; border-radius:8px; padding:8px 12px; }
   .band b { color:#101218; letter-spacing:.08em; }
 
-  .cols { position:absolute; left:48px; right:48px; top:236px; bottom:98px; display:flex; gap:14px; }
+  .cols { position:absolute; left:48px; right:48px; top:236px; bottom:100px; display:flex; gap:14px; }
   .rail { width:2.28in; flex:none; display:flex; flex-direction:column; gap:10px; }
   .rail .panel:last-child { flex:1; }
   .main { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:10px; min-height:0; }
@@ -51,7 +51,7 @@
   .card li::before { content:""; position:absolute; left:0; top:5px; width:5px; height:5px; border-radius:2px; background:var(--acc,#2f6bff); }
   .card li b { color:#101218; }
 
-  .cta { position:absolute; left:48px; right:48px; bottom:24px; background:#101218; color:#fff; border-radius:10px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .cta { position:absolute; left:48px; right:48px; top:962px; background:#101218; color:#fff; border-radius:10px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .cta .t { font-size:14px; font-weight:800; letter-spacing:-.2px; }
   .cta .s { font-size:10.5px; color:#c6cbd6; margin-top:2px; }
   .cta .btn { background:#2f6bff; color:#fff; font-size:11.5px; font-weight:700; padding:9px 16px; border-radius:8px; white-space:nowrap; }
@@ -85,7 +85,7 @@
       <div class="panel">
         <h3>What your teammate handles</h3>
         <div class="incl">
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 3.5h10v6.5H6L3.5 12V10H2z" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round"/></svg><span><b>Customer work</b> &mdash; follow-ups, quotes, status updates, intake triage. Replies drafted in minutes; sent only under approval rules you set.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 3.5h10v6.5H6L3.5 12V10H2z" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round"/></svg><span><b>Customer work</b> &mdash; follow-ups, quotes, status updates, intake triage. Replies drafted in minutes; sent under approval rules you set.</span></div>
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 2.5h8v9H3z" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="#2f6bff" stroke-width="1.1" stroke-linecap="round"/></svg><span><b>Day-to-day operations</b> &mdash; drafting, research, doc prep, scheduling; the repetitive work off your team&rsquo;s plate.</span></div>
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 4.5a4.5 3 0 0 1 9 0 4.5 3 0 0 1-9 0zM2.5 4.5v5a4.5 3 0 0 0 9 0v-5" fill="none" stroke="#2f6bff" stroke-width="1.2"/></svg><span><b>Team knowledge</b> &mdash; instant, cited answers from your SOPs, past work and vendor docs.</span></div>
         </div>
@@ -103,7 +103,7 @@
         <h3>Your data, your rules</h3>
         <div class="incl">
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Approval rules gate every outbound action and every task the teammate runs.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="6.5" rx="1.6" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#2f6bff" stroke-width="1.3"/></svg><span>Private deployments keep confidential work inside your network, under your governance.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="6.5" rx="1.6" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#2f6bff" stroke-width="1.3"/></svg><span>Private deployments keep confidential work inside your network.</span></div>
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.4" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M7 4v3.4l2.4 1.6" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linecap="round"/></svg><span>Fixed cost, no per-seat creep; extras quoted before they begin.</span></div>
         </div>
       </div>
