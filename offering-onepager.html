@@ -8,24 +8,25 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { background:#e8eaee; }
   body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#101218; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  .page { width:8.5in; height:11in; margin:0 auto; background:#ffffff; padding:0.42in 0.5in 0.34in; display:flex; flex-direction:column; }
+  .page { position:relative; width:8.5in; height:11in; margin:0 auto; background:#ffffff; overflow:hidden; }
   @media screen { .page { margin:24px auto; box-shadow:0 8px 40px rgba(10,15,30,.18); } }
 
-  .hdr { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid #101218; padding-bottom:10px; }
+  .hdr { position:absolute; left:48px; right:48px; top:34px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid #101218; padding-bottom:10px; }
   .brand { display:flex; align-items:center; gap:12px; }
   .brand .mark { width:34px; height:34px; }
   .brand h1 { font-size:25px; font-weight:800; letter-spacing:-.5px; }
   .brand .tag { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#5a6170; margin-top:2px; }
   .hdr .who { text-align:right; font-size:10.5px; color:#3a4150; line-height:1.45; }
   .hdr .who b { color:#101218; }
-  .lede { margin:11px 0 9px; font-size:12.5px; line-height:1.5; color:#2a3140; }
+  .lede { position:absolute; left:48px; right:48px; top:112px; font-size:12.5px; line-height:1.5; color:#2a3140; }
   .lede b { color:#101218; }
 
-  .band { margin:0 0 10px; font-size:10.5px; line-height:1.5; color:#2a3140; background:#fbfcfe; border:1px solid #dfe3e9; border-radius:8px; padding:8px 12px; }
+  .band { position:absolute; left:48px; right:48px; top:178px; font-size:10.5px; line-height:1.5; color:#2a3140; background:#fbfcfe; border:1px solid #dfe3e9; border-radius:8px; padding:8px 12px; }
   .band b { color:#101218; letter-spacing:.08em; }
 
-  .cols { display:flex; gap:14px; flex:1; min-height:0; }
+  .cols { position:absolute; left:48px; right:48px; top:236px; bottom:98px; display:flex; gap:14px; }
   .rail { width:2.28in; flex:none; display:flex; flex-direction:column; gap:10px; }
+  .rail .panel:last-child { flex:1; }
   .main { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:10px; min-height:0; }
 
   .panel { border:1px solid #dfe3e9; border-radius:10px; padding:12px 13px; background:#fbfcfe; }
@@ -50,7 +51,7 @@
   .card li::before { content:""; position:absolute; left:0; top:5px; width:5px; height:5px; border-radius:2px; background:var(--acc,#2f6bff); }
   .card li b { color:#101218; }
 
-  .cta { margin-top:12px; background:#101218; color:#fff; border-radius:10px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .cta { position:absolute; left:48px; right:48px; bottom:24px; background:#101218; color:#fff; border-radius:10px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .cta .t { font-size:14px; font-weight:800; letter-spacing:-.2px; }
   .cta .s { font-size:10.5px; color:#c6cbd6; margin-top:2px; }
   .cta .btn { background:#2f6bff; color:#fff; font-size:11.5px; font-weight:700; padding:9px 16px; border-radius:8px; white-space:nowrap; }
@@ -85,8 +86,8 @@
         <h3>What your teammate handles</h3>
         <div class="incl">
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 3.5h10v6.5H6L3.5 12V10H2z" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round"/></svg><span><b>Customer work</b> &mdash; follow-ups, quotes, status updates, intake triage. Replies drafted in minutes; sent only under approval rules you set.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 2.5h8v9H3z" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="#2f6bff" stroke-width="1.1" stroke-linecap="round"/></svg><span><b>Day-to-day operations</b> &mdash; drafting, research, document prep, scheduling. The repetitive, high-cost work comes off your team&rsquo;s plate.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 4.5a4.5 3 0 0 1 9 0 4.5 3 0 0 1-9 0zM2.5 4.5v5a4.5 3 0 0 0 9 0v-5" fill="none" stroke="#2f6bff" stroke-width="1.2"/></svg><span><b>Team knowledge</b> &mdash; instant, cited answers from your own SOPs, past work and vendor docs. No more digging through folders.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 2.5h8v9H3z" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M5 5h4M5 7.5h4M5 10h2.5" stroke="#2f6bff" stroke-width="1.1" stroke-linecap="round"/></svg><span><b>Day-to-day operations</b> &mdash; drafting, research, doc prep, scheduling; the repetitive work off your team&rsquo;s plate.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 4.5a4.5 3 0 0 1 9 0 4.5 3 0 0 1-9 0zM2.5 4.5v5a4.5 3 0 0 0 9 0v-5" fill="none" stroke="#2f6bff" stroke-width="1.2"/></svg><span><b>Team knowledge</b> &mdash; instant, cited answers from your SOPs, past work and vendor docs.</span></div>
         </div>
       </div>
       <div class="panel">
@@ -94,8 +95,8 @@
         <div class="incl">
           <div class="row"><span class="n">1</span><span><b>Free scope call (30 min).</b> We define the teammate&rsquo;s responsibility, your tools and environment.</span></div>
           <div class="row"><span class="n">2</span><span><b>Fixed written quote.</b> Scope, hardware and terms confirmed in writing before you commit.</span></div>
-          <div class="row"><span class="n">3</span><span><b>Install day.</b> Agent software configured, supported tools connected, permissions and approval rules set in your environment.</span></div>
-          <div class="row"><span class="n">4</span><span><b>Test + handoff.</b> Verified against real tasks, your team trained, documentation left behind. You own the install either way.</span></div>
+          <div class="row"><span class="n">3</span><span><b>Install day.</b> Software configured, supported tools connected, approval rules set in your environment.</span></div>
+          <div class="row"><span class="n">4</span><span><b>Test + handoff.</b> Verified on real tasks, team trained, docs left behind. You own the install either way.</span></div>
         </div>
       </div>
       <div class="panel">
@@ -103,7 +104,7 @@
         <div class="incl">
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Approval rules gate every outbound action and every task the teammate runs.</span></div>
           <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="6.5" rx="1.6" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#2f6bff" stroke-width="1.3"/></svg><span>Private deployments keep confidential work inside your network, under your governance.</span></div>
-          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.4" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M7 4v3.4l2.4 1.6" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linecap="round"/></svg><span>Fixed cost, no per-seat creep. Ongoing costs (hosting, model usage, licenses) are quoted before they begin &mdash; never after.</span></div>
+          <div class="row"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.4" fill="none" stroke="#2f6bff" stroke-width="1.3"/><path d="M7 4v3.4l2.4 1.6" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linecap="round"/></svg><span>Fixed cost, no per-seat creep; extras quoted before they begin.</span></div>
         </div>
       </div>
     </div>
