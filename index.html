@@ -209,6 +209,20 @@
   .cf-status a{color:var(--cyan);text-decoration:none}
   .cf-status.err{color:#fca5a5}
   .cf-status.ok{color:var(--cyan)}
+#services{padding-block:60px 30px}.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.offer{padding:24px;min-width:0}.offer:hover{transform:none}.offer .offer-kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:.74rem;flex:none}.offer h3{margin:8px 0}.offer-price{font:700 2.15rem/1.18 var(--disp);color:var(--txt)}.offer-price span{display:block;font:500 .85rem/1.4 var(--body);color:var(--mut);margin:5px 0 12px}.offer-fit{flex:none!important}.offer dl{margin-top:12px}.offer dt{font-size:.82rem;font-weight:700;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.offer dd{font-size:.9rem;color:var(--mut);margin:3px 0 0}.offer-care{border:1px solid var(--line);background:var(--ink2);border-radius:13px;padding:16px 20px;margin:16px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}.offer-care h3{font:600 1.05rem var(--disp);margin-bottom:5px}.offer-care p,.offer-terms{color:var(--mut);font-size:.9rem}.offer-care strong{font:700 1.4rem var(--disp);color:var(--cyan)}.offer-care strong span{font-size:.9rem}.offer-terms{margin-bottom:15px}#services>.btn{white-space:normal;text-align:center}@media(max-width:670px){.offer-grid{grid-template-columns:1fr}.offer{padding:20px}}
+
+.managed-care{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;padding:20px 24px;margin-top:18px}.managed-care .care-kicker{color:var(--cyan);font-size:.73rem;font-weight:700;letter-spacing:.12em;margin-bottom:5px}.managed-care h3{font-size:1.22rem}.managed-care .care-price{text-align:right;white-space:nowrap;font-size:1.65rem}.care-price small{display:block;color:var(--mut);font:500 .75rem/1.4 var(--body)}.care-scope{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.care-scope b{color:var(--txt)}@media(max-width:670px){.managed-care,.care-scope{grid-template-columns:minmax(0,1fr)}.managed-care .care-price{text-align:left}}
+
+.deployment-grid .offer dl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:2px}
+.deployment-grid .offer dt{margin-top:9px;padding-top:8px}
+.sovereign-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;margin-top:16px;padding:20px 24px;border:1px solid #37526d;border-radius:16px;background:linear-gradient(110deg,#0e2332,#101725)}
+.sovereign-kicker{color:#6de3ef;letter-spacing:.12em;font-size:.74rem;font-weight:700}
+.sovereign-intro h3{margin:4px 0;font:700 1.35rem var(--disp)}
+.sovereign-intro>p:last-child,.sovereign-benefit{color:#aebdd0;font-size:.92rem}
+.sovereign-quote{text-align:right;align-self:center}.sovereign-quote strong,.sovereign-quote span{display:block}.sovereign-quote span{color:#aebdd0;font-size:.85rem}
+.sovereign-benefit{grid-column:1/-1;border-top:1px solid #2d4155;padding-top:11px}.sovereign-benefit strong{color:#c5faff}
+@media(max-width:670px){.sovereign-strip{grid-template-columns:minmax(0,1fr);padding:18px 20px}.sovereign-quote{text-align:left}}
+
 /* Use block padding on section wrappers without resetting their side gutters. */
 main > section.wrap { padding-block: clamp(46px, 6vw, 76px) 0; }
 main > section#serve.wrap { padding-block-start: clamp(44px, 5vw, 64px); }
@@ -244,7 +258,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
   <p class="lead">Your business shouldn’t have to wait for you to get back to your desk. Momenta installs an AI teammate in the tools you already use. It follows up with customers, moves jobs forward, and flags decisions that need you. Give customers faster service without stretching your team thinner.</p>
   <div class="hero-cta">
     <a href="#contact" class="btn btn-primary">Request a free discovery call</a>
-    <a href="#serve" class="btn btn-ghost">See what AI can take off your plate</a>
+    <a href="#serve" class="btn btn-ghost">See what Agentic AI can take off your plate</a>
   </div>
 </header>
 
@@ -315,37 +329,44 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
   </div>
 </section>
 
-<section id="services" class="wrap">
-  <div class="sec-label">Engagement options</div>
-  <h2>Services &amp; pricing</h2>
-  <p class="sec-sub">Start with a free call, request a working session, or compare build and support costs.</p>
-  <div class="tiers">
-    <article class="tier featured">
-      <h3>Free discovery call</h3>
-      <div class="price">Free</div><div class="term">30 minutes</div>
-      <p>Bring one job you’d like to make easier. We’ll talk through whether AI is a fit.</p>
-      <a href="#contact" class="btn btn-primary">Request a free discovery call</a>
+<section id="services" class="wrap" aria-labelledby="pricing-title">
+  <div class="sec-label">Installation &amp; pricing</div>
+  <h2 id="pricing-title">Choose how your AI teammate runs.</h2>
+  <p class="sec-sub">Give your teammate a defined responsibility. Every installation includes configured agent software, supported tool connections, permissions, approval rules, testing, and team handoff.</p>
+  <div class="offer-grid deployment-grid">
+    <article class="tier featured offer">
+      <p class="offer-kicker">LOWEST UPFRONT COST</p><h3>Hosted AI Teammate</h3>
+      <div class="offer-price">$2,490 <span>Fixed one-time installation</span></div>
+      <dl><dt>Teammate runs on</dt><dd>A virtual server. No office hardware required.</dd><dt>AI model runs on</dt><dd>A cloud provider that processes approved task inputs.</dd><dt>Separate costs</dt><dd>Server hosting and cloud AI usage.</dd></dl>
     </article>
-    <article class="tier">
-      <h3>AI Clarity Session</h3>
-      <div class="price">$299</div><div class="term">90 minutes</div>
-      <p>Leave with two or three AI opportunities ranked by likely payoff and a practical first step.</p>
-      <a href="#clarity" class="btn btn-ghost">Request a Clarity Session</a>
+    <article class="tier offer">
+      <p class="offer-kicker">ON-SITE · HYBRID</p><h3>Hybrid AI Teammate</h3>
+      <div class="offer-price">$3,950 <span>Fixed one-time installation</span></div>
+      <dl><dt>Teammate runs on</dt><dd>A small computer in your office.</dd><dt>AI model runs on</dt><dd>A cloud provider that processes approved task inputs.</dd><dt>Separate costs</dt><dd>Office hardware and cloud AI usage.</dd></dl>
     </article>
   </div>
-  <h3 class="subheading">Planning, implementation &amp; support</h3>
-  <ul class="service-list">
-    <li class="service-row"><div><h4>AI Opportunity Assessment</h4><p>Review how you work and identify where AI could save time first.</p></div><div class="service-cost"><strong>$1,500–$3,500</strong><span>About 1 week · fixed fee</span></div></li>
-    <li class="service-row"><div><h4>AI Strategy &amp; Roadmap</h4><p>Plan what to build, what it may cost, and how it fits your tools.</p></div><div class="service-cost"><strong>$5,000–$10,000</strong><span>2 weeks</span></div></li>
-    <li class="service-row"><div><h4>Pilot Build</h4><p>Build and launch one or two AI workflows with team training.</p></div><div class="service-cost"><strong>$15,000–$30,000</strong><span>4–6 weeks</span></div></li>
-    <li class="service-row"><div><h4>Full AI Buildout</h4><p>Roll out AI across multiple workflows with data controls and a team handoff.</p></div><div class="service-cost"><strong>$45,000–$120,000+</strong><span>3–5 months</span></div></li>
-    <li class="service-row"><div><h4>AI Partner Retainer</h4><p>Maintain and improve your AI workflows as your tools and needs change.</p></div><div class="service-cost"><strong>$2,500–$8,000/month</strong><span>Ongoing support</span></div></li>
-  </ul>
+  <article class="sovereign-strip" aria-labelledby="sovereign-title">
+    <div class="sovereign-intro"><p class="sovereign-kicker">PREMIUM · FULLY LOCAL</p>
+      <h3 id="sovereign-title">Sovereign AI Teammate</h3>
+      <p>Both your teammate and its AI model run on a custom system at your business, under your control.</p>
+    </div>
+    <div class="sovereign-quote"><strong>Fixed written quote</strong><span>Hardware + installation</span></div>
+    <p class="sovereign-benefit"><strong>No cloud AI fees. No exposure to cloud model price hikes.</strong> Power, maintenance, and connected services can still cost extra. External tools may need internet access.</p>
+  </article>
+  <aside class="offer-care managed-care" aria-labelledby="care-title">
+    <div class="care-main"><p class="care-kicker">OPTIONAL &middot; AFTER INSTALLATION</p>
+    <h3 id="care-title">Managed Care</h3><p>Keep your AI teammate running without having to maintain it yourself.</p></div>
+    <strong class="care-price">$350<span>/month</span><small>One standard installation</small></strong>
+    <div class="care-scope"><p><b>Included:</b> Automated health checks, routine updates to the installed software, business-hours email support, and up to one hour a month for troubleshooting or small adjustments.</p>
+    <p><b>Separate:</b> Hosting, model usage, third-party licenses, hardware repairs or replacements, on-site visits, and new capabilities. Work beyond the included hour is quoted before it begins.</p></div>
+  </aside>
+  <p class="offer-terms"><strong>Know your costs before you commit.</strong> Standard installations are fixed-price for one teammate, one team, and supported tools, in an agreed environment. We confirm the scope, any hardware cost, and expected monthly running costs in writing before you approve. If you need custom integrations, we quote that work separately. No extra work without your approval.</p>
+  <a href="#contact" class="btn btn-primary">Request a free 30-minute discovery call</a>
 </section>
 
 <section class="cta-final wrap" aria-labelledby="get-started-title">
   <div class="sec-label">Get started</div>
-  <h2 id="get-started-title">Let’s talk about one job you’d like to make easier.</h2>
+  <h2 id="get-started-title">What would you hand off to an AI teammate?</h2>
   <div class="contact-grid">
 <section aria-labelledby="discovery-title" id="contact" class="contact-card">
   <div class="sec-label">Get started &mdash; free</div>
@@ -369,7 +390,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       </div>
     </div>
     <div>
-      <label for="disc-usecase">What’s one task that keeps taking up your time? <span class="opt">(optional)</span></label>
+      <label for="disc-usecase">What responsibility would you like your AI teammate to take on? <span class="opt">(optional)</span></label>
       <textarea id="disc-usecase" name="use_case" placeholder="One line is plenty. For example: routing requests, following up with customers, or finding the right checklist."></textarea>
     </div>
     <button type="submit" class="btn btn-primary">Request a free discovery call</button>
@@ -378,43 +399,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
   </form>
 </section>
 
-<details id="clarity" class="contact-card clarity-option">
-  <summary>Prefer a working session? Request the $299 AI Clarity Session</summary>
-  <p>A 90-minute working session. Leave with two or three opportunities ranked by likely payoff and a first step you can take. We&rsquo;ll follow up by email; no payment or scheduling happens here.</p>
-  <form class="contact-form" id="clarityForm" method="post">
-    <input type="hidden" name="budget_band" value="clarity">
-    <div class="cf-row">
-      <div>
-        <label for="clar-name">Full name</label>
-        <input id="clar-name" type="text" pattern=".*\S.*" name="contact_name" autocomplete="name" required>
-      </div>
-      <div>
-        <label for="clar-email">Work email</label>
-        <input id="clar-email" type="email" name="contact_email" autocomplete="email" required>
-      </div>
-    </div>
-    <div class="cf-row">
-      <div>
-        <label for="clar-company">Business name</label>
-        <input id="clar-company" type="text" pattern=".*\S.*" name="company" autocomplete="organization" required>
-      </div>
-      <div>
-        <label for="clar-focus">Main focus for the session <span class="opt">(optional)</span></label>
-        <select id="clar-focus" name="use_case">
-          <option value="">Select&hellip;</option>
-          <option>Identify the highest-leverage automation</option>
-          <option>Scope a pilot or first build</option>
-          <option>Review an existing AI workflow</option>
-          <option>Data privacy &amp; deployment decisions</option>
-          <option>Something else</option>
-        </select>
-      </div>
-    </div>
-    <button type="submit" class="btn btn-primary">Request Clarity Session</button>
-    <div class="cf-status" id="clarStatus" role="status" aria-live="polite"></div>
-    <div class="cf-note">Please don&rsquo;t include confidential or sensitive details &mdash; we&rsquo;ll gather specifics in the session. <a href="privacy.html">How we handle website inquiries</a>. Prefer email? <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a></div>
-  </form>
-</details>
+
 
 </div>
 </section>
@@ -424,21 +409,19 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
   // Live endpoint preserved verbatim from the previous #contact form.
   // It is NOT called from this worktree — verification is syntax/no-network only.
   var ENDPOINT='https://api.momentuminstalled.com/api/intake';
-  var busy={discovery:false,clarity:false};
-  async function submitMomentaIntake(e,kind){
+  var busy=false;
+  async function submitMomentaIntake(e){
     e.preventDefault();
-    if(busy[kind])return false;                 // duplicate-submission guard
-    busy[kind]=true;
+    if(busy)return false;                 // duplicate-submission guard
+    busy=true;
     var f=e.target, btn=f.querySelector('button[type=submit]');
-    var status=document.getElementById(kind==='discovery'?'discStatus':'clarStatus');
+    var status=document.getElementById('discStatus');
     var label=btn.textContent;
     btn.disabled=true; btn.textContent='Sending\u2026';
     status.className='cf-status';
     status.textContent='Sending\u2026';
     var data=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));
     Object.keys(data).forEach(function(k){ if(data[k]==='') delete data[k]; });
-    // Keep paid intent visible in the CRM even if it treats the budget code as unclassified.
-    if(kind==='clarity') data.use_case='AI Clarity Session ($299) requested'+(data.use_case?' — '+data.use_case:'');
     try{
       var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       var j=await r.json();
@@ -450,12 +433,11 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
       status.classList.add('err');              // real failure fallback
       status.innerHTML='Something went wrong \u2014 please email <a href="mailto:info@momentuminstalled.com">info@momentuminstalled.com</a> directly.';
     }finally{
-      btn.disabled=false; btn.textContent=label; busy[kind]=false;
+      btn.disabled=false; btn.textContent=label; busy=false;
     }
     return false;
   }
-  document.getElementById('discoveryForm').addEventListener('submit',e=>submitMomentaIntake(e,'discovery'));
-  document.getElementById('clarityForm').addEventListener('submit',e=>submitMomentaIntake(e,'clarity'));
+  document.getElementById('discoveryForm').addEventListener('submit',submitMomentaIntake);
 })();
 </script>
 
@@ -475,16 +457,6 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 
 <script>
 // kinetic momentum lines
-const clarity=document.getElementById('clarity');
-function openClarityFromHash(){if(location.hash==='#clarity')clarity.open=true;}
-for(const link of document.querySelectorAll('a[href="#clarity"]')){
-  link.addEventListener('click',()=>{
-    clarity.open=true;
-    requestAnimationFrame(()=>clarity.querySelector('summary').focus({preventScroll:true}));
-  });
-}
-addEventListener('hashchange',openClarityFromHash);
-openClarityFromHash();
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const c=document.getElementById('lines'),x=c.getContext('2d');
 let w,h,pts=[];
