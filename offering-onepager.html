@@ -39,11 +39,11 @@
 
   .card { border:1px solid #dfe3e9; border-radius:10px; padding:11px 12px 10px; background:#ffffff; display:flex; flex-direction:column; position:relative; overflow:hidden; }
   .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--acc,#2f6bff); }
-  .card .top { display:flex; align-items:center; gap:7px; margin-bottom:4px; }
+  .card .top { display:flex; align-items:center; gap:7px; margin-bottom:4px; min-width:0; }
   .card .top svg { flex:none; }
-  .card .tier { flex:1; font-size:9px; font-weight:800; letter-spacing:.1em; color:var(--acc,#2f6bff); text-transform:uppercase; }
+  .card .tier { flex:1; min-width:0; font-size:9px; font-weight:800; letter-spacing:.1em; color:var(--acc,#2f6bff); text-transform:uppercase; }
   .card h4 { font-size:13px; font-weight:800; letter-spacing:-.2px; margin-bottom:5px; }
-  .card .price { margin-left:auto; text-align:right; font-size:12px; font-weight:800; color:#101218; white-space:nowrap; }
+  .card .price { margin-left:auto; text-align:right; font-size:12px; font-weight:800; color:#101218; min-width:0; }
   .card .price small { display:block; font-size:9px; font-weight:600; color:#5a6170; letter-spacing:.04em; }
   .card p.desc { font-size:10.5px; line-height:1.42; color:#3a4150; margin-bottom:6px; }
   .card ul { list-style:none; margin-top:auto; }
