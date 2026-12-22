@@ -378,7 +378,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 <section aria-labelledby="discovery-title" id="contact" class="contact-card">
   <div class="sec-label" id="inquiry-kind">Get started &mdash; free</div>
   <h3 id="discovery-title" tabindex="-1">Free 30-minute discovery call</h3>
-  <p id="inquiry-next">No technical prep needed. We’ll email you to find a time, then use the call to see if AI is a fit for the work you have in mind.</p>
+  <p id="inquiry-next">No technical prep needed. We’ll contact you to find a time, then use the call to see if AI is a fit for the work you have in mind.</p>
   <form class="contact-form" id="discoveryForm" method="post">
     <input type="hidden" name="offering" id="inquiry-offering" value="discovery">
     <div class="cf-row">
@@ -387,14 +387,19 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
         <input id="disc-name" type="text" pattern=".*\S.*" name="contact_name" autocomplete="name" required>
       </div>
       <div>
-        <label for="disc-email">Work email</label>
-        <input id="disc-email" type="email" name="contact_email" autocomplete="email" required>
-      </div>
-    </div>
-    <div class="cf-row">
-      <div>
         <label for="disc-company">Business name</label>
         <input id="disc-company" type="text" pattern=".*\S.*" name="company" autocomplete="organization" required>
+      </div>
+    </div>
+    <p id="disc-contact-help" style="margin:0">Enter an email address or a phone number. You can provide both.</p>
+    <div class="cf-row">
+      <div>
+        <label for="disc-email">Email address</label>
+        <input id="disc-email" type="email" name="contact_email" autocomplete="email" maxlength="254" aria-describedby="disc-contact-help">
+      </div>
+      <div>
+        <label for="disc-phone">Phone number</label>
+        <input id="disc-phone" type="tel" name="phone" autocomplete="tel" maxlength="60" aria-describedby="disc-contact-help">
       </div>
     </div>
     <div>
@@ -422,6 +427,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     care:['Managed Care · $350/month','For AI agents installed by Momenta or someone else. We’ll review your setup and confirm what we can support before you approve. No subscription starts here.','Send Managed Care request']
   };
   const form=document.getElementById('discoveryForm');
+  form.addEventListener('input',()=>{form.elements.contact_email.setCustomValidity('');form.elements.phone.setCustomValidity('');});
   const title=document.getElementById('discovery-title');
   const next=document.getElementById('inquiry-next');
   const kind=document.getElementById('inquiry-kind');
@@ -461,6 +467,10 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
   async function submitMomentaIntake(e){
     e.preventDefault();
     if(busy)return false;                 // duplicate-submission guard
+    const email=form.elements.contact_email,phone=form.elements.phone;
+    const number=phone.value.trim(),address=email.value.trim();
+    let problem=!address&&!number?'Enter your email address or phone number.':address&&!/^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/.test(address)?'Enter a valid email address.':number&&(!/^\+?[0-9() .-]+$/.test(number)||!/^\d{7,15}$/.test(number.replace(/\D/g,'')))?'Enter a phone number with 7 to 15 digits.':'';
+    if(problem){const target=problem.startsWith('Enter a phone')?phone:email;target.setCustomValidity(problem);target.reportValidity();return;}
     busy=true;
     var f=e.target, btn=f.querySelector('button[type=submit]');
     var status=document.getElementById('discStatus');
