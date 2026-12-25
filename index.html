@@ -123,6 +123,16 @@
   .contact-form .cf-note{font-size:.82rem;color:var(--mut);margin-top:4px}
   .contact-form .cf-note a{color:var(--cyan);text-decoration:none}
 
+  /* ---- promo video ---- */
+  .promo-shell{position:relative}
+  .promo-video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line);
+    border-radius:18px;background:var(--ink2);box-shadow:0 12px 44px rgba(99,102,241,.18)}
+  .promo-sound{position:absolute;right:14px;bottom:14px;padding:8px 16px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(7,11,18,.82);backdrop-filter:blur(10px);
+    color:var(--txt);font-family:var(--body);font-size:.82rem;font-weight:600;cursor:pointer;transition:border-color .2s}
+  .promo-sound:hover{border-color:rgba(34,211,238,.5)}
+  .promo-sound[aria-pressed="true"]{border-color:rgba(34,211,238,.6);color:var(--cyan)}
+
   /* ---- serve ---- */
   .audiences{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .aud{border:1px solid var(--line);border-radius:16px;padding:26px;background:rgba(14,22,38,.4)}
@@ -275,6 +285,42 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     <article class="aud"><h3>Team knowledge</h3><p>Find answers in company documents, compare past jobs, or build a searchable guide your staff can use.</p></article>
   </div>
 </section>
+
+<section id="promo" class="wrap" aria-labelledby="promo-label">
+  <div class="sec-label" id="promo-label">In motion</div>
+  <div class="promo-shell">
+    <video id="promo-video" class="promo-video" poster="media/promo-poster.jpg" preload="metadata" playsinline muted aria-label="Momenta promo: an AI teammate keeping the business moving while its owner is away">
+      <source src="media/momenta-promo.mp4" type="video/mp4">
+    </video>
+    <button id="promo-sound" class="promo-sound" type="button" aria-pressed="false">Sound on</button>
+  </div>
+</section>
+<script>
+  (function(){
+    var v = document.getElementById('promo-video');
+    var pill = document.getElementById('promo-sound');
+    if (!v || !pill) return;
+    function setSound(on){ v.muted = !on; pill.setAttribute('aria-pressed', on ? 'true' : 'false'); pill.textContent = on ? 'Sound off' : 'Sound on'; }
+    function tryPlay(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    pill.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    pill.addEventListener('keydown', function(e){ e.stopPropagation(); });
+    pill.addEventListener('click', function(){ setSound(v.muted); });
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){
+      window.addEventListener(ev, function(){ if (v.muted) setSound(true); }, {once:true, passive:true});
+    });
+    v.addEventListener('click', function(){ if (v.paused) tryPlay(); else v.pause(); });
+    v.style.cursor = 'pointer';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting && e.intersectionRatio >= 0.45) tryPlay(); else v.pause();
+        });
+      }, {threshold:[0.45]});
+      io.observe(v);
+    }
+  })();
+</script>
 
 <section id="about" class="wrap">
   <div class="sec-label">How it works</div>
