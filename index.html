@@ -300,7 +300,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
     var v = document.getElementById('promo-video');
     var pill = document.getElementById('promo-sound');
     if (!v || !pill) return;
-    function setSound(on){ v.muted = !on; pill.setAttribute('aria-pressed', on ? 'true' : 'false'); pill.textContent = on ? 'Sound off' : 'Sound on'; }
+    function setSound(on){ v.muted = !on; pill.setAttribute('aria-pressed', on ? 'true' : 'false'); pill.textContent = on ? 'Sound off' : 'Sound on'; if (on && v.paused) tryPlay(); }
     function tryPlay(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
     pill.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
     pill.addEventListener('keydown', function(e){ e.stopPropagation(); });
