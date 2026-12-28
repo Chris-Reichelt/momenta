@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Working with Hermes — tips &amp; tricks · Momenta Docs</title>
-<meta name="description" content="Field guide for working with Q, a Hermes Agent: prompts, memory, skills, delegation, voice, cron, and the failure modes that actually happen.">
+<title>Working with Hermes — an owner's guide · Momenta Docs</title>
+<meta name="description" content="Owner's guide to running a Hermes Agent: install, SOUL.md, memory, skills, durability, cron, delegation, safety, and failure modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
     --body:'Inter',system-ui,-apple-system,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
+  
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:var(--body);background:var(--ink);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:var(--cyan);text-decoration:none}
@@ -31,173 +32,246 @@
   .hero{padding:60px 0 36px;background:radial-gradient(900px 420px at 15% 0%,#0E1626 0%,var(--ink) 60%)}
   .kicker{color:var(--cyan);font-size:13px;letter-spacing:2.6px;font-weight:700;text-transform:uppercase}
   h1{font-family:var(--disp);font-size:50px;line-height:1.07;letter-spacing:-1.3px;margin:18px 0 18px}
-  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:19px;color:var(--mut);max-width:680px}
   main{padding:10px 0 72px}
   section{margin:42px 0}
-  h2{font-family:var(--disp);font-size:28px;letter-spacing:-.5px;margin-bottom:12px}
-  h2 .n{color:var(--cyan);font-size:19px;vertical-align:3px;margin-right:10px}
+  h2{font-family:var(--disp);font-size:28px;letter-spacing:-.5px;margin:42px 0 12px}
+  h3{font-family:var(--disp);font-size:21px;margin:30px 0 10px}
   p{color:#C4CFDD;margin:12px 0}
   ul,ol{margin:12px 0 12px 22px;color:#C4CFDD}
   li{margin:8px 0}
   b,strong{color:var(--txt)}
-  code{font-family:var(--mono);font-size:.9em;color:var(--cyan);background:rgba(34,211,238,.08);padding:1px 6px;border-radius:5px}
+  code{font-family:var(--mono);font-size:.9em;color:var(--cyan);background:rgba(148,163,184,.08);padding:1px 6px;border-radius:5px}
   pre{background:#05080E;border:1px solid var(--line);border-radius:10px;padding:16px 20px;overflow-x:auto;margin:14px 0}
   pre code{background:none;padding:0;color:#D7E6F5;font-size:14px;line-height:1.7}
-  .good pre{border-color:rgba(74,222,128,.4)}
-  .bad pre{border-color:rgba(245,184,65,.4)}
-  .lbl{font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin:20px 0 6px}
-  .good .lbl{color:#4ADE80} .bad .lbl{color:var(--gold)}
   table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
   th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
   th{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
   td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
-  .quote{border-left:3px solid var(--cyan);padding:6px 18px;margin:16px 0;color:#DCE3EC;font-size:17px}
+  blockquote{border-left:3px solid var(--cyan);padding:6px 18px;margin:16px 0;color:#DCE3EC;font-size:17px}
+  hr{border:none;border-top:1px solid var(--line);margin:36px 0}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px}
   @media(max-width:640px){h1{font-size:36px}h2{font-size:24px}td:first-child{white-space:normal}}
+
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <span class="brand">Momenta</span>
-    <a class="back" href="../index.html">&larr; momentuminstalled.com</a>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <div class="kicker">Docs &middot; Working with Hermes</div>
-    <h1>Give a task.<br><span class="hl">Get a finish.</span></h1>
-    <p class="lede">Q is a Hermes Agent running on this box. This is the field guide for getting the most out of it: what to say, what it remembers, when to delegate, and what breaks &mdash; written from real use, not from the manual.</p>
-  </div>
-</div>
-
+<header><div class="wrap"><span class="brand">Hermes</span><a class="back" href="./">Docs</a></div></header>
 <main class="wrap">
-
-<section>
-  <h2><span class="n">1</span>The deal</h2>
-  <p>Q is built to run tasks to completion. <b>Give a task and it runs it &mdash; no &ldquo;go&rdquo; needed, no mid-task check-ins unless something material blocks it.</b> The only stop-signals are genuine blockers: a missing file, a destructive action, a decision with money behind it.</p>
-  <ul>
-    <li><b>&ldquo;Q stop&rdquo;</b> drops side work immediately and returns focus.</li>
-    <li>Long tasks report back when they finish &mdash; or when they stall. Silence usually means running, not dead. See §9 for the exceptions.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">2</span>Prompts that get real results</h2>
-  <p>Q verifies with tools instead of guessing. Feed it specifics and it returns specifics.</p>
-  <div class="good">
-    <div class="lbl">Good</div>
-    <pre><code>Check whether strata-huihui-swift-iq3-xxs.service is active. One shell command.
-Read bias_sweep.json in the q-selfrewrite lab and report the farmer probe word counts.
-Build the Aegis demo video from the v2 pipeline. ~2 minutes, narrated, 720p. QC the frames before delivering.</code></pre>
-  </div>
-  <div class="bad">
-    <div class="lbl">Bad</div>
-    <pre><code>Do something about the engine.        (Which engine? What symptom?)
-Make it better.                       (Better how, measured by what?)</code></pre>
-  </div>
-  <ul>
-    <li><b>Name the file, path, service, or URL.</b> Q looks up what it doesn&rsquo;t have &mdash; but a path saves a round-trip.</li>
-    <li><b>State the acceptance test.</b> &ldquo;Verify the MP4 is 120s, 720p24, h264+aac&rdquo; beats &ldquo;make sure it works.&rdquo;</li>
-    <li><b>Ask for the output, not the plan.</b> &ldquo;Do it and show me the result&rdquo; beats &ldquo;tell me how you&rsquo;d do it.&rdquo; Want a plan first? Say &ldquo;plan only, don&rsquo;t execute.&rdquo;</li>
-    <li><b>BLUF by default.</b> Q leads with the conclusion, then the reasoning. If a reply buries the answer, say &ldquo;BLUF&rdquo; and it re-leads.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">3</span>Sessions, context, and memory</h2>
-  <ul>
-    <li><b>Memory is persistent and narrow.</b> Q remembers facts that apply to every session: who you are, preferences, environment facts, standing conventions. It does <i>not</i> remember task progress &mdash; that&rsquo;s session history.</li>
-    <li><b>Correct memory out loud.</b> &ldquo;Remember: the dashboard is tailnet-only&rdquo; or &ldquo;Forget that &mdash; the voice rule changed.&rdquo; Q patches memory directly.</li>
-    <li><b>Context compacts.</b> Long sessions get summarized to fit. If a thread goes stale, Q says so rather than hallucinating the missing detail.</li>
-    <li><b>Old threads are searchable.</b> &ldquo;What did we do about the Aegis install?&rdquo; pulls the real history instead of a reconstruction.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">4</span>Skills: Q&rsquo;s playbooks</h2>
-  <p>When Q learns a procedure &mdash; a workflow, a pitfall, a preferred approach &mdash; it saves it as a <b>skill</b> that loads only when relevant. The second time you ask for something, it should be faster and more accurate than the first.</p>
-  <ul>
-    <li>&ldquo;Save that as a skill&rdquo; after a hard-won workflow.</li>
-    <li>Skills can be wrong. If Q&rsquo;s approach on a familiar task goes sideways, say &ldquo;fix the skill&rdquo; &mdash; it patches the playbook, not just the one-off.</li>
-    <li>Don&rsquo;t micromanage skill loading. Relevant skills load automatically.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">5</span>Delegation: Ari, Vee, and the Q team</h2>
-  <p>One box, one RTX 3090, and the Q engine owns the card. There is no model-swap lane &mdash; so Q delegates <i>reasoning</i>, not GPU time.</p>
-  <table>
-    <tr><th>Who</th><th>What</th><th>When</th></tr>
-    <tr><td>Ari</td><td>Codex profile &mdash; independent code/analysis second opinion</td><td>A second pair of eyes on a build, or a fresh take on a hard problem</td></tr>
-    <tr><td>Vee</td><td>OpenClaw agent (:18789) with its own records</td><td>When the answer lives in Vee&rsquo;s history (e.g. install records)</td></tr>
-    <tr><td>Q team</td><td>Growth / Delivery / Assurance reviewers</td><td>Complex analysis needing a challenge before commitment</td></tr>
-  </table>
-  <p>Q consults them with a brief &mdash; verified facts and named questions &mdash; not vibes. If a conclusion matters (money, a thesis, a launch), expect a second opinion before commitment.</p>
-</section>
-
-<section>
-  <h2><span class="n">6</span>Voice, phone, and files</h2>
-  <ul>
-    <li><b>Desktop speech runs on local Kokoro</b> (:8891), never a cloud voice. Audio streams as traces arrive.</li>
-    <li><b>Voice rule:</b> Q never spells a word out (&ldquo;r-e-a-d&rdquo;). It says &ldquo;seen&rdquo; or &ldquo;checked&rdquo; instead.</li>
-    <li><b>Phone notifications</b> for time-sensitive updates: &ldquo;Ping me on the phone when the render finishes.&rdquo;</li>
-    <li><b>Files are delivered, not described.</b> One artifact asked = exactly one artifact, minimal prose.</li>
-    <li><b>Visual artifacts get verified</b> &mdash; PDFs rendered and inspected before shipping; phone bugs arrive as screenshots.</li>
-    <li><b>Git is the default</b> &mdash; version control and tagged builds on projects.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">7</span>Cron, dashboards, and long jobs</h2>
-  <ul>
-    <li><b>Scheduled work runs on cron</b> &mdash; morning briefing, 15-minute health checks. Q schedules it rather than relying on you to remember.</li>
-    <li><b>Background jobs die on gateway restarts.</b> A restart SIGTERMs anything running loose. Long work goes into systemd transient services.</li>
-    <li><b>The dashboard is tailnet-only:</b> <code>ncc1701e.tail7298b2.ts.net:8443</code>. Raw LAN access is deliberately off.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">8</span>Safety lines (both ways)</h2>
-  <ul>
-    <li><b>Never paste secrets into chat.</b> Keys and tokens go in files or keyrings, never in messages.</li>
-    <li><b>Destructive actions need an explicit go.</b> Deleting models, dropping data, pushing to a live site happens on your word.</li>
-    <li><b>Outbound is gated.</b> Q never posts on X, sends email, or DMs anyone without your go. Drafts are fine; sends are yours.</li>
-    <li><b>Verify after state changes.</b> A successful tool call isn&rsquo;t a successful task &mdash; Q reads back the target before claiming success.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span class="n">9</span>Known failure modes &amp; fixes</h2>
-  <p>The quick version &mdash; the full symptom &rarr; cause &rarr; fix table lives in the <a href="troubleshooting.html">troubleshooting guide</a>.</p>
-  <table>
-    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
-    <tr><td>Engine dead, no error</td><td><code>StartLimitBurst</code> latched the unit in &ldquo;failed&rdquo;</td><td>Reset-failed first, then start</td></tr>
-    <tr><td>Dashboard shows the hedge-fund app</td><td>Wrong port &mdash; nginx owns :443</td><td>Use :8443 via Tailscale serve</td></tr>
-    <tr><td>Long job vanished</td><td>Gateway restart SIGTERMed it</td><td>Re-run as a systemd transient service</td></tr>
-    <tr><td>DNS errors in health checks</td><td>Docker loop or stale DNS cache</td><td>Check docker loops; restart AdGuardHome (.22) to flush cache</td></tr>
-    <tr><td>Q seems to forget a decision</td><td>Context compaction</td><td>Ask Q to search session history</td></tr>
-  </table>
-</section>
-
-<section>
-  <h2><span class="n">10</span>Prompt patterns worth stealing</h2>
-  <div class="quote">&ldquo;Do the thing, then tell me what you learned and the next step.&rdquo;</div>
-  <p>Closes the loop every time. Pair it with:</p>
-  <ul>
-    <li><b>&ldquo;Cheap test first.&rdquo;</b> Bounded downside, high learning value.</li>
-    <li><b>&ldquo;Challenge my assumption.&rdquo;</b> Q should push back when the evidence warrants it &mdash; ask and you get it.</li>
-    <li><b>&ldquo;What&rsquo;s the falsifier?&rdquo;</b> For any hypothesis: what evidence would kill it? Name one before committing capital.</li>
-    <li><b>&ldquo;One artifact.&rdquo;</b> When you want a file, say so and Q sends exactly that, no essay around it.</li>
-  </ul>
-</section>
-
+<h1>Working with Hermes — an owner's guide</h1>
+<p><em>For the owner of a Hermes Agent install — yours, or one you hand to someone else. Not a feature list: the habits, setup choices, and failure modes that decide whether the bot is actually useful six months from now. Everything below is written for one bot on one machine; where a second bot changes the answer, it says so.</em></p>
+<h2>0. The mental model (get this right and the rest follows)</h2>
+<p>Four words get confused constantly. Keep them separate:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Profile</strong></td>
+<td>A persistent home directory: one <code>config.yaml</code>, one <code>.env</code>, one <code>SOUL.md</code>, its own memory, sessions, skills, cron jobs, and state database.</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>The running Hermes assistant using a profile. "Hermes Agent" is also the product name.</td>
+</tr>
+<tr>
+<td><strong>Messaging bot</strong></td>
+<td>An account on Telegram, Discord, Slack, etc., connected through the gateway. Identified by a bot token.</td>
+</tr>
+<tr>
+<td><strong>Subagent</strong></td>
+<td>A child assistant spawned for one task, with a fresh conversation. Not a profile, not a bot.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One rule above all others: one agent per profile home.</strong> Two processes sharing one home both write memory automatically, and each loads the other's writes into its system prompt — the state compounds into something neither of you configured. A second bot gets its own profile (<code>hermes profile create &lt;name&gt;</code>), never a second process pointed at the same home.</p>
+<h2>1. Install, then get one clean chat working</h2>
+<pre><code class="language-bash"># Linux / macOS / WSL2
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes setup          # wizard: model, terminal, gateway, tools
+hermes model          # pick provider + model
+hermes doctor         # health check — run this often
+</code></pre>
+<p>Then send one real message and confirm a real reply. <strong>Do not add features until a normal chat works.</strong> Gateway, cron, voice, skills, fallback routing — every one of them is easier to debug on top of a working chat, and every one masks a broken base install differently.</p>
+<ul>
+<li>Secrets live in <code>~/.hermes/.env</code>, never in <code>config.yaml</code> pasted into chat. Some keys (Telegram tokens) are auto-redacted if you set them through <code>hermes config set</code> — put those in <code>.env</code> directly.</li>
+<li><code>config.yaml</code> is guarded against the agent's own edit tools on purpose. Change it with <code>hermes config set KEY VAL</code>, or edit it yourself in a terminal.</li>
+<li>If a change "doesn't take effect": tools and skills need a new session (<code>/reset</code>); config changes need a gateway restart. Most "Hermes is ignoring me" reports are one of those two.</li>
+</ul>
+<h2>2. Give it a soul: <code>SOUL.md</code></h2>
+<p><code>SOUL.md</code> in the profile home is the first thing in the system prompt — the bot's identity, how it thinks, and what it optimizes for. A default install without one is a competent generalist; a good one is <em>your</em> employee.</p>
+<p>Write it in your own words, and write it like a job description, not a personality quiz:</p>
+<ul>
+<li><strong>What it's for.</strong> "Find what is true, decide what's possible, make the best solution actually work." Then name the businesses/projects it serves.</li>
+<li><strong>How it should think.</strong> Accuracy first; quantify; be skeptical; challenge assumptions — including yours — when the evidence warrants it.</li>
+<li><strong>How it should work.</strong> Run tasks to completion; verify with tools instead of guessing; protect working systems; smallest change first; never expose secrets.</li>
+<li><strong>When it may stop and ask.</strong> Only material blockers: a missing file, a destructive action, money or conviction on the line. "Give a task, get a finish" is the default — if you find yourself typing "go" or "proceed," the soul needs tightening, not the prompt.</li>
+</ul>
+<p>Keep it short enough that the bot actually reads it every session. Personality presets (<code>/personality</code>) are for flavor on top of <code>SOUL.md</code>, not a substitute for it.</p>
+<h2>3. Memory: small, curated, and correct out loud</h2>
+<p>Memory is two files per profile — <code>MEMORY.md</code> (environment facts, conventions, things learned) and <code>USER.md</code> (who you are, preferences, expectations) — injected as a <strong>frozen snapshot at session start</strong>. That means:</p>
+<ul>
+<li>Memory is <strong>narrow by design</strong>: facts that apply to every session. Task progress, open loops, and project state belong in session history and files, not memory. If memory is full, the bot should consolidate or drop entries — it never silently loses one.</li>
+<li>Changes you make mid-session persist to disk immediately but only appear in the prompt <strong>next session</strong>. Don't expect a "remember this" to change behavior in the same conversation.</li>
+<li><strong>Correct memory out loud.</strong> "Remember: the dashboard is tailnet-only." / "Forget that — the voice rule changed." The bot patches memory directly; vague corrections produce vague memory.</li>
+<li><strong>Old threads are searchable.</strong> "What did we decide about the pricing page?" should pull real history, not a reconstruction. If the bot answers from memory on a historical question, ask it to search first.</li>
+</ul>
+<h2>4. Skills: the bot's playbooks</h2>
+<p>When the bot solves a hard problem, discovers a workflow, or gets corrected, it can save the procedure as a <strong>skill</strong> — a playbook that loads only when relevant. This is how a bot gets better at <em>your</em> work specifically, instead of just being a fresh generalist every session.</p>
+<ul>
+<li>After a hard-won workflow: <strong>"Save that as a skill."</strong></li>
+<li>If the bot's approach on a familiar task goes sideways: <strong>"Fix the skill."</strong> — it patches the playbook, not just the one-off.</li>
+<li>Don't micromanage loading. If a skill is relevant, it loads. If it's missing or wrong, say so and it will be created or corrected.</li>
+<li>Skills have a lifecycle: the <strong>curator</strong> periodically reviews agent-created skills, marks idle ones stale, and archives (never deletes) the dead ones. Pin the ones you depend on so they survive every review pass.</li>
+</ul>
+<p>A healthy install accumulates dozens of skills. A bot with zero skills after a month is a bot nobody has taught.</p>
+<h2>5. Talk to it well</h2>
+<p>The bot verifies with tools instead of guessing. Feed it specifics, get specifics back.</p>
+<p><strong>Good:</strong></p>
+<blockquote>
+<p>"Check whether <code>invoice-sync.service</code> is active. One shell command."
+"Read <code>sales_q3.csv</code> and report revenue by region, with the acceptance test: totals must reconcile to the ledger figure of $412,300."
+"Build the demo video from the v2 pipeline. ~2 minutes, narrated, 720p. QC the frames before delivering."</p>
+</blockquote>
+<p><strong>Bad:</strong></p>
+<blockquote>
+<p>"Do something about the sync." <em>(Which sync? What symptom?)</em>
+"Make it better." <em>(Better how, measured by what?)</em></p>
+</blockquote>
+<p>Rules that pay:</p>
+<ul>
+<li><strong>Name the file, path, service, or URL.</strong> The bot will look up what it doesn't have — a path just saves a round-trip.</li>
+<li><strong>State the acceptance test.</strong> "Verify it's 120s, 720p24, h264+aac" beats "make sure it works."</li>
+<li><strong>Ask for the output, not the plan.</strong> "Do it and show me the result" beats "tell me how you'd do it." Want a plan first? Say "plan only, don't execute."</li>
+<li><strong>Lead with the bottom line.</strong> If a reply buries the answer, say "BLUF" and it will re-lead.</li>
+<li><strong>Cheap test first.</strong> Bounded downside, high learning value. Sanity-check cheaply before burning hours.</li>
+<li><strong>Ask for the falsifier.</strong> For any hypothesis or thesis: what evidence would kill it? The bot should name one before you commit capital.</li>
+<li><strong>One artifact = one artifact.</strong> Asking for a file should send exactly that file, minimal prose around it.</li>
+<li><strong>"Q stop"</strong> (or "stop") drops side work immediately. Use it freely — stopping is cheap, a runaway task isn't.</li>
+</ul>
+<h2>6. Make it durable: services, backups, rollback</h2>
+<p>A bot that dies when you close a terminal is a demo, not a system. The habits that make installs survive:</p>
+<ul>
+<li><strong>Run the gateway as a service.</strong> <code>hermes gateway install</code> puts it under systemd with <code>Restart=always</code>. On Linux, enable linger (<code>sudo loginctl enable-linger $USER</code>) so it survives SSH logout. If the gateway crash-loops, <code>systemctl --user reset-failed hermes-gateway</code> first — a latched "failed" state blocks restarts.</li>
+<li><strong>Restarting the gateway kills background jobs.</strong> Anything running loose gets SIGTERM'd. Long work belongs in systemd transient services (or <code>terminal(background=true, notify_on_complete=true)</code>), not floating processes.</li>
+<li><strong>Back up before you edit.</strong> Keep timestamped copies of <code>config.yaml</code> (<code>config.yaml.bak-&lt;date&gt;</code>) before any manual change. <code>hermes config set</code> is safer than hand-editing; hand-editing is safer than letting the bot rewrite its own config.</li>
+<li><strong>Checkpoints and <code>/rollback</code>.</strong> Enable checkpoints (<code>hermes chat --checkpoints</code> or <code>checkpoints.enabled: true</code>) and destructive operations get a shadow snapshot you can restore with <code>/rollback</code>. Opt-in, worth it on any machine with real data.</li>
+<li><strong>Never rewrite <code>state.db</code> while processes are running.</strong> SQLite's WAL mode handles concurrent readers/writers safely; rewriting the store under a live process makes every process holding the old log refuse to write — safely, but until all of them quit. The fix is always: stop everything, run <code>hermes doctor</code>, restart.</li>
+</ul>
+<h2>7. Scheduled work: cron jobs that survive you</h2>
+<p>Cron is how the bot does work while you're not looking — morning briefings, health checks, research scans. The durable scheduler is a Hermes feature (<code>hermes cron list/create</code>), not a shell <code>crontab</code> you have to babysit.</p>
+<ul>
+<li><strong>Jobs are prompts, not scripts</strong> — unless you want them to be. A <code>script</code> with <code>no_agent=True</code> runs a plain script with no model call; a normal job runs the bot with a stored prompt.</li>
+<li><strong>Editing a job replaces its whole prompt.</strong> Pass the full text every time — a partial edit silently becomes the entire instruction. (The full prompt is preserved in the job's newest output file if you need to recover it.)</li>
+<li><strong>Runs are capped</strong> (3-minute hard interrupt per run) and de-duplicated by a tick lock. A job that needs longer needs to be a service, not a cron job.</li>
+<li><strong>Cron sessions skip memory by default</strong> and deliveries are framed separately, so scheduled work doesn't pollute your interactive context.</li>
+<li><strong>Check the failure history.</strong> <code>hermes cron list</code> shows last run, last failure, and whether it recovered. A job that failed and recovered is fine; a job that failed twice and nobody noticed is not. Review it weekly.</li>
+</ul>
+<h2>8. Delegation and second opinions</h2>
+<p>Three ways to get more hands, in increasing order of weight:</p>
+<ol>
+<li><strong><code>delegate_task</code></strong> — a subagent with a fresh conversation, run synchronously while the parent waits. Use it for quick parallel subtasks. Not durable: if the parent is interrupted, the child is cancelled.</li>
+<li><strong>Spawning a <code>hermes</code> process</strong> — a fully independent instance for hours-long autonomous missions. Use tmux for interactive ones (prompt_toolkit needs a real terminal).</li>
+<li><strong>Separate profiles</strong> — separate agents with separate memory and state. Use them for genuinely different jobs, not for "more capacity."</li>
+</ol>
+<p>Whatever the mechanism, <strong>delegate with a brief, not vibes</strong>: verified, labelled facts plus named questions. A second opinion on a decision with money behind it is worth the wait — expect the bot to ask for one before committing, and ask for it yourself when it doesn't.</p>
+<h2>9. Multi-bot installs</h2>
+<p>One machine can run many bots — but each gets its own profile, its own home, and <strong>its own messaging bot token</strong>. Two profiles sharing one Telegram token will fight over it; the gateway parks the duplicate. If two bots need to share state, use an external memory provider, not a shared home.</p>
+<p>For durable multi-agent work — tasks that outlive a disconnect or a restart — use a <strong>Kanban board</strong>: a SQLite work queue where profiles claim, comment on, and complete tasks. The dispatcher promotes ready tasks and reclaims stale claims; a task blocked after repeated spawn failures surfaces instead of silently spinning. Ephemeral delegation is for minutes; the board is for work that matters.</p>
+<h2>10. Safety: the lines that protect you both</h2>
+<ul>
+<li><strong>Secrets in <code>.env</code>, never in chat.</strong> Keys, passwords, and tokens pasted into a conversation are in the transcript forever. Turn on secret redaction (<code>hermes config set security.redact_secrets true</code>) if you want tool output masked automatically — note it needs a new session to take effect.</li>
+<li><strong>Dangerous commands need approval.</strong> Default mode prompts before destructive operations. <code>smart</code> mode lets a helper model auto-approve low-risk ones; <code>off</code> (yolo) skips everything and should stay off on any machine that matters.</li>
+<li><strong>Outbound is gated.</strong> The bot should never post, email, DM, or send on your behalf without your explicit go. Drafts are fine; sends are yours.</li>
+<li><strong>Authorization is a list, not a vibe.</strong> Messaging platforms use allowlists and DM pairing — only approved users can talk to the bot. If the bot is reachable by strangers, that list is wrong.</li>
+<li><strong>Verify after state changes.</strong> A successful tool call is not a successful task. The bot should read back the target before claiming success — and so should you, on anything that moves money.</li>
+</ul>
+<h2>11. Voice and files</h2>
+<ul>
+<li><strong>STT</strong> (voice → text) works locally with faster-whisper — no API key needed. Install it into the Hermes venv, not system Python, or the bot won't see it.</li>
+<li><strong>TTS</strong> (text → voice) has built-in providers (Edge, ElevenLabs, OpenAI, MiniMax, Mistral) plus custom command providers for local servers like Kokoro or Piper. The wrapper script must print <em>only</em> the output file path to stdout.</li>
+<li><strong>Files are delivered, not described.</strong> Ask for a file and the bot sends it as an attachment. Visual artifacts (PDFs, renders) get inspected before shipping — if a phone bug arrives as a screenshot, the bot reads it with vision.</li>
+<li><strong>Git is the default.</strong> Projects get version control and tagged builds. Unversioned trees draw pushback — from you, and from the bot.</li>
+</ul>
+<h2>12. Health checks and known failure modes</h2>
+<p>Run <code>hermes doctor</code> after any change and weekly regardless. Then know these:</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bot dead, no error in chat</td>
+<td>Gateway latched in "failed" state</td>
+<td><code>systemctl --user reset-failed hermes-gateway</code>, then restart</td>
+</tr>
+<tr>
+<td>"Another process holds the session log"</td>
+<td><code>state.db</code> rewritten under live processes</td>
+<td>Stop all Hermes processes, <code>hermes doctor</code>, restart</td>
+</tr>
+<tr>
+<td>Change doesn't take effect</td>
+<td>Tools/skills need <code>/reset</code>; config needs restart</td>
+<td>New session or gateway restart</td>
+</tr>
+<tr>
+<td>Bot won't run a command</td>
+<td>Approval prompt pending, or toolset disabled</td>
+<td>Approve, or <code>hermes tools</code> to check enablement</td>
+</tr>
+<tr>
+<td>Model errors / wrong provider</td>
+<td>Stale auth or provider alias collision</td>
+<td><code>hermes doctor</code>, <code>hermes login</code>, rename the custom provider</td>
+</tr>
+<tr>
+<td>Voice messages unanswered</td>
+<td>faster-whisper missing from the Hermes venv</td>
+<td>Install into the venv; set <code>stt.provider local</code></td>
+</tr>
+<tr>
+<td>Long job vanished mid-run</td>
+<td>Gateway restart SIGTERM'd it</td>
+<td>Re-run as a systemd transient service</td>
+</tr>
+<tr>
+<td>Cron job silently wrong</td>
+<td>Prompt was edited with a partial string</td>
+<td>Restore the full prompt from the job's output file</td>
+</tr>
+</tbody>
+</table>
+<h2>13. The weekly owner routine (15 minutes)</h2>
+<ol>
+<li><code>hermes doctor</code> — advisories, MCP security, environment.</li>
+<li><code>hermes cron list</code> — any job failed twice? Any stale next-run?</li>
+<li><code>hermes profile list</code> — gateways running, no shared tokens.</li>
+<li>Skim one session you didn't drive: did the bot verify, or assert?</li>
+<li>Confirm backups exist and are recent — and that you could restore from them.</li>
+</ol>
+<h2>14. First-week checklist for a new install</h2>
+<ul>
+<li>[ ] One clean chat verified; <code>hermes doctor</code> green</li>
+<li>[ ] <code>SOUL.md</code> written in your words</li>
+<li>[ ] Gateway installed as a service, linger enabled, restart verified</li>
+<li>[ ] Secrets only in <code>.env</code>; approvals in <code>smart</code> or <code>manual</code>, not <code>off</code></li>
+<li>[ ] One cron job (morning briefing or health check) running and delivered</li>
+<li>[ ] First skill saved from a real workflow</li>
+<li>[ ] Backups taken; <code>state.db</code> left alone by everything except Hermes</li>
+<li>[ ] A second bot, if any, has its own profile and its own token</li>
+</ul>
+<hr />
+<p><em>Maintained by the bot's owner. If a tip here is wrong, tell the bot and it will fix this guide.</em></p>
 </main>
-
-<footer>
-  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>Maintained by Q. If a tip here is wrong, tell Q and it will fix this guide.</div>
-</footer>
+<footer><div class="wrap">Working with Hermes — an owner's guide. One source: <code>tips-and-tricks.md</code>.</div></footer>
 </body>
 </html>
