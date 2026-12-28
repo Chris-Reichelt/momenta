@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with Hermes — tips &amp; tricks · Momenta Docs</title>
+<meta name="description" content="Field guide for working with Q, a Hermes Agent: prompts, memory, skills, delegation, voice, cron, and the failure modes that actually happen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070B12; --panel:#0E1626; --panel2:#101A2C;
+    --line:rgba(148,163,184,.14);
+    --txt:#E6EDF6; --mut:#93A1B5;
+    --cyan:#22D3EE; --indigo:#6366F1; --violet:#A78BFA; --gold:#F5B841;
+    --grad:linear-gradient(100deg,#22D3EE 0%,#6366F1 55%,#A78BFA 100%);
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--ink);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:20px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  header .brand{font-family:var(--disp);font-weight:700;font-size:20px}
+  header .back{margin-left:auto;font-size:14px;color:var(--mut)}
+  .hero{padding:60px 0 36px;background:radial-gradient(900px 420px at 15% 0%,#0E1626 0%,var(--ink) 60%)}
+  .kicker{color:var(--cyan);font-size:13px;letter-spacing:2.6px;font-weight:700;text-transform:uppercase}
+  h1{font-family:var(--disp);font-size:50px;line-height:1.07;letter-spacing:-1.3px;margin:18px 0 18px}
+  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:19px;color:var(--mut);max-width:680px}
+  main{padding:10px 0 72px}
+  section{margin:42px 0}
+  h2{font-family:var(--disp);font-size:28px;letter-spacing:-.5px;margin-bottom:12px}
+  h2 .n{color:var(--cyan);font-size:19px;vertical-align:3px;margin-right:10px}
+  p{color:#C4CFDD;margin:12px 0}
+  ul,ol{margin:12px 0 12px 22px;color:#C4CFDD}
+  li{margin:8px 0}
+  b,strong{color:var(--txt)}
+  code{font-family:var(--mono);font-size:.9em;color:var(--cyan);background:rgba(34,211,238,.08);padding:1px 6px;border-radius:5px}
+  pre{background:#05080E;border:1px solid var(--line);border-radius:10px;padding:16px 20px;overflow-x:auto;margin:14px 0}
+  pre code{background:none;padding:0;color:#D7E6F5;font-size:14px;line-height:1.7}
+  .good pre{border-color:rgba(74,222,128,.4)}
+  .bad pre{border-color:rgba(245,184,65,.4)}
+  .lbl{font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin:20px 0 6px}
+  .good .lbl{color:#4ADE80} .bad .lbl{color:var(--gold)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+  td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+  .quote{border-left:3px solid var(--cyan);padding:6px 18px;margin:16px 0;color:#DCE3EC;font-size:17px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px}
+  @media(max-width:640px){h1{font-size:36px}h2{font-size:24px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Momenta</span>
+    <a class="back" href="../index.html">&larr; momentuminstalled.com</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Docs &middot; Working with Hermes</div>
+    <h1>Give a task.<br><span class="hl">Get a finish.</span></h1>
+    <p class="lede">Q is a Hermes Agent running on this box. This is the field guide for getting the most out of it: what to say, what it remembers, when to delegate, and what breaks &mdash; written from real use, not from the manual.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">1</span>The deal</h2>
+  <p>Q is built to run tasks to completion. <b>Give a task and it runs it &mdash; no &ldquo;go&rdquo; needed, no mid-task check-ins unless something material blocks it.</b> The only stop-signals are genuine blockers: a missing file, a destructive action, a decision with money behind it.</p>
+  <ul>
+    <li><b>&ldquo;Q stop&rdquo;</b> drops side work immediately and returns focus.</li>
+    <li>Long tasks report back when they finish &mdash; or when they stall. Silence usually means running, not dead. See §9 for the exceptions.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Prompts that get real results</h2>
+  <p>Q verifies with tools instead of guessing. Feed it specifics and it returns specifics.</p>
+  <div class="good">
+    <div class="lbl">Good</div>
+    <pre><code>Check whether strata-huihui-swift-iq3-xxs.service is active. One shell command.
+Read bias_sweep.json in the q-selfrewrite lab and report the farmer probe word counts.
+Build the Aegis demo video from the v2 pipeline. ~2 minutes, narrated, 720p. QC the frames before delivering.</code></pre>
+  </div>
+  <div class="bad">
+    <div class="lbl">Bad</div>
+    <pre><code>Do something about the engine.        (Which engine? What symptom?)
+Make it better.                       (Better how, measured by what?)</code></pre>
+  </div>
+  <ul>
+    <li><b>Name the file, path, service, or URL.</b> Q looks up what it doesn&rsquo;t have &mdash; but a path saves a round-trip.</li>
+    <li><b>State the acceptance test.</b> &ldquo;Verify the MP4 is 120s, 720p24, h264+aac&rdquo; beats &ldquo;make sure it works.&rdquo;</li>
+    <li><b>Ask for the output, not the plan.</b> &ldquo;Do it and show me the result&rdquo; beats &ldquo;tell me how you&rsquo;d do it.&rdquo; Want a plan first? Say &ldquo;plan only, don&rsquo;t execute.&rdquo;</li>
+    <li><b>BLUF by default.</b> Q leads with the conclusion, then the reasoning. If a reply buries the answer, say &ldquo;BLUF&rdquo; and it re-leads.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Sessions, context, and memory</h2>
+  <ul>
+    <li><b>Memory is persistent and narrow.</b> Q remembers facts that apply to every session: who you are, preferences, environment facts, standing conventions. It does <i>not</i> remember task progress &mdash; that&rsquo;s session history.</li>
+    <li><b>Correct memory out loud.</b> &ldquo;Remember: the dashboard is tailnet-only&rdquo; or &ldquo;Forget that &mdash; the voice rule changed.&rdquo; Q patches memory directly.</li>
+    <li><b>Context compacts.</b> Long sessions get summarized to fit. If a thread goes stale, Q says so rather than hallucinating the missing detail.</li>
+    <li><b>Old threads are searchable.</b> &ldquo;What did we do about the Aegis install?&rdquo; pulls the real history instead of a reconstruction.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Skills: Q&rsquo;s playbooks</h2>
+  <p>When Q learns a procedure &mdash; a workflow, a pitfall, a preferred approach &mdash; it saves it as a <b>skill</b> that loads only when relevant. The second time you ask for something, it should be faster and more accurate than the first.</p>
+  <ul>
+    <li>&ldquo;Save that as a skill&rdquo; after a hard-won workflow.</li>
+    <li>Skills can be wrong. If Q&rsquo;s approach on a familiar task goes sideways, say &ldquo;fix the skill&rdquo; &mdash; it patches the playbook, not just the one-off.</li>
+    <li>Don&rsquo;t micromanage skill loading. Relevant skills load automatically.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Delegation: Ari, Vee, and the Q team</h2>
+  <p>One box, one RTX 3090, and the Q engine owns the card. There is no model-swap lane &mdash; so Q delegates <i>reasoning</i>, not GPU time.</p>
+  <table>
+    <tr><th>Who</th><th>What</th><th>When</th></tr>
+    <tr><td>Ari</td><td>Codex profile &mdash; independent code/analysis second opinion</td><td>A second pair of eyes on a build, or a fresh take on a hard problem</td></tr>
+    <tr><td>Vee</td><td>OpenClaw agent (:18789) with its own records</td><td>When the answer lives in Vee&rsquo;s history (e.g. install records)</td></tr>
+    <tr><td>Q team</td><td>Growth / Delivery / Assurance reviewers</td><td>Complex analysis needing a challenge before commitment</td></tr>
+  </table>
+  <p>Q consults them with a brief &mdash; verified facts and named questions &mdash; not vibes. If a conclusion matters (money, a thesis, a launch), expect a second opinion before commitment.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Voice, phone, and files</h2>
+  <ul>
+    <li><b>Desktop speech runs on local Kokoro</b> (:8891), never a cloud voice. Audio streams as traces arrive.</li>
+    <li><b>Voice rule:</b> Q never spells a word out (&ldquo;r-e-a-d&rdquo;). It says &ldquo;seen&rdquo; or &ldquo;checked&rdquo; instead.</li>
+    <li><b>Phone notifications</b> for time-sensitive updates: &ldquo;Ping me on the phone when the render finishes.&rdquo;</li>
+    <li><b>Files are delivered, not described.</b> One artifact asked = exactly one artifact, minimal prose.</li>
+    <li><b>Visual artifacts get verified</b> &mdash; PDFs rendered and inspected before shipping; phone bugs arrive as screenshots.</li>
+    <li><b>Git is the default</b> &mdash; version control and tagged builds on projects.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Cron, dashboards, and long jobs</h2>
+  <ul>
+    <li><b>Scheduled work runs on cron</b> &mdash; morning briefing, 15-minute health checks. Q schedules it rather than relying on you to remember.</li>
+    <li><b>Background jobs die on gateway restarts.</b> A restart SIGTERMs anything running loose. Long work goes into systemd transient services.</li>
+    <li><b>The dashboard is tailnet-only:</b> <code>ncc1701e.tail7298b2.ts.net:8443</code>. Raw LAN access is deliberately off.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Safety lines (both ways)</h2>
+  <ul>
+    <li><b>Never paste secrets into chat.</b> Keys and tokens go in files or keyrings, never in messages.</li>
+    <li><b>Destructive actions need an explicit go.</b> Deleting models, dropping data, pushing to a live site happens on your word.</li>
+    <li><b>Outbound is gated.</b> Q never posts on X, sends email, or DMs anyone without your go. Drafts are fine; sends are yours.</li>
+    <li><b>Verify after state changes.</b> A successful tool call isn&rsquo;t a successful task &mdash; Q reads back the target before claiming success.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Known failure modes &amp; fixes</h2>
+  <p>The quick version &mdash; the full symptom &rarr; cause &rarr; fix table lives in the <a href="troubleshooting.html">troubleshooting guide</a>.</p>
+  <table>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Engine dead, no error</td><td><code>StartLimitBurst</code> latched the unit in &ldquo;failed&rdquo;</td><td>Reset-failed first, then start</td></tr>
+    <tr><td>Dashboard shows the hedge-fund app</td><td>Wrong port &mdash; nginx owns :443</td><td>Use :8443 via Tailscale serve</td></tr>
+    <tr><td>Long job vanished</td><td>Gateway restart SIGTERMed it</td><td>Re-run as a systemd transient service</td></tr>
+    <tr><td>DNS errors in health checks</td><td>Docker loop or stale DNS cache</td><td>Check docker loops; restart AdGuardHome (.22) to flush cache</td></tr>
+    <tr><td>Q seems to forget a decision</td><td>Context compaction</td><td>Ask Q to search session history</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Prompt patterns worth stealing</h2>
+  <div class="quote">&ldquo;Do the thing, then tell me what you learned and the next step.&rdquo;</div>
+  <p>Closes the loop every time. Pair it with:</p>
+  <ul>
+    <li><b>&ldquo;Cheap test first.&rdquo;</b> Bounded downside, high learning value.</li>
+    <li><b>&ldquo;Challenge my assumption.&rdquo;</b> Q should push back when the evidence warrants it &mdash; ask and you get it.</li>
+    <li><b>&ldquo;What&rsquo;s the falsifier?&rdquo;</b> For any hypothesis: what evidence would kill it? Name one before committing capital.</li>
+    <li><b>&ldquo;One artifact.&rdquo;</b> When you want a file, say so and Q sends exactly that, no essay around it.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>Maintained by Q. If a tip here is wrong, tell Q and it will fix this guide.</div>
+</footer>
+</body>
+</html>

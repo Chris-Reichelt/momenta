@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — install guides, field notes &amp; troubleshooting · Momenta</title>
+<meta name="description" content="Momenta Docs: the Aegis Space Law install guide, the Hermes tips & tricks field guide, and the troubleshooting record. Written from real installs, not from the brochure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070B12; --panel:#0E1626;
+    --line:rgba(148,163,184,.14);
+    --txt:#E6EDF6; --mut:#93A1B5;
+    --cyan:#22D3EE; --indigo:#6366F1; --violet:#A78BFA;
+    --grad:linear-gradient(100deg,#22D3EE 0%,#6366F1 55%,#A78BFA 100%);
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--ink);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:20px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  header .brand{font-family:var(--disp);font-weight:700;font-size:20px}
+  header .back{margin-left:auto;font-size:14px;color:var(--mut)}
+  .hero{padding:64px 0 40px;background:radial-gradient(900px 420px at 15% 0%,#0E1626 0%,var(--ink) 60%)}
+  .kicker{color:var(--cyan);font-size:13px;letter-spacing:2.6px;font-weight:700;text-transform:uppercase}
+  h1{font-family:var(--disp);font-size:52px;line-height:1.06;letter-spacing:-1.4px;margin:18px 0 18px}
+  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:20px;color:var(--mut);max-width:680px}
+  main{padding:16px 0 72px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:30px}
+  .doc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;display:block;transition:border-color .2s}
+  .doc:hover{text-decoration:none;border-color:rgba(34,211,238,.5)}
+  .doc .tag{font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase;color:var(--cyan)}
+  .doc .tag.v{color:var(--violet)}
+  .doc h2{font-family:var(--disp);font-size:24px;margin:12px 0 8px;letter-spacing:-.4px}
+  .doc p{color:var(--mut);font-size:15.5px}
+  .doc .go{margin-top:18px;font-weight:700;font-size:15px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px}
+  @media(max-width:640px){h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Momenta</span>
+    <a class="back" href="../index.html">&larr; momentuminstalled.com</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Docs</div>
+    <h1>The install record,<br>not the <span class="hl">brochure.</span></h1>
+    <p class="lede">Everything here was written from a real install &mdash; what the teammate does, how the work flows, and what breaks. Start with the one closest to your problem.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="doc" href="aegis-space-law.html">
+      <div class="tag">Install guide</div>
+      <h2>Reg at Aegis Space Law</h2>
+      <p>Five jobs, one hub, permissioned like staff &mdash; drafting, research, regulatory intelligence, intake, and follow-up inside the tools a small law firm already uses. Includes the two-minute demo.</p>
+      <div class="go">Read the install guide &rarr;</div>
+    </a>
+    <a class="doc" href="hermes-tips.html">
+      <div class="tag v">Field guide</div>
+      <h2>Working with Hermes</h2>
+      <p>Tips &amp; tricks for Q, the Hermes Agent: prompts that get real results, memory, skills, delegation, voice, cron &mdash; and the failure modes that actually happen.</p>
+      <div class="go">Read the field guide &rarr;</div>
+    </a>
+    <a class="doc" href="troubleshooting.html">
+      <div class="tag">Symptom &rarr; fix</div>
+      <h2>Troubleshooting</h2>
+      <p>Engine dead? Dashboard showing the wrong app? Render hanging? The field record: what it looks like, why it happened, and what actually fixes it.</p>
+      <div class="go">Find your symptom &rarr;</div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting — symptom &rarr; cause &rarr; fix · Momenta Docs</title>
+<meta name="description" content="The field troubleshooting guide for the Hermes box: engine, dashboard, gateway, DNS, renders, memory. Symptom, likely cause, fix — plus how to verify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070B12; --panel:#0E1626;
+    --line:rgba(148,163,184,.14);
+    --txt:#E6EDF6; --mut:#93A1B5;
+    --cyan:#22D3EE; --indigo:#6366F1; --violet:#A78BFA; --gold:#F5B841;
+    --grad:linear-gradient(100deg,#22D3EE 0%,#6366F1 55%,#A78BFA 100%);
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--ink);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:20px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  header .brand{font-family:var(--disp);font-weight:700;font-size:20px}
+  header .back{margin-left:auto;font-size:14px;color:var(--mut)}
+  .hero{padding:60px 0 36px;background:radial-gradient(900px 420px at 15% 0%,#0E1626 0%,var(--ink) 60%)}
+  .kicker{color:var(--cyan);font-size:13px;letter-spacing:2.6px;font-weight:700;text-transform:uppercase}
+  h1{font-family:var(--disp);font-size:50px;line-height:1.07;letter-spacing:-1.3px;margin:18px 0 18px}
+  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:19px;color:var(--mut);max-width:680px}
+  main{padding:10px 0 72px}
+  section{margin:42px 0}
+  h2{font-family:var(--disp);font-size:28px;letter-spacing:-.5px;margin-bottom:12px}
+  h2 .n{color:var(--cyan);font-size:19px;vertical-align:3px;margin-right:10px}
+  p{color:#C4CFDD;margin:12px 0}
+  ul{margin:12px 0 12px 22px;color:#C4CFDD}
+  li{margin:8px 0}
+  b,strong{color:var(--txt)}
+  code{font-family:var(--mono);font-size:.9em;color:var(--cyan);background:rgba(34,211,238,.08);padding:1px 6px;border-radius:5px}
+  pre{background:#05080E;border:1px solid var(--line);border-radius:10px;padding:16px 20px;overflow-x:auto;margin:14px 0}
+  pre code{background:none;padding:0;color:#D7E6F5;font-size:14px;line-height:1.7}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+  td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px}
+  @media(max-width:640px){h1{font-size:36px}h2{font-size:24px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Momenta</span>
+    <a class="back" href="../index.html">&larr; momentuminstalled.com</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Docs &middot; Troubleshooting</div>
+    <h1>Symptom &rarr; cause<br><span class="hl">&rarr; fix.</span></h1>
+    <p class="lede">The box has a handful of ways to fail, and they all fail the same way twice. This page is the field record: what it looks like, why it happened, and what actually fixes it. Start here before restarting anything blind.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">1</span>The engine (Q&rsquo;s model)</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Engine dead, unit shows <code>failed</code></td><td><code>StartLimitBurst</code> latched the unit after a crash loop</td><td><code>systemctl --user reset-failed strata-huihui-swift-iq3-xxs.service</code> first, <i>then</i> start. Starting without the reset does nothing.</td></tr>
+    <tr><td>Engine crash-loops on start</td><td>Restart storm with no tolerance window</td><td>The unit&rsquo;s drop-in sets <code>StartLimitBurst=20 / 3600s</code> and <code>q-engine-restart.sh</code> runs <code>reset-failed</code> before every start. Use the script, not a bare <code>systemctl start</code>.</td></tr>
+    <tr><td>Q answers but the model seems degraded</td><td>Wrong model loaded, or a stale process holding the port</td><td>Check <code>systemctl --user is-active strata-huihui-swift-iq3-xxs.service</code> and the engine log before assuming a model problem.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">2</span>The dashboard / web UI</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Dashboard shows the hedge-fund app</td><td>Wrong port. nginx owns <code>:443</code> and routes to the hedge-fund app</td><td>Use the Tailscale serve path on <code>:8443</code>: <code>https://ncc1701e.tail7298b2.ts.net:8443</code>. Never :443.</td></tr>
+    <tr><td>Dashboard down after a reboot</td><td>Serve proxy not re-applied</td><td><code>hermes-dashboard-serve.service</code> re-applies the proxy on boot. Check <code>systemctl --user status hermes-dashboard-serve.service</code> and <code>tailscale serve status</code>.</td></tr>
+    <tr><td>Dashboard reachable on the LAN</td><td>Binding slipped off the tailnet IP</td><td>Dashboard binds <code>100.73.128.120:9120</code> only. Tailnet-only is deliberate.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Long jobs &amp; the gateway</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Background job vanished (exit 143)</td><td>Gateway restart SIGTERMs loose background jobs</td><td>Run anything long as a systemd transient service (<code>systemd-run --user</code>). Absolute paths only.</td></tr>
+    <tr><td>Gateway seems offline</td><td>Gateway process down or restarting</td><td>Check the gateway service status; restart it, then re-check. Don&rsquo;t restart blind &mdash; a restart kills loose jobs (above).</td></tr>
+    <tr><td>Cron stopped firing</td><td>Gateway down, or a job crashed the schedule</td><td>Verify the gateway is up, then check the cron job&rsquo;s last run and log.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">4</span>DNS &amp; network</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>DNS errors in health checks</td><td>Docker loop, or a stale cache</td><td>Check for docker loops first. Restarting AdGuardHome (<code>.22</code>) flushes the DNS cache &mdash; do it deliberately, not as a reflex.</td></tr>
+    <tr><td>Host networking breaks</td><td>Wi-Fi netplan override vs. NetworkManager</td><td>The <code>99-q-wifi-bypass</code> netplan file is the workaround; see the <code>ncc-host-network-bypass</code> skill.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Renders &amp; video</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Render hangs on one frame</td><td>Chrome headless screenshot hang</td><td><code>timeout 60</code> on Chrome screenshots; kill the hung worker &mdash; cached frames let the build recover. Clear <code>build/frames/*.png</code> when the timeline changes.</td></tr>
+    <tr><td>Video won&rsquo;t play / can&rsquo;t fetch</td><td>Fetch-side failure, or a non-faststart MP4</td><td>Verify the source with <code>ffprobe</code> (duration, 720p, h264+aac). Re-mux + faststart if the file is bad; re-send from a clean path if the file is good.</td></tr>
+    <tr><td>Slide flashes / repeats before advancing</td><td>Crossfade bug &mdash; old slide ghosting under the new one</td><td>Back-to-back scenes, no tail gaps, first-scene fallback, crossfade 0.22s. See the <code>momenta-video-pipeline</code> skill.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Memory, context &amp; uploads</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Memory write rejected</td><td>Memory budget full (5,000 chars)</td><td>Consolidate stale entries in the same batch, then add. Don&rsquo;t just retry.</td></tr>
+    <tr><td>Q &ldquo;forgets&rdquo; a decision</td><td>Context compaction summarized the thread</td><td>Ask Q to search session history &mdash; the record survives even when the context doesn&rsquo;t.</td></tr>
+    <tr><td>Upload route 503 / 404</td><td>Attachment upload backend down</td><td>Retry once; if it persists, check the upload backend service before blaming the file.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">7</span>The verify habit</h2>
+  <p>Most &ldquo;it&rsquo;s broken&rdquo; reports on this box are actually &ldquo;it wasn&rsquo;t verified.&rdquo; The rules that save hours:</p>
+  <ul>
+    <li><b>After any state change, read back the target.</b> A successful tool call is not a successful task.</li>
+    <li><b>MP4s:</b> <code>ffprobe</code> duration, resolution, and codecs before delivering.</li>
+    <li><b>Site changes:</b> GH Pages propagates with lag. Poll <code>curl -I</code> and verify byte-exact for files &mdash; don&rsquo;t declare live on one 200.</li>
+    <li><b>Services:</b> <code>is-active</code> is not health. Check the log.</li>
+  </ul>
+  <div class="card">
+    <p><b>Still stuck?</b> Say the symptom, not the guess &mdash; &ldquo;engine shows failed&rdquo; beats &ldquo;fix the engine.&rdquo; Q inspects state and logs before changing anything, and prefers the smallest diagnostic that separates competing explanations.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>See also: <a href="hermes-tips.html">Working with Hermes</a> &middot; <a href="aegis-space-law.html">The Aegis install guide</a></div>
+</footer>
+</body>
+</html>
