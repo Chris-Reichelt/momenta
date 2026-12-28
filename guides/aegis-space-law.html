@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The FCC Watch — an install guide · Momenta</title>
+<meta name="description" content="How we built Aegis Space Law a regulatory monitoring teammate: what it does every four hours, what the AI actually does, how we set it up, where it broke, and what the attorney still does.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#070B12; --ink2:#0B1220; --panel:#0E1626;
+    --line:rgba(148,163,184,.14);
+    --txt:#E6EDF6; --mut:#93A1B5;
+    --cyan:#22D3EE; --indigo:#6366F1; --violet:#A78BFA; --gold:#F5B841;
+    --grad:linear-gradient(100deg,#22D3EE 0%,#6366F1 55%,#A78BFA 100%);
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--ink);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:20px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  header .brand{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--txt)}
+  header .back{margin-left:auto;font-size:14px;color:var(--mut)}
+  .hero{padding:64px 0 40px;background:radial-gradient(900px 420px at 15% 0%,#0E1626 0%,var(--ink) 60%)}
+  .kicker{color:var(--cyan);font-size:13px;letter-spacing:2.6px;font-weight:700;text-transform:uppercase}
+  h1{font-family:var(--disp);font-size:52px;line-height:1.06;letter-spacing:-1.4px;margin:18px 0 18px}
+  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:20px;color:var(--mut);max-width:680px}
+  .lede b{color:var(--txt);font-weight:600}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{display:inline-flex;align-items:center;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:var(--cyan);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+  .chip.v{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.3);color:var(--violet)}
+  main{padding:16px 0 72px}
+  section{margin:44px 0}
+  h2{font-family:var(--disp);font-size:30px;letter-spacing:-.6px;margin-bottom:14px}
+  h2 .n{color:var(--cyan);font-size:20px;vertical-align:3px;margin-right:10px}
+  p{color:#C4CFDD;margin:12px 0}
+  p b,li b{color:var(--txt)}
+  ul,ol{margin:12px 0 12px 22px;color:#C4CFDD}
+  li{margin:8px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:20px 0}
+  .card.warn{border-color:rgba(245,184,65,.45);background:rgba(245,184,65,.05)}
+  .card.warn .card-t{color:var(--gold)}
+  .card-t{font-family:var(--disp);font-size:17px;font-weight:700;margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+  td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+  .prompt{background:#05080E;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;color:#D7E6F5;margin:16px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:var(--cyan)}
+  .steps{list-style:none;margin-left:0;counter-reset:step}
+  .steps li{counter-increment:step;position:relative;padding:0 0 18px 56px}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;border:2px solid var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:16px}
+  .steps li b{display:block;font-size:17px;margin-bottom:2px}
+  .cta{background:radial-gradient(600px 240px at 20% 0%,#12203A 0%,var(--panel) 70%);border:1px solid var(--line);border-radius:16px;padding:32px 30px;text-align:center}
+  .cta h2{margin-bottom:10px}
+  .btn{display:inline-block;background:var(--grad);color:#05080E;font-weight:700;padding:13px 26px;border-radius:999px;margin-top:18px}
+  .btn:hover{text-decoration:none;filter:brightness(1.08)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px}
+  @media(max-width:640px){h1{font-size:38px}h2{font-size:25px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Momenta</span>
+    <a class="back" href="../index.html">&larr; momentuminstalled.com</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Install guide &middot; Aegis Space Law</div>
+    <h1>The FCC watch:<br>what we actually built,<br><span class="hl">and how it broke.</span></h1>
+    <p class="lede">A space-law firm was re-searching federal regulatory databases by hand, every day, hoping nothing had landed that mattered. We built a monitoring teammate that checks for them every four hours and sends a digest once a day. This page is the whole install — <b>what it does, what the AI does and doesn&rsquo;t do, how we set it up, what went wrong, and what the attorney still does.</b> Written from the build records, not from the brochure.</p>
+    <div class="meta">
+      <span class="chip">20 companies watched</span>
+      <span class="chip">19 regulatory dockets</span>
+      <span class="chip v">Checks every 4 hours</span>
+      <span class="chip v">Daily digest by email</span>
+      <span class="chip">Built Feb&ndash;Mar 2026</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">01</span>The job</h2>
+  <p>The firm&rsquo;s clients live in FCC filings: spectrum licenses, launch-related proceedings, rulemaking dockets where a public comment can change what&rsquo;s legal. The work was recurring and boring in the worst way — open the databases, search the same names and docket numbers again, skim the new filings, decide what matters. <b>An attorney doing that every morning is an attorney not doing law.</b></p>
+  <p>So the teammate&rsquo;s job was narrow on purpose: <b>watch the databases, collect what matches, summarize it well enough for triage, and hand the attorney a short list with links to the originals.</b> Not filing anything. Not advising. Not deciding.</p>
+</section>
+
+<section>
+  <h2><span class="n">02</span>What it does all day</h2>
+  <p>Every four hours the monitor loads the active watchlists and searches three kinds of things:</p>
+  <table>
+    <tr><th>Watch</th><th>What it looks for</th></tr>
+    <tr><td>Client activity</td><td>Filings from the 20 monitored companies — Astranis, Aethero, Astro Digital, Kineis, Turion Space, Myriota, Fleet, and others.</td></tr>
+    <tr><td>Proceedings</td><td>New filings, comments, and replies in 19 designated rulemaking dockets — 22-411, 22-271, 22-272, 18-313, 20-443, 23-135, 24-85, 17-95, 18-315, and more.</td></tr>
+    <tr><td>Spectrum</td><td>Filings touching relevant frequency bands — including competitors and other industry participants.</td></tr>
+  </table>
+  <p>When it finds a filing it records the identifier, checks whether that filing was already collected (duplicates are dropped, not re-alerted), notes which search produced the match, stores the metadata, and queues it for summarization. A run history keeps a record of every pass: how many filings, how many new, how long it took, any errors.</p>
+  <p>Once a day it emails an HTML digest: up to <b>30 recent direct company filings</b> and <b>20 recent docket filings</b>, each with organization, filing type, proceedings, submission date, a short summary, and a link back to the original FCC record. Direct company matches come first — a company filing something matters more than the hundredth public comment on a docket.</p>
+</section>
+
+<section>
+  <h2><span class="n">03</span>What the AI actually did</h2>
+  <p>Less than you&rsquo;d think, and that&rsquo;s the point. The AI&rsquo;s only job was <b>summarization for triage</b>. The prompt was:</p>
+  <div class="prompt">Summarize this FCC filing in 2&ndash;3 sentences for a telecomms lawyer. Focus on: what was filed, by whom, which spectrum/service, and why it matters.</div>
+  <p>Two honest limits. First, the summarizer received <b>filing metadata</b> — source, filer names, dockets, submission type, date, status — not the full legal documents. It was a triage aid, not a legal reading of every attachment. Second, the provider chain was a fallback ladder: Gemini first when configured, then Anthropic, then a rule-based summary if neither was available or a request failed. During testing we used development credentials; the firm&rsquo;s own keys go in the same settings screen.</p>
+  <p>The stack underneath was deliberately ordinary: Python/FastAPI, SQLite, APScheduler for the schedule, HTTPX for the government APIs, Tailwind/Alpine for the dashboard, SMTP for delivery. The application ran as a standalone service on port 8100 — no attorney keeping a chat window open and prompting an AI every morning.</p>
+</section>
+
+<section>
+  <h2><span class="n">04</span>The data sources</h2>
+  <table>
+    <tr><th>Source</th><th>Role</th><th>Status</th></tr>
+    <tr><td>ECFS</td><td>Electronic Comment Filing System — the primary source. Public API (<code>publicapi.fcc.gov/ecfs/filings</code>), searched by filer name, docket number, search term, or spectrum-band label. Structured API access, not a browser agent clicking through government websites.</td><td><b>Validated against live data.</b></td></tr>
+    <tr><td>ICFS</td><td>International Communications Filing System — satellite and international telecom licensing. Search by call sign, application file number, company name, or frequency range (<code>licensing.fcc.gov</code>), with an availability check.</td><td><b>Built, not fully validated.</b> ICFS was down for a government funding outage during development. The integration exists; we did not prove it against live data the way ECFS was proven.</td></tr>
+  </table>
+  <p>Government access needed no attorney credentials — public data, public API, a demo key for lower volume and a configurable key for higher limits. The app never had filing authority and never touched the firm&rsquo;s internal files or matter system. The AI providers saw selected filing metadata only.</p>
+</section>
+
+<section>
+  <h2><span class="n">05</span>How we set it up</h2>
+  <ol class="steps">
+    <li><b>Write down the watchlists first.</b> Feb 27 requirements document: which companies, which dockets, which spectrum bands, who gets the digest. The software is only as good as this list, so it&rsquo;s a human document, not a prompt.</li>
+    <li><b>Keep companies and dockets in separate fields.</b> The single most important data-model decision in the whole build — see &ldquo;Where it broke&rdquo; below.</li>
+    <li><b>Make the lists editable without a developer.</b> Client-management screens plus YAML bulk import, so the firm can add a company or a docket number themselves.</li>
+    <li><b>Connect the sources.</b> ECFS first (public API, demo key, then a real key for volume). ICFS second, with an availability check so a government outage reports as &ldquo;unavailable&rdquo; instead of &ldquo;no filings.&rdquo;</li>
+    <li><b>Wire the summarizer with fallbacks.</b> Gemini, then Anthropic, then rule-based. Rate-limit retries and a slower request cadence (one at a time, five seconds apart) once free-tier limits showed up in testing.</li>
+    <li><b>Configure delivery.</b> SMTP with STARTTLS, recipient list, delivery time, and timezone — explicitly. The timezone step sounds trivial. It wasn&rsquo;t.</li>
+    <li><b>Test against live data.</b> Real ECFS runs, real summaries, a real test digest to a real inbox. No synthetic data for the final checks.</li>
+    <li><b>Hand over the code.</b> Private GitHub repository, source included, deployment documented as Docker + persistent storage + a VPS behind a reverse proxy.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">06</span>The controls</h2>
+  <p>There was no mandatory human-approval queue before the digest went out — and it&rsquo;s worth being straight about what did guard it instead:</p>
+  <table>
+    <tr><th>Control</th><th>What it did</th></tr>
+    <tr><td>Human-defined scope</td><td>The AI never chose what to search. Someone had to specify the companies, dockets, call signs, and bands.</td></tr>
+    <tr><td>Duplicate suppression</td><td>Filing identifiers were checked against the database; collected filings never re-alerted.</td></tr>
+    <tr><td>Match classification</td><td>Every hit was labeled <code>client_filer</code>, <code>nprm_docket</code>, or <code>spectrum_search</code> — a company filing something is different from an unrelated comment on a proceeding.</td></tr>
+    <tr><td>Digest prioritization</td><td>Direct company activity ranked above general docket activity, so relevant filings weren&rsquo;t buried under public comments.</td></tr>
+    <tr><td>Configured delivery</td><td>Email only went out when enabled and configured with recipients.</td></tr>
+    <tr><td>Source traceability</td><td>Every summary linked to the original FCC record. The attorney always inspected the source, not just the summary.</td></tr>
+  </table>
+  <div class="card warn">
+    <div class="card-t">The honest gaps</div>
+    <p style="margin:0">No mandatory second-person review before delivery. No attorney sign-off on individual summaries. No confidence threshold, no fact-checking agent, no privilege review. And the version we inspected had <b>no user accounts, roles, or app-level authentication</b> — credentials were masked in the settings API, not encrypted at rest, and access depended on the hosting environment. A production hardening pass would add login/RBAC and encrypted secrets before calling this done. If a teammate writes something consequential, the approval rule belongs in the build from day one — this one was built to surface research, not to send anything.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">07</span>Where it broke</h2>
+  <p><b>The false-positive incident.</b> Early test results kept producing filings that made no sense for the monitored companies. The cause was a data-modeling error: regulatory proceeding descriptions had been placed in the field meant for filer names — e.g. <code>ESIM Refresh the Record: 17-95 / 18-315</code> — and the scraper was passing them into the filer search. We cleared the contaminated field, split the 19 dockets from the 20 company names, deleted <b>87 incorrect filing records and 87 alerts</b>, and rebuilt the dataset from corrected searches. A fresh live run then returned 488 filings: 13 direct company matches, 410 docket matches, 65 spectrum matches — four monitored companies matched directly (Kineis, Turion Space, Myriota, Fleet). That proved the categories worked. It did not prove a zero false-positive rate; we never ran an attorney-labeled precision/recall study, and we&rsquo;re not going to pretend otherwise.</p>
+  <p><b>The timezone bug.</b> The scheduler was interpreting Eastern delivery times as UTC. A digest set for 9:24 p.m. Eastern would have gone out at 4:24 p.m. Eastern. Fixed with a configurable email timezone passed into the scheduler, rescheduling on save, and the server time / next-delivery display on screen.</p>
+  <p><b>The rate limits.</b> Gemini&rsquo;s free tier throttled the summarizer mid-test. One request at a time, five-second delays, retries on rate-limit errors, and the rule-based fallback kept the pipeline moving.</p>
+</section>
+
+<section>
+  <h2><span class="n">08</span>What the attorney still does</h2>
+  <p>Everything that requires judgment. The team maintains the monitoring criteria — which companies, which call signs, which bands matter, who gets notified. The attorney opens the original FCC document, verifies the summary, and decides whether the filing actually matters. Legal analysis, client recommendations, regulatory strategy, drafting responses, filing comments or applications, deadline management, professional responsibility — all still the firm&rsquo;s. <b>The system surfaces information. The attorney owns the decision.</b></p>
+  <p>What we handed over: the working standalone application, a searchable filing database and dashboard, configurable monitoring profiles, AI summarization, scheduled email reporting, the source code in a dedicated GitHub repository, and a documented Docker/VPS deployment approach. The deployment was planned and documented; we don&rsquo;t have evidence of a permanent production deployment on firm-controlled infrastructure, so this page doesn&rsquo;t claim one.</p>
+</section>
+
+<section>
+  <h2><span class="n">09</span>If you&rsquo;re setting one up yourself</h2>
+  <p>The whole thing is a Python service, a database, two public APIs, an LLM for summaries, and an email schedule. A weekend version is possible — but the version that survived contact with live data needed: <b>separate fields for companies and dockets</b>, a dedupe check on filing IDs, a match-type label on every hit, a provider fallback ladder, a timezone-aware scheduler, and a test digest read by a human before anyone trusts the automatic one. Budget two weeks for a careful build, not two days, and put the authentication layer in from the start.</p>
+  <p>Want the same shape for your practice — different databases, same discipline? That&rsquo;s the install we sell: fixed price, quoted in writing, tested against your real data before handoff.</p>
+  <div class="cta">
+    <h2>What would you take off your plate?</h2>
+    <p>Free 30-minute discovery call. We&rsquo;ll map the job before anyone writes a line of code.</p>
+    <a class="btn" href="../index.html#contact">Book a discovery call</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>Built from the Aegis Space Law install records, Feb&ndash;Mar 2026. Gaps included on purpose.</div>
+</footer>
+</body>
+</html>
