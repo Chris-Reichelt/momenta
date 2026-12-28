@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting — symptom &rarr; cause &rarr; fix · Momenta Docs</title>
-<meta name="description" content="The field troubleshooting guide for the Hermes box: engine, dashboard, gateway, DNS, renders, memory. Symptom, likely cause, fix — plus how to verify.">
+<meta name="description" content="Plain-language troubleshooting for new Hermes / agentic bot owners: bot won't answer, model errors, gateway silent, cron stopped, memory lost. Symptom, likely cause, fix — plus how to verify.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -65,89 +65,95 @@
   <div class="wrap">
     <div class="kicker">Docs &middot; Troubleshooting</div>
     <h1>Symptom &rarr; cause<br><span class="hl">&rarr; fix.</span></h1>
-    <p class="lede">The box has a handful of ways to fail, and they all fail the same way twice. This page is the field record: what it looks like, why it happened, and what actually fixes it. Start here before restarting anything blind.</p>
+    <p class="lede">Written for owners who&rsquo;d never run an agentic bot before. Every entry is symptom first, likely cause second, fix third — with the exact commands to run. Start with the two commands below before restarting anything blind.</p>
   </div>
 </div>
 
 <main class="wrap">
 
 <section>
-  <h2><span class="n">1</span>The engine (Q&rsquo;s model)</h2>
+  <h2><span class="n">0</span>Start here — every time</h2>
+  <p>Most &ldquo;it&rsquo;s broken&rdquo; reports are &ldquo;it wasn&rsquo;t checked.&rdquo; Run these two first. They tell you whether the bot is up, whether the model is reachable, and what&rsquo;s misconfigured — before you change a thing.</p>
+  <pre><code>hermes doctor
+hermes status</code></pre>
+  <p>If <code>hermes doctor</code> reports a problem, fix that one thing and re-run it. If both are clean, work down the tables below. <b>Restart last.</b> A restart kills in-flight work, and restarting something that wasn&rsquo;t down teaches you nothing.</p>
+</section>
+
+<section>
+  <h2><span class="n">1</span>The model won&rsquo;t answer</h2>
+  <p>The bot is the messenger; the <b>model provider</b> is the brain. If messages go in and nothing comes back, the fault is usually in the provider or its credentials — not the bot.</p>
   <table>
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>Engine dead, unit shows <code>failed</code></td><td><code>StartLimitBurst</code> latched the unit after a crash loop</td><td><code>systemctl --user reset-failed strata-huihui-swift-iq3-xxs.service</code> first, <i>then</i> start. Starting without the reset does nothing.</td></tr>
-    <tr><td>Engine crash-loops on start</td><td>Restart storm with no tolerance window</td><td>The unit&rsquo;s drop-in sets <code>StartLimitBurst=20 / 3600s</code> and <code>q-engine-restart.sh</code> runs <code>reset-failed</code> before every start. Use the script, not a bare <code>systemctl start</code>.</td></tr>
-    <tr><td>Q answers but the model seems degraded</td><td>Wrong model loaded, or a stale process holding the port</td><td>Check <code>systemctl --user is-active strata-huihui-swift-iq3-xxs.service</code> and the engine log before assuming a model problem.</td></tr>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Bot replies with an error, or nothing</td><td>Bad or expired API key</td><td>Check the key in <code>~/.hermes/.env</code> (never paste it into chat), then re-authenticate: <code>hermes login</code> or <code>hermes model</code> to pick the provider again.</td></tr>
+    <tr><td>Error mentioning a model name</td><td>Configured model doesn&rsquo;t exist on the provider</td><td><code>hermes config</code> shows the current <code>model:</code> block. Pick a valid model with <code>hermes model</code>, then confirm with <code>hermes doctor</code>.</td></tr>
+    <tr><td>Timeouts / 429 / 5xx from the provider</td><td>Provider outage or rate limit</td><td>Wait and retry. Check the provider&rsquo;s status page. Switch to a fallback provider in <code>hermes model</code> if you have one configured.</td></tr>
+    <tr><td>Local model: bot silent, local server down</td><td>The local inference server isn&rsquo;t running</td><td>Check the service: <code>systemctl --user status &lt;your-model-service&gt;</code>. Start it, then test the endpoint directly: <code>curl &lt;base_url&gt;/v1/models</code> using the <code>base_url</code> from <code>hermes config</code>.</td></tr>
+    <tr><td>Local model service shows <code>failed</code></td><td>Systemd latched the unit after a crash loop</td><td><code>systemctl --user reset-failed &lt;your-model-service&gt;</code> <i>first</i>, then start it. Starting without the reset does nothing.</td></tr>
+    <tr><td>Answers but the quality seems degraded</td><td>Wrong model loaded, or a stale process holding the port</td><td>Confirm the configured model with <code>hermes config</code>, check the model server&rsquo;s log, and make sure only one process is bound to the port.</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">2</span>The dashboard / web UI</h2>
+  <h2><span class="n">2</span>The bot is silent on Telegram / Discord / Slack</h2>
   <table>
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>Dashboard shows the hedge-fund app</td><td>Wrong port. nginx owns <code>:443</code> and routes to the hedge-fund app</td><td>Use the Tailscale serve path on <code>:8443</code>: <code>https://ncc1701e.tail7298b2.ts.net:8443</code>. Never :443.</td></tr>
-    <tr><td>Dashboard down after a reboot</td><td>Serve proxy not re-applied</td><td><code>hermes-dashboard-serve.service</code> re-applies the proxy on boot. Check <code>systemctl --user status hermes-dashboard-serve.service</code> and <code>tailscale serve status</code>.</td></tr>
-    <tr><td>Dashboard reachable on the LAN</td><td>Binding slipped off the tailnet IP</td><td>Dashboard binds <code>100.73.128.120:9120</code> only. Tailnet-only is deliberate.</td></tr>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>No replies on any platform</td><td>The gateway (the bridge between chat apps and the bot) is down</td><td><code>hermes gateway status</code>. If down: <code>hermes gateway restart</code>, then re-check status. Don&rsquo;t restart blind — a restart kills loose background jobs (see §4).</td></tr>
+    <tr><td>Bot works in the terminal, not on the platform</td><td>Missing or wrong platform token</td><td>Platform tokens live in <code>~/.hermes/.env</code>, not in config. Re-enter the token there, restart the gateway, re-check.</td></tr>
+    <tr><td>Only some users can talk to the bot</td><td>Allowlist / pairing not set up</td><td>Pair your account with <code>hermes pairing</code> (or set the allowlist in config). New owners hit this constantly — it&rsquo;s a safety default, not a bug.</td></tr>
+    <tr><td>Two bots on one platform fight / one goes quiet</td><td>Two profiles sharing one platform token</td><td>One token per profile. Give the second bot its own token and its own profile (<code>hermes profile create &lt;name&gt;</code>).</td></tr>
+    <tr><td>Bot stops after a reboot</td><td>Gateway not set to start on boot</td><td>Enable the gateway service so it survives reboots: <code>hermes gateway install</code>, then confirm with <code>hermes gateway status</code>. Also run <code>loginctl enable-linger $USER</code> on Linux so user services keep running when you&rsquo;re logged out.</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">3</span>Long jobs &amp; the gateway</h2>
+  <h2><span class="n">3</span>The dashboard / web UI</h2>
   <table>
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>Background job vanished (exit 143)</td><td>Gateway restart SIGTERMs loose background jobs</td><td>Run anything long as a systemd transient service (<code>systemd-run --user</code>). Absolute paths only.</td></tr>
-    <tr><td>Gateway seems offline</td><td>Gateway process down or restarting</td><td>Check the gateway service status; restart it, then re-check. Don&rsquo;t restart blind &mdash; a restart kills loose jobs (above).</td></tr>
-    <tr><td>Cron stopped firing</td><td>Gateway down, or a job crashed the schedule</td><td>Verify the gateway is up, then check the cron job&rsquo;s last run and log.</td></tr>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Dashboard won&rsquo;t load</td><td>Dashboard service not running</td><td><code>hermes dashboard</code> starts it. If it should be always-on, install it as a service and check <code>systemctl --user status hermes-dashboard</code>.</td></tr>
+    <tr><td>Page loads but you can&rsquo;t sign in</td><td>Wrong credentials or auth misconfigured</td><td>Check the dashboard&rsquo;s auth settings in config. Never share the dashboard on a public port without authentication — bind it to localhost or a private network (e.g. Tailscale) first.</td></tr>
+    <tr><td>Dashboard shows a different app</td><td>Wrong port — another service owns it</td><td>Check what&rsquo;s listening: <code>ss -ltnp</code>. Point the browser at the dashboard&rsquo;s actual port from config.</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">4</span>DNS &amp; network</h2>
+  <h2><span class="n">4</span>Scheduled jobs &amp; long work</h2>
   <table>
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>DNS errors in health checks</td><td>Docker loop, or a stale cache</td><td>Check for docker loops first. Restarting AdGuardHome (<code>.22</code>) flushes the DNS cache &mdash; do it deliberately, not as a reflex.</td></tr>
-    <tr><td>Host networking breaks</td><td>Wi-Fi netplan override vs. NetworkManager</td><td>The <code>99-q-wifi-bypass</code> netplan file is the workaround; see the <code>ncc-host-network-bypass</code> skill.</td></tr>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Cron job stopped firing</td><td>Gateway down, or the job crashed</td><td>Verify the gateway is up (<code>hermes gateway status</code>), then <code>hermes cron list</code> and check the job&rsquo;s last run and log.</td></tr>
+    <tr><td>Cron job runs but does the wrong thing</td><td>Prompt was edited partially</td><td>Edit cron jobs as whole prompts, never partial replacements. Verify the saved prompt after editing.</td></tr>
+    <tr><td>Long job vanished mid-run (exit 143)</td><td>Gateway restart SIGTERMs loose background jobs</td><td>Run anything long as a systemd transient service (<code>systemd-run --user</code>), with absolute paths only.</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">5</span>Renders &amp; video</h2>
+  <h2><span class="n">5</span>Memory, context &amp; uploads</h2>
   <table>
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>Render hangs on one frame</td><td>Chrome headless screenshot hang</td><td><code>timeout 60</code> on Chrome screenshots; kill the hung worker &mdash; cached frames let the build recover. Clear <code>build/frames/*.png</code> when the timeline changes.</td></tr>
-    <tr><td>Video won&rsquo;t play / can&rsquo;t fetch</td><td>Fetch-side failure, or a non-faststart MP4</td><td>Verify the source with <code>ffprobe</code> (duration, 720p, h264+aac). Re-mux + faststart if the file is bad; re-send from a clean path if the file is good.</td></tr>
-    <tr><td>Slide flashes / repeats before advancing</td><td>Crossfade bug &mdash; old slide ghosting under the new one</td><td>Back-to-back scenes, no tail gaps, first-scene fallback, crossfade 0.22s. See the <code>momenta-video-pipeline</code> skill.</td></tr>
-  </table>
-</section>
-
-<section>
-  <h2><span class="n">6</span>Memory, context &amp; uploads</h2>
-  <table>
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>Memory write rejected</td><td>Memory budget full (5,000 chars)</td><td>Consolidate stale entries in the same batch, then add. Don&rsquo;t just retry.</td></tr>
-    <tr><td>Q &ldquo;forgets&rdquo; a decision</td><td>Context compaction summarized the thread</td><td>Ask Q to search session history &mdash; the record survives even when the context doesn&rsquo;t.</td></tr>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Memory write rejected</td><td>Memory budget is full</td><td>Consolidate stale entries in the same batch, then add the new one. Don&rsquo;t just retry.</td></tr>
+    <tr><td>Bot &ldquo;forgets&rdquo; a decision</td><td>Context compaction summarized the thread</td><td>Ask the bot to search session history — the record survives even when the context doesn&rsquo;t.</td></tr>
     <tr><td>Upload route 503 / 404</td><td>Attachment upload backend down</td><td>Retry once; if it persists, check the upload backend service before blaming the file.</td></tr>
+    <tr><td>Bot refuses a tool it used before</td><td>Tool change needs a fresh session</td><td>Run <code>/reset</code> after adding or changing tools, so the new toolset loads.</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">7</span>The verify habit</h2>
-  <p>Most &ldquo;it&rsquo;s broken&rdquo; reports on this box are actually &ldquo;it wasn&rsquo;t verified.&rdquo; The rules that save hours:</p>
+  <h2><span class="n">6</span>The verify habit</h2>
+  <p>The rules that save hours:</p>
   <ul>
     <li><b>After any state change, read back the target.</b> A successful tool call is not a successful task.</li>
-    <li><b>MP4s:</b> <code>ffprobe</code> duration, resolution, and codecs before delivering.</li>
-    <li><b>Site changes:</b> GH Pages propagates with lag. Poll <code>curl -I</code> and verify byte-exact for files &mdash; don&rsquo;t declare live on one 200.</li>
     <li><b>Services:</b> <code>is-active</code> is not health. Check the log.</li>
+    <li><b>Files:</b> verify the artifact (duration, resolution, codecs) before delivering it.</li>
+    <li><b>Site changes:</b> deploys propagate with lag. Poll <code>curl -I</code> and verify byte-exact for files — don&rsquo;t declare live on one 200.</li>
   </ul>
   <div class="card">
-    <p><b>Still stuck?</b> Say the symptom, not the guess &mdash; &ldquo;engine shows failed&rdquo; beats &ldquo;fix the engine.&rdquo; Q inspects state and logs before changing anything, and prefers the smallest diagnostic that separates competing explanations.</p>
+    <p><b>Still stuck?</b> Describe the symptom, not the guess — &ldquo;gateway shows stopped&rdquo; beats &ldquo;fix the bot.&rdquo; Tell your bot the exact symptom and what <code>hermes doctor</code> and <code>hermes status</code> printed. A good bot inspects state and logs before changing anything, and prefers the smallest diagnostic that separates competing explanations.</p>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>See also: <a href="hermes-tips.html">Working with Hermes</a> &middot; <a href="aegis-space-law.html">The Aegis install guide</a></div>
+  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>See also: <a href="hermes-tips.html">Working with Hermes</a> &middot; <a href="aegis-space-law.html">Case study: Reg at Aegis Space Law</a></div>
 </footer>
 </body>
 </html>
