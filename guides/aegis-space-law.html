@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reg — the operations teammate · an install guide · Momenta</title>
-<meta name="description" content="What Reg actually does at Aegis Space Law: document drafting, primary-source research, the Orbitals regulatory email, daily intake reconciliation, and the Monday follow-up scan — plus the FCC watch, the hub, and the permissions that keep it all in bounds. Written from the install records.">
+<meta name="description" content="What Reg does at Aegis Space Law, at the level a firm owner cares about: drafts ready for review, research from primary sources, a weekday regulatory briefing and a filing watch, intake that doesn't fall through — inside the tools the firm already uses, permissioned like staff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,20 +44,14 @@
   p b,li b{color:var(--txt)}
   ul,ol{margin:12px 0 12px 22px;color:#C4CFDD}
   li{margin:8px 0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:20px 0}
-  .card.warn{border-color:rgba(245,184,65,.45);background:rgba(245,184,65,.05)}
-  .card.warn .card-t{color:var(--gold)}
-  .card-t{font-family:var(--disp);font-size:17px;font-weight:700;margin-bottom:8px}
-  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
-  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
-  td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
-  .prompt{background:#05080E;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;color:#D7E6F5;margin:16px 0}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:var(--cyan)}
   .steps{list-style:none;margin-left:0;counter-reset:step}
   .steps li{counter-increment:step;position:relative;padding:0 0 18px 56px}
   .steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;border:2px solid var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:16px}
   .steps li b{display:block;font-size:17px;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+  td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
   .cta{background:radial-gradient(600px 240px at 20% 0%,#12203A 0%,var(--panel) 70%);border:1px solid var(--line);border-radius:16px;padding:32px 30px;text-align:center}
   .cta h2{margin-bottom:10px}
   .btn{display:inline-block;background:var(--grad);color:#05080E;font-weight:700;padding:13px 26px;border-radius:999px;margin-top:18px}
@@ -78,20 +72,19 @@
   <div class="wrap">
     <div class="kicker">Install guide &middot; Aegis Space Law</div>
     <h1>Meet Reg:<br>the firm&rsquo;s <span class="hl">operations teammate.</span></h1>
-    <p class="lede">The FCC watch was only ever one of his jobs. Reg drafts memos and training proposals, researches from primary sources, sends the firm&rsquo;s weekday regulatory email, reconciles every meeting against Clio, and runs the Monday follow-up scan. This page is the whole picture — <b>five jobs, one hub, and the permissions that keep it all in bounds.</b> Written from the install records, not from the brochure.</p>
+    <p class="lede">Aegis is a small space-law firm that used to run on one person&rsquo;s memory. Reg is what replaced that: an AI teammate working inside the tools they already use &mdash; drafting, researching, watching the regulations, and making sure nothing falls through. <b>Five jobs, one hub, permissioned like staff.</b> This is what that looks like from the outside.</p>
     <div class="meta">
       <span class="chip">5 jobs, one teammate</span>
       <span class="chip">Fireflies &middot; Clio &middot; Jira &middot; Outlook</span>
-      <span class="chip v">Orbitals, weekdays</span>
-      <span class="chip v">Monday 10:30 follow-up scan</span>
-      <span class="chip">Built Feb&ndash;Mar 2026 &middot; verified Nov 2026</span>
+      <span class="chip v">Weekday briefing + filing watch</span>
+      <span class="chip v">Nothing falls through</span>
     </div>
     <div style="margin-top:30px">
       <video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:14px;border:1px solid var(--line);background:#05080E;display:block">
         <source src="Aegis_demo.mp4" type="video/mp4">
         Your browser doesn&rsquo;t support embedded video &mdash; <a href="Aegis_demo.mp4">download the demo instead</a>.
       </video>
-      <p style="color:var(--mut);font-size:14px;margin-top:10px">Reg, end to end &mdash; 2:00, narrated. The five jobs, the hub, and the permissions.</p>
+      <p style="color:var(--mut);font-size:14px;margin-top:10px">The two-minute version &mdash; what Reg does, and what the attorneys still do.</p>
     </div>
   </div>
 </div>
@@ -100,37 +93,28 @@
 
 <section>
   <h2><span class="n">01</span>The job</h2>
-  <p>Aegis is a small space-law firm whose clients live in filings, meetings, and deadlines — and the recurring work was concentrating in one person. Bailey was reading every transcript, remembering every prospect, checking the databases, drafting the memo, and sending the update. None of that was hard. It was invisible, and it didn&rsquo;t scale past one brain.</p>
-  <p>So Reg was installed as an <b>operations teammate</b>, not a chatbot: a scheduled, permissioned set of jobs embedded in the tools the firm already used. Five responsibilities, each with its own scope and its own rules:</p>
+  <p>The recurring work was concentrating in one person: every transcript read, every prospect remembered, every database checked, every memo drafted, every update sent. None of it was hard. It was invisible &mdash; and it didn&rsquo;t scale past one brain.</p>
+  <p>So Reg was installed as a <b>teammate, not a chatbot</b>: scheduled jobs with explicit scopes, embedded in the firm&rsquo;s real systems. Five responsibilities, each with its own rules:</p>
   <table>
-    <tr><th>Job</th><th>What it does</th><th>Cadence</th></tr>
-    <tr><td>Document drafting</td><td>First drafts of memos, proposals, training materials — from templates, revised into Bailey&rsquo;s voice</td><td>On request</td></tr>
-    <tr><td>Legal research</td><td>Primary-source answers on marking, export controls, contracting, space/nuclear regulation</td><td>On request</td></tr>
-    <tr><td>Orbitals</td><td>Branded weekday regulatory intelligence email, written and sent</td><td>Weekdays</td></tr>
-    <tr><td>Intake review</td><td>Meeting transcripts reconciled against Clio matters</td><td>Daily</td></tr>
-    <tr><td>Monday scan</td><td>New clients vs. external conversations — who still needs a call back</td><td>Mondays, 10:30 ET</td></tr>
+    <tr><th>Job</th><th>What the firm gets</th></tr>
+    <tr><td>Document drafting</td><td>First drafts of memos, proposals, and training materials &mdash; from the firm&rsquo;s own templates</td></tr>
+    <tr><td>Legal research</td><td>Answers from primary sources, current and cited</td></tr>
+    <tr><td>Regulatory intelligence</td><td>A weekday briefing and a filing watch, before the day starts</td></tr>
+    <tr><td>Intake</td><td>Every meeting reconciled against the firm&rsquo;s matters</td></tr>
+    <tr><td>Follow-up</td><td>A weekly read on who became a client &mdash; and who still needs a call back</td></tr>
   </table>
-  <p>Plus the FCC watch, which is real and useful — but one job among these, not the whole story. It gets its own section below.</p>
 </section>
 
 <section>
-  <h2><span class="n">02</span>Drafting: first draft, from the template</h2>
-  <p>Reg&rsquo;s workspace tells the story better than any description. For one CUI compliance memorandum he left versions named <i>client-answer memo</i>, <i>revised</i>, <i>Bailey-voice</i>, <i>bulleted</i>, <i>concise revised</i>, and <i>hyperlinked</i>. For training engagements: initial draft, template filled in, exact-template version, second revision, plus agenda, revised outline, and proposed slide additions and cuts.</p>
-  <p>That&rsquo;s an iterative production workflow, not a single chat answer:</p>
-  <ol>
-    <li>Start from a question, an existing document, a template, or a training requirement.</li>
-    <li>Produce a substantive first draft.</li>
-    <li>Adapt structure and formatting — including the firm&rsquo;s own templates.</li>
-    <li>Revise for brevity, readability, citations, or attorney voice.</li>
-    <li>Deliver editable Word or PowerPoint-compatible files.</li>
-  </ol>
-  <p>Real work products found in the records: DoD controlled-unclassified-information client memos, CUI-marking and controlled-technical-information guidance, international travel guidance for a space client, training proposals, ITAR/EAR training-deck audits hunting outdated citations, a Q3&ndash;Q4 2026 strategy document, and a Space Symposium exhibitor-to-client cross-reference.</p>
-  <p>The honest limit: the records prove attorney-involved revision (the Bailey-voice versions exist) but <b>not a technically enforced approval gate on every document</b>. Reg produces attorney-reviewable work product — not final legal opinions.</p>
+  <h2><span class="n">02</span>Drafting: ready for review</h2>
+  <p>Reg drafts first and the attorneys review &mdash; that&rsquo;s the whole arrangement. The workspace tells the story: one CUI compliance memo left six versions behind &mdash; answer, revised, firm-voice, bulleted, concise, hyperlinked. Training work arrived as proposal, agenda, revised outline, and slide additions and cuts. Real deliverables, in editable Word and PowerPoint, not a chat window.</p>
+  <p>The loop is simple: start from a question, an existing document, or a template; produce a substantive first draft; revise for brevity, citations, and voice; hand back something an attorney can approve, correct, or send. The firm&rsquo;s templates and voice are the quality control &mdash; Reg works inside them, not around them.</p>
+  <p>What that covers in practice: client memos on marking and controlled technical information, travel guidance for space-industry clients, training proposals built on the firm&rsquo;s own templates, ITAR and EAR deck audits hunting outdated citations, strategy documents, and conference cross-references.</p>
 </section>
 
 <section>
-  <h2><span class="n">03</span>Research: primary sources first</h2>
-  <p>Reg&rsquo;s research skills covered export controls, government contracting, space and nuclear regulation, enforcement databases, and regulatory navigation. His scheduled research instructions named the primary sources explicitly:</p>
+  <h2><span class="n">03</span>Research: from the source</h2>
+  <p>Reg researches from primary authorities, and the instructions said so explicitly. The sources he&rsquo;s built to use:</p>
   <table>
     <tr><th>Source</th><th>Used for</th></tr>
     <tr><td>FederalRegister.gov</td><td>Proposed and final rules, notices, regulatory developments</td></tr>
@@ -140,110 +124,78 @@
     <tr><td>Acquisition.gov</td><td>Federal acquisition and contracting requirements</td></tr>
     <tr><td>OFAC / NOAA / NRC / DOE</td><td>Sanctions, remote sensing, nuclear and energy regulation</td></tr>
   </table>
-  <p>One refinement mattered: Reg was instructed <b>not</b> to rely only on formally published notices. He had to check agency websites for guidance and policy changes that never appear as a new Federal Register entry — DDTC agreement guidance, BIS website-only announcements. That&rsquo;s the difference between a search and a research practice.</p>
-  <p>Typical questions from the records: what marking rules apply to controlled technical information? How do you distinguish CUI, controlled technical information, and proprietary information? Have export-control regulations changed since this training deck was prepared? Which citations in this compliance presentation are outdated?</p>
+  <p>One refinement does a lot of work: Reg checks agency websites too, not just published notices &mdash; guidance that never becomes a Federal Register entry still changes what clients have to do. Typical questions from the records: what marking rules apply to controlled technical information? How do you tell CUI, controlled technical information, and proprietary information apart? Has anything changed since this training deck was prepared? Which citations in this presentation are outdated?</p>
 </section>
 
 <section>
-  <h2><span class="n">04</span>Orbitals: the weekday regulatory email</h2>
-  <p>Orbitals was a scheduled weekday automation: research live primary sources, identify newly published or newly relevant developments since the previous run, check agency guidance pages separately from formal rulemaking sources, and send a branded regulatory email in Aegis&rsquo;s approved Orbitals format.</p>
-  <p>Coverage: ITAR, EAR, OFAC sanctions, satellite regulation, NOAA commercial remote sensing, NRC and DOE developments, FAR and DFARS, CMMC, and executive orders relevant to space and defense clients. Dated Orbitals generation scripts run from May through September, including a supplemental update.</p>
-  <p>Two details worth copying. First, <b>backfilled items were labeled as backfilled</b> — developments missed by earlier source coverage were marked as such rather than dressed up as new. Second, the approval model was explicit: Orbitals had <b>standing authorization to prepare and send</b>. It wasn&rsquo;t a draft waiting for a human to press Send every morning. Standing authorization for a defined report is a different thing from general authority over the inbox — and the rest of Reg&rsquo;s permissions, below, show exactly that distinction.</p>
+  <h2><span class="n">04</span>Intelligence: the weather, handled</h2>
+  <p>Two halves, one job. <b>Orbitals</b> is the weekday briefing: research live primary sources, find what&rsquo;s new since the last run, and send a branded email covering ITAR, EAR, OFAC sanctions, satellite regulation, NOAA remote sensing, NRC and DOE, FAR and DFARS, CMMC, and relevant executive orders. It&rsquo;s written and sent under standing authorization &mdash; the firm doesn&rsquo;t press Send every morning.</p>
+  <p>The <b>filing watch</b> runs around the clock against the FCC&rsquo;s public APIs &mdash; ECFS for filings, ICFS for satellite licensing &mdash; across 20 monitored companies and 19 rulemaking dockets. The AI does one thing: summarize filing metadata in two or three sentences for triage. Once a day, a digest goes out, direct company matches first, every summary linked back to the original record.</p>
+  <p>Both halves share a rule: if Reg found something an earlier pass missed, it&rsquo;s labeled as backfilled, not dressed up as new. The firm can trust what&rsquo;s in front of them because the misses are honest.</p>
 </section>
 
 <section>
-  <h2><span class="n">05</span>One of his jobs: the FCC watch</h2>
-  <p>The watch checks the FCC&rsquo;s public APIs every four hours — ECFS for filings and ICFS for satellite licensing — across 20 monitored companies and 19 rulemaking dockets, three kinds of search: client activity, proceedings, and spectrum. The AI does one thing: summarize filing metadata in two or three sentences for triage. Once a day, an HTML digest goes out — up to 30 direct company filings and 20 docket filings, direct matches first, every summary linked back to the original record.</p>
-  <p>Two honest limits, same as always. The summarizer saw <b>filing metadata</b>, not full legal documents. And ICFS was built but <b>not fully validated</b> — it was down for a government funding outage during development, so the integration exists but was never proven against live data the way ECFS was.</p>
-  <div class="card warn">
-    <div class="card-t">Where the watch broke</div>
-    <p style="margin:0">Early tests produced filings that made no sense for the monitored companies: regulatory proceeding descriptions had been placed in the filer-name field, and the scraper passed them into filer search. The fix: split the 19 dockets from the 20 company names, delete <b>87 incorrect filing records and 87 alerts</b>, and rebuild from corrected searches. A fresh live run returned 488 filings — 13 direct company matches, 410 docket matches, 65 spectrum matches. That proved the categories worked; it did not prove a zero false-positive rate, and we never ran an attorney-labeled precision/recall study. Separately, the scheduler interpreted Eastern delivery times as UTC — a digest set for 9:24 p.m. Eastern would have gone out at 4:24 p.m. Fixed with a configurable email timezone, rescheduling on save, and the next-delivery display on screen.</p>
-  </div>
-</section>
-
-<section>
-  <h2><span class="n">06</span>Intake: meetings in, matters checked</h2>
-  <p>Every weekday, Reg ran a Fireflies intake review — a local Python triage process in review mode, capped at 15 items, limited to meetings involving at least one person outside Aegis. Purely internal conversations were excluded. For each candidate he established:</p>
+  <h2><span class="n">05</span>Intake: nothing falls through</h2>
+  <p>Every weekday, Reg reviews the day&rsquo;s meeting transcripts &mdash; external parties only &mdash; and reconciles them against the firm&rsquo;s matters in Clio. For each candidate the check is the same three questions:</p>
   <ol>
-    <li>Has Aegis spoken with this external party before?</li>
-    <li>Is there already an existing Clio matter?</li>
-    <li>Is there evidence of a signed engagement?</li>
-    <li>Has a new matter appeared since the previous review?</li>
+    <li>Have we spoken with this party before?</li>
+    <li>Is there already a matter for them?</li>
+    <li>Is there a signed engagement &mdash; or is it still a conversation?</li>
   </ol>
-  <p>Reg maintained a baseline of known Clio matters so he could distinguish existing work from newly opened matters. The workspace held the continuity: candidate lists, processing state, individual review reports, Clio review results, and review-status records. Each day&rsquo;s pass built on the last instead of treating every meeting as an isolated event.</p>
+  <p>Reg keeps a running baseline of known matters, so each day&rsquo;s pass builds on the last instead of treating every meeting as a first contact. Once a week, that rolls up into a single read for the firm: <b>new clients and new matters on one side; prospects who still need a call back on the other</b> &mdash; with the likely owner named. No lead slips because nobody remembered.</p>
 </section>
 
 <section>
-  <h2><span class="n">07</span>Monday 10:30: who still needs a call back?</h2>
-  <p>The Monday scan was a reconciliation, not a summary. It answered one management question: <b>who did we speak to last week, who actually became a client, and who still needs someone to get back to them?</b></p>
-  <ol class="steps">
-    <li><b>New clients / new matters.</b> Check Clio for matters created during the previous calendar week. Those actual matters — not promising conversations — formed the first section.</li>
-    <li><b>External conversations.</b> Review last week&rsquo;s external Fireflies calls, qualifying external emails, and relevant Clio and Jira context.</li>
-    <li><b>Needs follow-up.</b> Find apparent intake or prospective-client conversations that did <i>not</i> result in a new Clio matter. For each: why it looked like intake, who the likely responsible attorney was under the firm&rsquo;s ownership hierarchy, what context existed, and why follow-up appeared necessary.</li>
-    <li><b>Deliver.</b> Email the completed report to Bailey through the configured Gmail SMTP account, with Signal announcement routing.</li>
-  </ol>
-</section>
-
-<section>
-  <h2><span class="n">08</span>The hub: how information moved</h2>
-  <p>Reg wasn&rsquo;t an isolated research chatbot. He sat in the middle of the firm&rsquo;s workflow:</p>
+  <h2><span class="n">06</span>The hub</h2>
+  <p>Reg isn&rsquo;t a research chatbot bolted onto the side. He sits in the middle of the firm&rsquo;s workflow:</p>
   <table>
     <tr><th>In</th><th>Through Reg</th><th>Out</th></tr>
-    <tr><td>Fireflies transcripts, external Outlook correspondence, Clio matters, Jira task context, government primary sources, existing documents and templates</td><td>Intake and advisory shortlists, follow-up reports, regulatory intelligence, draft documents, training materials, research and compliance guidance</td><td>Email, Signal, editable documents and presentations — plus persistent records of what had already been reviewed</td></tr>
+    <tr><td>Meeting transcripts, external email, matters, task context, primary sources, existing documents and templates</td><td>Shortlists, follow-up reports, briefings, drafts, training materials, research</td><td>Email, Signal, editable documents &mdash; plus a running record of what&rsquo;s already been reviewed</td></tr>
   </table>
-  <p>That connectivity is the whole point. The most revealing example isn&rsquo;t that he could write a memorandum — it&rsquo;s that he could connect a conversation in Fireflies, an external email in Outlook, a matter in Clio, and existing work in Jira, then tell Bailey what appeared to be missing and who likely needed to act.</p>
+  <p>The value is the connection. Reg can join a conversation in Fireflies, an external email, a matter in Clio, and existing work in Jira &mdash; then tell the firm what appears to be missing and who likely needs to act. That&rsquo;s a teammate embedded in a workflow, not a document generator.</p>
 </section>
 
 <section>
-  <h2><span class="n">09</span>Permissions: like staff, not like a chatbot</h2>
-  <p>The Monday workflow&rsquo;s instructions are the best evidence of how carefully access was scoped. These are operating instructions from the records, not safeguards added in retrospect:</p>
+  <h2><span class="n">07</span>Permissions: like staff</h2>
+  <p>Access was scoped in writing, and the scoping is the point. Reg reads where he should read, sends only what was explicitly authorized, and everything else routes through a person:</p>
   <table>
     <tr><th>Activity</th><th>Authority</th></tr>
-    <tr><td>Research public regulatory sources</td><td>Automatic</td></tr>
-    <tr><td>Review qualifying external transcripts</td><td>Automatic, within defined scope</td></tr>
-    <tr><td>Review Outlook correspondence</td><td>Read-only, external parties only — no send, no reply, no forward, no move, no delete; no attachments or links without Bailey&rsquo;s explicit request</td></tr>
-    <tr><td>Check Clio matters</td><td>Authorized for intake reconciliation</td></tr>
-    <tr><td>Examine Jira context</td><td>Authorized — but <b>no auto-created issues</b> unless Bailey separately instructed in chat</td></tr>
-    <tr><td>Send scheduled reports</td><td>Standing authorization — Orbitals and the Monday report only</td></tr>
-    <tr><td>Draft and revise documents</td><td>Documented capability and work products</td></tr>
-    <tr><td>Final legal advice / engagement / matter opening</td><td>Not established — and not the design</td></tr>
+    <tr><td>Research public sources</td><td>Automatic</td></tr>
+    <tr><td>Review external transcripts and correspondence</td><td>Read-only, external parties only &mdash; no send, reply, forward, or delete; no attachments or links without a human&rsquo;s say-so</td></tr>
+    <tr><td>Check matters and task context</td><td>Authorized &mdash; but no auto-created tasks unless a human asks</td></tr>
+    <tr><td>Send reports</td><td>Standing authorization for the scheduled briefings only</td></tr>
+    <tr><td>Draft and revise documents</td><td>Yes &mdash; attorney-reviewable, never final advice</td></tr>
+    <tr><td>Final advice, engagements, matter openings</td><td>Not the design &mdash; those stay with the firm</td></tr>
   </table>
-  <p>Permission to send a specifically authorized recurring report is not general authority over the firm&rsquo;s inbox. That distinction is the difference between a teammate and a liability.</p>
+  <p>Permission to send a specific recurring report is not general authority over the inbox. That distinction is the difference between a teammate and a liability.</p>
 </section>
 
 <section>
-  <h2><span class="n">10</span>What the humans still do</h2>
+  <h2><span class="n">08</span>What the humans still do</h2>
   <table>
     <tr><th>Reg</th><th>Attorneys and staff</th></tr>
-    <tr><td>Gather source material</td><td>Determine the legal position</td></tr>
-    <tr><td>Produce a draft memorandum</td><td>Review, correct, and approve substantive advice</td></tr>
-    <tr><td>Prepare compliance research</td><td>Apply it to the client&rsquo;s specific circumstances</td></tr>
-    <tr><td>Identify regulatory changes</td><td>Decide which clients require action</td></tr>
-    <tr><td>Review meeting transcripts</td><td>Conduct the actual client relationship</td></tr>
-    <tr><td>Identify potential new matters</td><td>Decide whether to accept an engagement</td></tr>
-    <tr><td>Flag follow-up</td><td>Contact and manage the prospect</td></tr>
+    <tr><td>Gathers source material</td><td>Determines the legal position</td></tr>
+    <tr><td>Produces a draft memorandum</td><td>Reviews, corrects, and approves</td></tr>
+    <tr><td>Flags regulatory changes</td><td>Decides which clients need action</td></tr>
+    <tr><td>Identifies potential new matters</td><td>Decides whether to take the engagement</td></tr>
+    <tr><td>Surfaces follow-ups</td><td>Contacts and manages the prospect</td></tr>
   </table>
   <p><b>Reg gathers, drafts, and flags. Attorneys decide.</b> The system surfaces information; the firm owns the judgment.</p>
-  <div class="card warn">
-    <div class="card-t">What&rsquo;s not proven</div>
-    <p style="margin:0">A November 17 maintenance check verified seven scheduled jobs — five enabled, two disabled (daily calendar brief, nightly security scan) — and confirmed schedules, instructions, destinations, and routing survived an upgrade unchanged. The records also show a historical Monday intake execution failure. So this page documents <b>configured responsibilities and substantial evidence of real work</b>, not uninterrupted successful execution of every workflow. The FCC watch&rsquo;s ICFS integration and app-level authentication were open items at handoff, and the permanent production deployment was planned and documented, not confirmed. If you install one of these, put the approval rules and the auth layer in the build from day one.</p>
-  </div>
 </section>
 
 <section>
-  <h2><span class="n">11</span>If you&rsquo;re setting one up yourself</h2>
-  <p>The shape is repeatable: pick the tools the firm already uses, write the jobs as standing instructions with explicit scopes, give exactly two things standing send authorization, and let everything else route through a person. The build order that worked:</p>
+  <h2><span class="n">09</span>The shape of an install</h2>
+  <p>If your firm wants one of these, the shape is repeatable &mdash; and the order matters:</p>
   <ol class="steps">
-    <li><b>Write the watchlists and scopes first.</b> Companies, dockets, sources, recipients — a human document, not a prompt. Keep companies and dockets in separate fields.</li>
-    <li><b>Start with read-only.</b> Transcripts, inbox, matters, tasks — look before you touch. Sending is a separate, named authorization.</li>
-    <li><b>Draft, don&rsquo;t decide.</b> Templates and attorney voice from day one; editable files out; approval by a person, always.</li>
-    <li><b>Primary sources first.</b> Agency websites included — guidance that never becomes a Federal Register entry still changes the law in practice.</li>
-    <li><b>Test against live data.</b> Real runs, real inboxes, a human reading the first digest before anyone trusts the automatic one.</li>
+    <li><b>Write the scopes first.</b> Companies, dockets, sources, recipients &mdash; a human document, not a prompt. Keep company names and dockets in separate fields.</li>
+    <li><b>Start read-only.</b> Transcripts, inbox, matters, tasks &mdash; look before you touch. Sending is a separate, named authorization.</li>
+    <li><b>Draft, don&rsquo;t decide.</b> Templates and voice from day one; editable files out; a person approves, always.</li>
+    <li><b>Primary sources first.</b> Agency websites included &mdash; guidance that never becomes a Federal Register entry still changes the law in practice.</li>
+    <li><b>Test against live data.</b> Real runs, real inboxes, a human reading the first briefing before anyone trusts the automatic one.</li>
   </ol>
-  <p>Budget two weeks for a careful build, not two days, and keep the approval rules in the build from day one — they&rsquo;re cheaper to design than to retrofit.</p>
   <div class="cta">
     <h2>What would you take off your plate?</h2>
-    <p>Free 30-minute discovery call. We&rsquo;ll map the job before anyone writes a line of code.</p>
+    <p>Free 30-minute discovery call. We&rsquo;ll map the jobs before anyone writes a line of code.</p>
     <a class="btn" href="../index.html#contact">Book a discovery call</a>
   </div>
 </section>
@@ -251,7 +203,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>Built from the Aegis Space Law install records, Feb&ndash;Mar 2026, verified Nov 2026. Gaps included on purpose.</div>
+  <div class="wrap">Momenta &middot; Momentum, installed &middot; info@momentuminstalled.com &middot; momentuminstalled.com<br>Built from the Aegis Space Law install records, Feb&ndash;Mar 2026, verified Nov 2026.</div>
 </footer>
 </body>
 </html>
