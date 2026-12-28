@@ -38,7 +38,7 @@
   h2{font-family:var(--disp);font-size:28px;letter-spacing:-.5px;margin-bottom:12px}
   h2 .n{color:var(--cyan);font-size:19px;vertical-align:3px;margin-right:10px}
   p{color:#C4CFDD;margin:12px 0}
-  ul{margin:12px 0 12px 22px;color:#C4CFDD}
+  ul,ol{margin:12px 0 12px 22px;color:#C4CFDD}
   li{margin:8px 0}
   b,strong{color:var(--txt)}
   code{font-family:var(--mono);font-size:.9em;color:var(--cyan);background:rgba(34,211,238,.08);padding:1px 6px;border-radius:5px}
@@ -57,7 +57,7 @@
 <header>
   <div class="wrap">
     <span class="brand">Momenta</span>
-    <a class="back" href="../index.html">&larr; momentuminstalled.com</a>
+    <a class="back" href="index.html">&larr; Docs</a>
   </div>
 </header>
 
@@ -80,7 +80,42 @@ hermes status</code></pre>
 </section>
 
 <section>
-  <h2><span class="n">1</span>The model won&rsquo;t answer</h2>
+  <h2><span class="n">1</span>What a Hermes install is made of</h2>
+  <p>Before any symptom table, learn the five layers. Every failure lives in exactly one of them, and fixing the wrong layer is how hours disappear. From the outside in:</p>
+  <table>
+    <tr><th>Layer</th><th>What it is</th><th>How you know it&rsquo;s the culprit</th></tr>
+    <tr><td>1. Model</td><td>The brain. A language model run by a provider (OpenAI, Anthropic, or your own local server).</td><td>The bot replies with errors, or nothing at all — even in the terminal.</td></tr>
+    <tr><td>2. Hermes</td><td>The agent itself: tools, memory, skills, config. Runs from <code>~/.hermes/</code>.</td><td>Chat works but tools, memory, or skills misbehave.</td></tr>
+    <tr><td>3. Gateway</td><td>The bridge between chat apps (Telegram, Discord, Slack) and Hermes.</td><td>Terminal chat works; the bot is silent on chat apps.</td></tr>
+    <tr><td>4. Dashboard</td><td>The web UI for managing the bot.</td><td>Chat works; only the web page is wrong.</td></tr>
+    <tr><td>5. Jobs</td><td>Cron schedules and long-running work.</td><td>Interactive chat works; scheduled things don&rsquo;t.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Which layer is broken? Three questions</h2>
+  <p>Answer these in order. The first &ldquo;no&rdquo; names the layer — go straight to its table.</p>
+  <ol>
+    <li><b>Does the model answer in the terminal?</b> Run <code>hermes chat</code> and send &ldquo;hello&rdquo;. If not, the problem is the <b>model</b> (§4) — check the key, the provider, and the configured model.</li>
+    <li><b>Does the bot answer on Telegram / Discord / Slack?</b> If the terminal works but chat apps don&rsquo;t, the problem is the <b>gateway</b> (§5).</li>
+    <li><b>Does everything interactive work, but scheduled jobs don&rsquo;t?</b> Then it&rsquo;s <b>jobs</b> (§7) or <b>memory</b> (§8).</li>
+  </ol>
+  <p>If all three work, the problem is narrower than it looked — check the specific symptom in the tables below, or confirm you&rsquo;re looking at the right thing (see §9: <i>is-active</i> is not health).</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>How to run a command, read an error, find a log</h2>
+  <p>All commands on this page run in a <b>terminal</b> — the text window on your computer. Type the command, press Enter. If you&rsquo;ve never used one, that&rsquo;s all there is to it.</p>
+  <ul>
+    <li><b>Reading an error:</b> the last line is usually the useful one. Copy the exact error text and search for it — don&rsquo;t paraphrase it. Error codes like <code>429</code> (rate limit) and <code>5xx</code> (provider down) are defined terms; they mean specific things.</li>
+    <li><b>Secrets:</b> keys and tokens live in <code>~/.hermes/.env</code>. Settings live in <code>~/.hermes/config.yaml</code>. Never paste a secret into chat.</li>
+    <li><b>Logs:</b> a service&rsquo;s log is where &ldquo;it&rsquo;s broken&rdquo; becomes &ldquo;it&rsquo;s broken <i>because</i>&rdquo;: <code>journalctl --user -u &lt;service&gt; --no-pager -n 50</code>. Read the log before restarting anything.</li>
+    <li><b>Services:</b> on Linux, a <b>service</b> is a program the OS starts and restarts automatically. <code>systemctl --user status &lt;service&gt;</code> shows whether it&rsquo;s running and what it last said.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">4</span>The model won&rsquo;t answer</h2>
   <p>The bot is the messenger; the <b>model provider</b> is the brain. If messages go in and nothing comes back, the fault is usually in the provider or its credentials — not the bot.</p>
   <table>
     <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
@@ -94,10 +129,10 @@ hermes status</code></pre>
 </section>
 
 <section>
-  <h2><span class="n">2</span>The bot is silent on Telegram / Discord / Slack</h2>
+  <h2><span class="n">5</span>The bot is silent on Telegram / Discord / Slack</h2>
   <table>
     <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
-    <tr><td>No replies on any platform</td><td>The gateway (the bridge between chat apps and the bot) is down</td><td><code>hermes gateway status</code>. If down: <code>hermes gateway restart</code>, then re-check status. Don&rsquo;t restart blind — a restart kills loose background jobs (see §4).</td></tr>
+    <tr><td>No replies on any platform</td><td>The gateway (the bridge between chat apps and the bot) is down</td><td><code>hermes gateway status</code>. If down: <code>hermes gateway restart</code>, then re-check status. Don&rsquo;t restart blind — a restart kills loose background jobs (see §7).</td></tr>
     <tr><td>Bot works in the terminal, not on the platform</td><td>Missing or wrong platform token</td><td>Platform tokens live in <code>~/.hermes/.env</code>, not in config. Re-enter the token there, restart the gateway, re-check.</td></tr>
     <tr><td>Only some users can talk to the bot</td><td>Allowlist / pairing not set up</td><td>Pair your account with <code>hermes pairing</code> (or set the allowlist in config). New owners hit this constantly — it&rsquo;s a safety default, not a bug.</td></tr>
     <tr><td>Two bots on one platform fight / one goes quiet</td><td>Two profiles sharing one platform token</td><td>One token per profile. Give the second bot its own token and its own profile (<code>hermes profile create &lt;name&gt;</code>).</td></tr>
@@ -106,7 +141,7 @@ hermes status</code></pre>
 </section>
 
 <section>
-  <h2><span class="n">3</span>The dashboard / web UI</h2>
+  <h2><span class="n">6</span>The dashboard / web UI</h2>
   <table>
     <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
     <tr><td>Dashboard won&rsquo;t load</td><td>Dashboard service not running</td><td><code>hermes dashboard</code> starts it. If it should be always-on, install it as a service and check <code>systemctl --user status hermes-dashboard</code>.</td></tr>
@@ -116,7 +151,7 @@ hermes status</code></pre>
 </section>
 
 <section>
-  <h2><span class="n">4</span>Scheduled jobs &amp; long work</h2>
+  <h2><span class="n">7</span>Scheduled jobs &amp; long work</h2>
   <table>
     <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
     <tr><td>Cron job stopped firing</td><td>Gateway down, or the job crashed</td><td>Verify the gateway is up (<code>hermes gateway status</code>), then <code>hermes cron list</code> and check the job&rsquo;s last run and log.</td></tr>
@@ -126,7 +161,7 @@ hermes status</code></pre>
 </section>
 
 <section>
-  <h2><span class="n">5</span>Memory, context &amp; uploads</h2>
+  <h2><span class="n">8</span>Memory, context &amp; uploads</h2>
   <table>
     <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
     <tr><td>Memory write rejected</td><td>Memory budget is full</td><td>Consolidate stale entries in the same batch, then add the new one. Don&rsquo;t just retry.</td></tr>
@@ -137,7 +172,7 @@ hermes status</code></pre>
 </section>
 
 <section>
-  <h2><span class="n">6</span>The verify habit</h2>
+  <h2><span class="n">9</span>The verify habit</h2>
   <p>The rules that save hours:</p>
   <ul>
     <li><b>After any state change, read back the target.</b> A successful tool call is not a successful task.</li>
