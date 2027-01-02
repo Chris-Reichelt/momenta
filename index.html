@@ -245,6 +245,36 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
   .offer-action{position:absolute;inset:0;border-radius:inherit;cursor:pointer}
   #services :is(.offer,.sovereign-strip,.managed-care):has(.offer-action:is(:hover,:focus-visible,[aria-current])){outline:2px solid var(--cyan);outline-offset:3px}
   #contact{scroll-margin-top:110px}
+
+  /* Founder story: isolated styling preserves existing offers and intake. */
+  .founder-heading{max-width:850px;text-wrap:balance}
+  .founder-intro{max-width:680px;margin-bottom:30px;color:var(--mut);font-size:1.05rem}
+  .founder-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4.5vw,58px);align-items:start}
+  .founder-profile{border:1px solid rgba(167,139,250,.3);border-radius:20px;overflow:hidden;background:rgba(14,22,38,.65)}
+  .founder-portrait{display:block;width:100%;height:auto;background:var(--ink2)}
+  .founder-caption{padding:22px 24px;border-top:1px solid var(--line)}
+  .founder-caption h3{font:600 1.5rem/1.2 var(--disp);margin-bottom:5px}
+  .founder-role{color:var(--cyan);font-size:.9rem}
+  .founder-credentials{list-style:none;margin-top:17px;padding-top:15px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:7px 12px;color:#c0ccdc;font-size:.81rem}
+  .founder-credentials li{padding:4px 0}
+  .founder-story h3,.founder-mission h3{font:600 clamp(1.3rem,2.6vw,1.7rem)/1.25 var(--disp);margin-bottom:15px}
+  .founder-story p{color:#b4c1d2;font-size:1rem;line-height:1.8;margin-bottom:16px}
+  .founder-story strong{color:var(--txt);font-weight:600}
+  .founder-ai{margin-top:24px;padding:18px 20px;border-left:2px solid var(--cyan);background:rgba(34,211,238,.04);border-radius:0 12px 12px 0}
+  .founder-ai span{display:block;color:var(--cyan);font:600 .75rem/1.5 var(--disp);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+  .founder-ai p{margin:0;color:var(--txt)}
+  .founder-mission{margin-top:30px;padding:clamp(24px,3.5vw,38px);border:1px solid rgba(99,102,241,.36);border-radius:18px;background:linear-gradient(110deg,rgba(34,211,238,.06),rgba(99,102,241,.08),rgba(167,139,250,.07));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px}
+  .founder-mission .sec-label{font-size:.73rem;margin-bottom:10px}
+  .founder-mission p{color:#b4c1d2;font-size:1rem;line-height:1.75}
+  .founder-mission .mission-statement{color:var(--txt);font:500 clamp(1.22rem,2.5vw,1.55rem)/1.5 var(--disp)}
+
+  @media(min-width:901px) and (max-width:1080px){
+    html{scroll-padding-top:122px}
+    .navin{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand cta" "links links";padding:9px 18px 0;gap:7px 12px}
+    .navlinks{width:100%;justify-content:space-between;gap:0;border-top:1px solid var(--line)}
+  }
+  @media(max-width:820px){.founder-grid{grid-template-columns:minmax(0,1fr)}.founder-profile{max-width:460px}.founder-mission{grid-template-columns:minmax(0,1fr);gap:24px}}
+  @media(max-width:600px){html{scroll-padding-top:166px}.navlinks{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:0 8px}.navlinks a{font-size:.75rem}.founder-caption{padding:20px}.founder-story p{line-height:1.75}}
 </style>
 <style>#get-started-title{scroll-margin-top:120px;text-wrap:balance}.chosen{outline:2px solid var(--cyan)}#discovery-title{color:var(--cyan);overflow-wrap:anywhere}</style></head>
 <body>
@@ -261,6 +291,7 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 <a aria-label="Work: client projects" href="#work">Work</a>
 <a aria-label="Data and control" href="#local">Data</a>
 <a href="#services">Pricing</a>
+<a href="#our-story">About</a>
 <a href="docs/">Docs</a>
 </div>
 <a class="btn btn-primary nav-cta" href="#contact">Free discovery</a>
@@ -353,6 +384,39 @@ main > section.cta-final.wrap { padding-block-end: clamp(28px, 4vw, 48px); }
 <p><strong>What we built:</strong> An in-house design and 3D-printing workflow with AI assistance for design revisions and quoting.</p>
 <div class="wres"><b>What changed:</b> The team can revise models, print prototypes, and reuse designs from its own digital part library.</div>
 </div>
+</div>
+</div>
+</section>
+<section aria-labelledby="founder-title" class="wrap" id="our-story">
+<div class="sec-label">About Momenta</div>
+<h2 class="founder-heading" id="founder-title">Always exploring what’s next.<br/>Focused on making it useful.</h2>
+<p class="founder-intro">A lifelong curiosity about technology. An engineer’s discipline. A belief that the next big advance should help the people building real businesses.</p>
+<div class="founder-grid">
+<figure class="founder-profile">
+<img alt="Chris Reichelt, founder of Momenta" class="founder-portrait" decoding="async" height="600" loading="lazy" src="media/chris-reichelt.jpg" width="458"/>
+<figcaption class="founder-caption">
+<h3>Chris Reichelt</h3>
+<p class="founder-role">Founder, Momenta</p>
+<ul aria-label="Background" class="founder-credentials"><li>U.S. Air Force veteran</li><li>Astronautical engineer</li><li>Hands-on builder</li></ul>
+</figcaption>
+</figure>
+<div class="founder-story">
+<h3>Curiosity became a way of working.</h3>
+<p>From a young age, Chris Reichelt was drawn to the cutting edge of technology—not just what it could do, but what he could make with it. That drive to explore, experiment and build has stayed with him, from aerospace engineering to the AI systems he works with today.</p>
+<p>A graduate of the <strong>U.S. Air Force Academy with a degree in astronautical engineering</strong>, Chris went on to serve as an Air Force pilot, operational test director and innovation lab lead. His work brought engineers, operators and decision-makers together to put new capabilities through their paces. He also established additive-manufacturing capability for custom test instrumentation, bringing a builder’s approach to problems that didn’t have an off-the-shelf answer.</p>
+<p>Chris has been <strong>experimenting with AI since 2017</strong>, following its evolution through hands-on exploration rather than waiting for it to become mainstream. Alongside his work in aerospace and advanced-technology evaluation, he has continued building with software, CAD, CNC machining and 3D printing. The common thread is practical: understand the technology, test the idea and make something that works.</p>
+<div class="founder-ai"><span>From exploration to application</span><p>That same approach shapes Momenta: start with a real job, build around the people doing it, and test the result before relying on it.</p></div>
+</div>
+</div>
+<div class="founder-mission">
+<div>
+<div class="sec-label">Our mission</div>
+<p class="mission-statement">Put capable AI to work for owner-operated businesses, so their people can take on more of the work they love and grow the business they set out to build.</p>
+</div>
+<div>
+<div class="sec-label">Why Momenta was formed</div>
+<h3>Close the gap between AI’s potential and a working teammate.</h3>
+<p>Running a business leaves little time to become an AI expert. Momenta was formed to bridge that gap: turn promising technology into a useful teammate inside the tools a business already uses. We handle the installation, integration and training, with clear permissions and people in control—so owners can focus on their customers, their teams and what comes next.</p>
 </div>
 </div>
 </section>
